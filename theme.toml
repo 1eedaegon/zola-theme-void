@@ -1,5 +1,5 @@
 name = "void"
-description = "A quiet dark theme for notes: an empty surface over series, tags, references and backlinks"
+description = "A dark theme for notes, drawn with dots: series, tags, references and backlinks, with no script"
 license = "MIT"
 homepage = "https://github.com/1eedaegon/zola-theme-void"
 tags = ["blog", "minimal", "dark", "series", "math"]

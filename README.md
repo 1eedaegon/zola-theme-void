@@ -2,7 +2,7 @@
 
 Write notes in Markdown and publish them as a dark site drawn with dots. A grid of dots sits behind a figure or an equation, a dotted line runs from a title to its date, and a row of squares shows where a note is in its series. Each note lists the notes that link to it. Pages load no script and no web font.
 
-[Install](#install) · [Write a note](#write-a-note) · [Configure](#configure) · [한국어](README.ko.md)
+[Install](https://github.com/1eedaegon/zola-theme-void#install) · [Write a note](https://github.com/1eedaegon/zola-theme-void#write-a-note) · [Configure](https://github.com/1eedaegon/zola-theme-void#configure) · [한국어](https://github.com/1eedaegon/zola-theme-void/blob/main/README.ko.md)
 
 ![The homepage of the void theme](screenshot.png)
 
@@ -66,7 +66,7 @@ An image or a block of MathML alone in its paragraph is laid on a grid of dots.
 <math display="block"><msup><mi>e</mi><mrow><mi>i</mi><mi>π</mi></mrow></msup><mo>+</mo><mn>1</mn><mo>=</mo><mn>0</mn></math>
 ```
 
-[A note with references, backlinks and math](content/posts/memory.md) · [The demo site](content)
+[A note with references, backlinks and math](https://github.com/1eedaegon/zola-theme-void/blob/main/content/posts/memory.md) · [The demo site](https://github.com/1eedaegon/zola-theme-void/tree/main/content)
 
 ## Configure
 
@@ -79,7 +79,7 @@ Set these in the `[extra]` section of your `config.toml`.
 | `eyebrow` | `"notes"` | The small label above the title of the homepage |
 | `author` | `""` | Author of the pages that do not set `authors`, in the structured data |
 
-Colors, the width of the column and the two dot patterns are custom properties at the top of [`static/void.css`](static/void.css). To change them, copy the file to `static/void.css` in your site.
+Colors, the width of the column and the two dot patterns are custom properties at the top of [`static/void.css`](https://github.com/1eedaegon/zola-theme-void/blob/main/static/void.css). To change them, copy the file to `static/void.css` in your site.
 
 ## Verification
 
