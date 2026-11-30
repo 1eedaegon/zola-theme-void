@@ -17,6 +17,8 @@ nav = [
 ]
 # Fallback author of the pages that do not set `authors`
 author = ""
+# The small label above the title of the homepage
+eyebrow = "notes"
 
 [author]
 name = "1eedaegon"

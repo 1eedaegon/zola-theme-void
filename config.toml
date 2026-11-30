@@ -21,3 +21,4 @@ nav = [
     { name = "about", url = "about" },
 ]
 author = ""
+eyebrow = "notes"

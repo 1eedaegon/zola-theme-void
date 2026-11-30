@@ -1,6 +1,13 @@
 {% extends "base.html" %}
 
 {% block content %}
+<section class="field hero">
+  <p class="eyebrow">{{ config.extra.eyebrow }}</p>
+  <h1>{{ config.title }}<span>.</span></h1>
+  {%- if config.description %}
+  <p class="lede">{{ config.description }}</p>
+  {%- endif %}
+</section>
 {%- set posts_section = get_section(path=config.extra.posts_section) %}
 {%- set posts = posts_section.pages %}
 {%- for post in posts %}
@@ -9,7 +16,7 @@
 {%- if not loop.first %}
 </ul>
 {%- endif %}
-<h1 class="label">{{ post.year or "notes" }}</h1>
+<h2 class="eyebrow">{{ post.year or "undated" }}</h2>
 <ul class="entries">
 {%- endif %}
   {% include "partials/entry.html" %}

@@ -1,13 +1,16 @@
 {% extends "base.html" %}
 
 {% block content %}
+<p class="eyebrow">index</p>
 <h1>{{ taxonomy.name }}</h1>
-<div class="tag-index">
+<ul class="index">
   {%- for term in terms %}
-  <a href="{{ term.permalink | safe }}">
-    <span>{{ "#" if taxonomy.name == "tags" else "" }}{{ term.name }}</span>
-    <small>{{ term.page_count }}</small>
-  </a>
+  <li>
+    <div class="row">
+      <a href="{{ term.permalink | safe }}">{{ "#" if taxonomy.name == "tags" else "" }}{{ term.name }}</a>
+      <small>{{ term.page_count }}</small>
+    </div>
+  </li>
   {%- endfor %}
-</div>
+</ul>
 {% endblock content %}

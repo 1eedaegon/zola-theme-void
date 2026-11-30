@@ -1,35 +1,20 @@
 # void
 
-A quiet dark theme for [Zola](https://www.getzola.org): the surface is empty, the structure is not.
+Write notes in Markdown and publish them as a dark site drawn with dots. A grid of dots sits behind a figure or an equation, a dotted line runs from a title to its date, and a row of squares shows where a note is in its series. Each note lists the notes that link to it. Pages load no script and no web font.
 
-A page shows a title, a date and text. Underneath, notes belong to series, carry tags, cite
-references and list the notes that link to them. There is no script, no web font, no card, no
-shadow and no animation.
+[Install](#install) · [Write a note](#write-a-note) · [Configure](#configure) · [한국어](README.ko.md)
 
-![The void theme](screenshot.png)
+![The homepage of the void theme](screenshot.png)
 
-## Features
+## Install
 
-- Series, ordered, with previous and next links
-- Tags
-- Backlinks, found by Zola from the links between your notes
-- References and related notes, declared in the front matter
-- Math as MathML: no script or stylesheet to load
-- Canonical URL, Open Graph and JSON-LD metadata, Atom feed, sitemap, `robots.txt`
-- Works without JavaScript, 2 kB of CSS once compressed
-
-## Requirements
-
-Zola 0.23 or later.
-
-## Installation
+Add the theme to a site built with Zola 0.23 or later.
 
 ```sh
-cd your-site
 git submodule add https://github.com/1eedaegon/zola-theme-void themes/void
 ```
 
-Then in your `config.toml`:
+Select it in `config.toml` and declare the two taxonomies it lists. Declare both even if you do not use series.
 
 ```toml
 theme = "void"
@@ -43,21 +28,11 @@ taxonomies = [
 ]
 ```
 
-Both taxonomies must be declared, even if you do not use series.
+The homepage lists the pages of `content/posts`, newest first. Create `content/posts/_index.md` with `sort_by = "date"` in its front matter.
 
-## Content
+## Write a note
 
-The homepage lists the pages of one section, `posts` by default, newest first:
-
-```
-content/
-├── about.md
-└── posts/
-    ├── _index.md      # sort_by = "date"
-    └── a-note.md
-```
-
-A note sets what it needs in its front matter. Everything but the title is optional:
+Only the title is required. The rest adds a date, tags, a place in a series, related notes and numbered references.
 
 ```toml
 +++
@@ -70,59 +45,52 @@ tags = ["crdt", "memory"]
 series = ["distributed systems"]
 
 [extra]
-# The place of the note in its series
 series_order = 3
-# Other notes worth reading, as paths from the content directory
 related = ["posts/locality.md"]
 
-# Numbered in order: the first one is [1]
 [[extra.references]]
 title = "A comprehensive study of Convergent and Commutative Replicated Data Types"
 url = "https://inria.hal.science/inria-00555588"
 +++
 ```
 
-To cite a reference from the text, link to its number with HTML. Zola checks the anchors of
-Markdown links against the content, and the list of references is not part of it:
+Link to another note with `[text](@/posts/other.md)` and the other note lists yours under its backlinks. Cite a reference by its number with an HTML link, because Zola checks the anchors of Markdown links against the content and the reference list is drawn by the theme.
 
 ```html
 A commutative merge is one property of a state-based CRDT. <a href="#ref-1">[1]</a>
 ```
 
-Backlinks need nothing: when a note links to another with `[text](@/posts/other.md)`, the
-other one lists it.
-
-## Configuration
-
-These are the defaults. Override them in the `[extra]` section of your `config.toml`:
-
-```toml
-[extra]
-# The section listed on the homepage
-posts_section = "posts/_index.md"
-# Links of the header. A `url` is either a path of the site or a full URL.
-nav = [
-    { name = "series", url = "series" },
-    { name = "tags", url = "tags" },
-    { name = "about", url = "about" },
-]
-# Fallback author of the pages that do not set `authors`
-author = ""
-```
-
-Colors and widths are CSS custom properties at the top of `static/void.css`. To change them
-without editing the theme, copy the file to `static/void.css` in your site.
-
-## Math
-
-The theme styles MathML, which browsers draw themselves with the math font of the system.
-Zola does not write MathML from LaTeX or Typst yet, so until it does, either write MathML by
-hand or produce it with another tool:
+An image or a block of MathML alone in its paragraph is laid on a grid of dots.
 
 ```html
 <math display="block"><msup><mi>e</mi><mrow><mi>i</mi><mi>π</mi></mrow></msup><mo>+</mo><mn>1</mn><mo>=</mo><mn>0</mn></math>
 ```
 
+[A note with references, backlinks and math](content/posts/memory.md) · [The demo site](content)
+
+## Configure
+
+Set these in the `[extra]` section of your `config.toml`.
+
+| Setting | Default | Use |
+| --- | --- | --- |
+| `posts_section` | `"posts/_index.md"` | The section listed on the homepage |
+| `nav` | series, tags, about | Links of the header. Each has a `name` and a `url`, which is a path of the site or a full URL |
+| `eyebrow` | `"notes"` | The small label above the title of the homepage |
+| `author` | `""` | Author of the pages that do not set `authors`, in the structured data |
+
+Colors, the width of the column and the two dot patterns are custom properties at the top of [`static/void.css`](static/void.css). To change them, copy the file to `static/void.css` in your site.
+
+## Verification
+
+| Check | Scope |
+| --- | --- |
+| Build | The demo site of this repository, with Zola 0.23.6 |
+| Pages | Homepage, a note, a series and the tag index in Chrome 158 at 1000 px. Homepage and tag index at 390 px |
+| Metadata | Canonical URL, Open Graph and JSON-LD of a note, read in the built HTML |
+
+Other browsers and a screen reader have not been tried. Math is drawn by the browser from MathML with the math font of the system, so its look depends on the device. Zola does not convert LaTeX or Typst to MathML yet: write MathML, or produce it with another tool.
+
 ## License
 
-MIT
+MIT.

@@ -17,7 +17,12 @@
 {%- set series_pages = (series.pages | sort(attribute="extra.series_order")) if series else [] %}
 <article>
   {%- if series_name %}
-  <a class="muted" href="{{ get_taxonomy_url(kind="series", term=series_name) | safe }}">{{ series_name }}{% if page.extra.series_order %} / {{ page.extra.series_order }}{% endif %}</a>
+  <a class="eyebrow" href="{{ get_taxonomy_url(kind="series", term=series_name) | safe }}">
+    {{- series_name }}
+    <span class="steps" aria-hidden="true">
+      {%- for entry in series_pages %}<i{% if entry.permalink == page.permalink %} class="on"{% endif %}></i>{% endfor -%}
+    </span>
+  </a>
   {%- endif %}
   <h1>{{ page.title }}</h1>
   {%- if page.date %}

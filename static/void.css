@@ -1,15 +1,22 @@
-/* void: an empty surface, a rich structure. No script, no web font, no motion. */
+/* void: an empty surface drawn with dots. No script, no web font, no motion. */
 
 :root {
   color-scheme: dark;
   --bg: #111;
   --fg: #bcbcbc;
+  --ink: #e6e6e6;
   --muted: #858585;
   --accent: #a4b5a9;
   --rule: #333;
+  --dot: #2e2e2e;
+  --dot-strong: #4a4a4a;
   --width: 640px;
   --mono: ui-monospace, SFMono-Regular, Consolas, monospace;
   --sans: system-ui, sans-serif;
+
+  /* The two patterns everything is drawn with: a grid of dots and a line of dots */
+  --grid: radial-gradient(var(--dot) 0.8px, transparent 1.2px) 0 0 / 12px 12px;
+  --line: radial-gradient(var(--dot-strong) 0.8px, transparent 1.2px) 0 50% / 6px 6px repeat-x;
 }
 
 * {
@@ -31,14 +38,24 @@ footer {
   padding-inline: 24px;
 }
 
-/* Header: a five pixel square leads home */
+/* Header: a five pixel square leads home, a line of dots closes it */
 
 header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding-top: 70px;
-  margin-bottom: 72px;
+  padding-top: 56px;
+  padding-bottom: 14px;
+  margin-bottom: 56px;
+  background: var(--line);
+  background-position: 0 100%;
+  background-origin: content-box;
+  background-clip: content-box;
+}
+
+header > * {
+  /* Lifts the content off the line of dots drawn at the bottom of the content box */
+  margin-bottom: 14px;
 }
 
 nav {
@@ -61,13 +78,23 @@ nav {
   background: var(--accent);
 }
 
+/* Footer: the grid of dots fades into the page */
+
 footer {
   margin-top: 72px;
   padding-bottom: 60px;
-  display: flex;
-  gap: 20px;
   color: var(--muted);
   font-size: 12px;
+}
+
+footer::before {
+  content: "";
+  display: block;
+  height: 60px;
+  margin-bottom: 18px;
+  background: var(--grid);
+  -webkit-mask-image: linear-gradient(to bottom, #000, transparent);
+  mask-image: linear-gradient(to bottom, #000, transparent);
 }
 
 /* Links */
@@ -80,11 +107,12 @@ a {
 a:hover,
 a:focus-visible {
   color: var(--accent);
-  text-decoration: underline;
+  text-decoration: underline dotted;
+  text-underline-offset: 4px;
 }
 
 a:focus-visible {
-  outline: 1px solid var(--accent);
+  outline: 1px dotted var(--accent);
   outline-offset: 5px;
 }
 
@@ -103,6 +131,7 @@ small,
 }
 
 h1 {
+  color: var(--ink);
   font-size: 25px;
   font-weight: 500;
   line-height: 1.3;
@@ -120,19 +149,139 @@ p {
   margin: 0 0 1.4em;
 }
 
-/* Lists of posts */
+/* A label above a title: a cursor, then small capitals */
 
-.entries {
-  list-style: none;
-  padding: 0;
-  margin: 24px 0 48px;
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
 }
 
-.entries li {
-  display: grid;
-  grid-template-columns: 76px 1fr;
-  gap: 12px;
-  margin: 0 0 24px;
+.eyebrow::before {
+  content: "";
+  flex: none;
+  width: 5px;
+  height: 9px;
+  background: var(--muted);
+}
+
+/* The place in a series: one square per note, the current one lit */
+
+.steps {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.steps i {
+  width: 5px;
+  height: 5px;
+  background: var(--dot-strong);
+}
+
+.steps .on {
+  background: var(--accent);
+}
+
+/* A field: a grid of dots with two corner marks */
+
+.field {
+  position: relative;
+  padding: 26px 22px;
+  background: var(--grid);
+}
+
+.field::before,
+.field::after {
+  content: "";
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border: 0 solid var(--muted);
+}
+
+.field::before {
+  top: 0;
+  left: 0;
+  border-width: 1px 0 0 1px;
+}
+
+.field::after {
+  right: 0;
+  bottom: 0;
+  border-width: 0 1px 1px 0;
+}
+
+/* Homepage */
+
+.hero {
+  margin-bottom: 56px;
+}
+
+.hero h1 {
+  margin: 14px 0 10px;
+  font-size: 44px;
+  line-height: 1.05;
+  letter-spacing: -0.06em;
+}
+
+.hero h1 span {
+  color: var(--muted);
+}
+
+.hero .lede {
+  margin: 0;
+  max-width: 44ch;
+  color: var(--muted);
+}
+
+/* Lists: a name, a line of dots, a number */
+
+.entries,
+.index {
+  list-style: none;
+  padding: 0;
+  margin: 18px 0 48px;
+}
+
+.entries li,
+.index li {
+  margin: 0 0 18px;
+}
+
+.row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.row > a {
+  color: var(--ink);
+}
+
+.row > a:hover,
+.row > a:focus-visible {
+  color: var(--accent);
+}
+
+.row::after {
+  content: "";
+  order: 1;
+  flex: 1;
+  min-width: 24px;
+  height: 6px;
+  background: var(--line);
+}
+
+.row > time,
+.row > small {
+  order: 2;
+  flex: none;
+  font-size: 12px;
 }
 
 .entries small {
@@ -140,28 +289,20 @@ p {
   font-size: 11px;
 }
 
+.index a {
+  color: var(--accent);
+}
+
 .tags {
   display: flex;
   gap: 14px;
   flex-wrap: wrap;
+  margin-top: 10px;
   color: var(--accent);
   font-size: 12px;
 }
 
-.tag-index {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 18px 40px;
-  margin-top: 28px;
-}
-
-.tag-index a {
-  display: flex;
-  justify-content: space-between;
-  color: var(--accent);
-}
-
-/* A series: dots on a dotted line */
+/* A series: squares on a dotted line */
 
 .sequence {
   list-style: none;
@@ -172,7 +313,7 @@ p {
 .sequence li {
   position: relative;
   padding: 0 0 22px 24px;
-  border-left: 1px dotted #444;
+  border-left: 1px dotted var(--dot-strong);
   margin-left: 4px;
 }
 
@@ -205,7 +346,14 @@ p {
 
 .meta-block {
   margin-top: 44px;
+  padding-top: 20px;
   font-size: 13px;
+  background: var(--line);
+  background-position: 0 0;
+}
+
+.meta-block h2 {
+  margin-top: 0;
 }
 
 .meta-block ul,
@@ -224,22 +372,33 @@ p {
 
 /* The article itself */
 
+article > time,
+article > time + small {
+  font-size: 12px;
+}
+
 .prose {
   font: 16px/1.85 var(--sans);
-  margin-top: 48px;
+  margin-top: 44px;
   overflow-wrap: anywhere;
 }
 
 .prose a,
 .references a {
   color: var(--accent);
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  text-decoration: underline dotted;
+  text-underline-offset: 4px;
+}
+
+.prose a:hover,
+.references a:hover {
+  text-decoration-style: solid;
 }
 
 .prose h2,
 .prose h3,
 .prose h4 {
+  color: var(--ink);
   font-family: var(--mono);
   font-weight: 500;
   line-height: 1.4;
@@ -261,21 +420,31 @@ p {
   margin: 0 0 1.4em;
 }
 
+.prose ul {
+  list-style: square;
+}
+
 .prose li {
   margin: 0.3em 0;
+}
+
+.prose li::marker {
+  color: var(--muted);
+  font-size: 0.7em;
 }
 
 .prose blockquote {
   margin: 0 0 1.4em;
   padding-left: 16px;
-  border-left: 1px dotted #555;
+  border-left: 1px dotted var(--muted);
   color: var(--muted);
 }
 
 .prose hr {
   border: 0;
-  border-top: 1px dotted #444;
+  height: 6px;
   margin: 2.4em 0;
+  background: var(--line);
 }
 
 .prose img {
@@ -284,18 +453,21 @@ p {
 
 .prose code {
   font: 0.85em var(--mono);
+  color: var(--ink);
 }
 
 .prose pre {
   overflow: auto;
   font: 13px/1.7 var(--mono);
-  padding: 12px 0;
+  padding: 14px 0;
   margin: 0 0 1.4em;
+  border-block: 1px dotted var(--dot-strong);
   background: transparent !important;
 }
 
 .prose pre code {
   font: inherit;
+  color: inherit;
 }
 
 .prose table {
@@ -308,7 +480,7 @@ p {
 .prose th {
   padding: 8px;
   text-align: left;
-  border-bottom: 1px solid var(--rule);
+  border-bottom: 1px dotted var(--dot-strong);
 }
 
 .prose th {
@@ -326,14 +498,51 @@ p {
   display: inline;
 }
 
+/* A figure or an equation on its own is laid on a field */
+
+.prose p:has(> math[display="block"]:only-child),
+.prose p:has(> img:only-child) {
+  position: relative;
+  margin: 2em 0;
+  padding: 22px;
+  background: var(--grid);
+  text-align: center;
+}
+
+.prose p:has(> math[display="block"]:only-child)::before,
+.prose p:has(> math[display="block"]:only-child)::after,
+.prose p:has(> img:only-child)::before,
+.prose p:has(> img:only-child)::after {
+  content: "";
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border: 0 solid var(--muted);
+}
+
+.prose p:has(> math[display="block"]:only-child)::before,
+.prose p:has(> img:only-child)::before {
+  top: 0;
+  left: 0;
+  border-width: 1px 0 0 1px;
+}
+
+.prose p:has(> math[display="block"]:only-child)::after,
+.prose p:has(> img:only-child)::after {
+  right: 0;
+  bottom: 0;
+  border-width: 0 1px 1px 0;
+}
+
 /* Math is MathML, drawn by the browser with the math font of the system */
 
 math {
+  color: var(--ink);
   font-size: 1.06em;
 }
 
 math[display="block"] {
-  margin: 30px 0;
+  margin: 0;
   overflow-x: auto;
   overflow-y: hidden;
   padding-block: 2px;
@@ -393,8 +602,8 @@ math > mtable.multiline-equation mtr:not(:last-child) mtd {
 
 @media (max-width: 480px) {
   header {
-    padding-top: 35px;
-    margin-bottom: 48px;
+    padding-top: 28px;
+    margin-bottom: 40px;
   }
 
   main,
@@ -403,16 +612,17 @@ math > mtable.multiline-equation mtr:not(:last-child) mtd {
     padding-inline: 20px;
   }
 
-  .entries li {
-    grid-template-columns: 58px 1fr;
-    gap: 8px;
-  }
-
-  .tag-index {
-    grid-template-columns: 1fr;
+  .hero h1 {
+    font-size: 34px;
   }
 
   h1 {
     font-size: 23px;
+  }
+
+  .field,
+  .prose p:has(> math[display="block"]:only-child),
+  .prose p:has(> img:only-child) {
+    padding: 18px 12px;
   }
 }
