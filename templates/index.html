@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block content %}
+{%- set posts_section = get_section(path=config.extra.posts_section) %}
+{%- set posts = posts_section.pages %}
+{%- for post in posts %}
+{#- Posts come newest first: a year is announced once, above its first post #}
+{%- if loop.first or posts[loop.index0 - 1].year != post.year %}
+{%- if not loop.first %}
+</ul>
+{%- endif %}
+<h1 class="label">{{ post.year or "notes" }}</h1>
+<ul class="entries">
+{%- endif %}
+  {% include "partials/entry.html" %}
+{%- if loop.last %}
+</ul>
+{%- endif %}
+{%- endfor %}
+{% endblock content %}

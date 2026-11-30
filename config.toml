@@ -1,0 +1,23 @@
+# The configuration of the demo site. When using void as a theme, copy what you need from here.
+base_url = "https://example.com"
+title = "void"
+description = "Personal notes on computation."
+default_language = "en"
+
+compile_sass = false
+generate_feeds = true
+feed_filenames = ["atom.xml"]
+
+taxonomies = [
+    { name = "tags" },
+    { name = "series" },
+]
+
+[extra]
+posts_section = "posts/_index.md"
+nav = [
+    { name = "series", url = "series" },
+    { name = "tags", url = "tags" },
+    { name = "about", url = "about" },
+]
+author = ""

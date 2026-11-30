@@ -1,0 +1,10 @@
+{#- A line of a list of posts. Expects `post`. -#}
+<li>
+    <time{% if post.date %} datetime="{{ post.date }}"{% endif %}>{{ post.date | date(format="%m.%d") if post.date else "" }}</time>
+    <div>
+      <a href="{{ post.permalink | safe }}">{{ post.title }}</a>
+      {%- if post.taxonomies.series %}
+      <small>{{ post.taxonomies.series | first }}{% if post.extra.series_order %} · {{ post.extra.series_order }}{% endif %}</small>
+      {%- endif %}
+    </div>
+  </li>

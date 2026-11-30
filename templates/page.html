@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+
+{% block head %}
+{%- if page.date %}
+<meta property="article:published_time" content="{{ page.date }}">
+{%- if page.updated %}
+<meta property="article:modified_time" content="{{ page.updated }}">
+{%- endif %}
+{% include "partials/json_ld.html" %}
+{%- endif %}
+{% endblock head %}
+
+{% block content %}
+{#- A page belongs to at most one series, at the place given by `extra.series_order` #}
+{%- set series_name = page.taxonomies?.series?[0] %}
+{%- set series = get_taxonomy_term(kind="series", term=series_name) if series_name else none %}
+{%- set series_pages = (series.pages | sort(attribute="extra.series_order")) if series else [] %}
+<article>
+  {%- if series_name %}
+  <a class="muted" href="{{ get_taxonomy_url(kind="series", term=series_name) | safe }}">{{ series_name }}{% if page.extra.series_order %} / {{ page.extra.series_order }}{% endif %}</a>
+  {%- endif %}
+  <h1>{{ page.title }}</h1>
+  {%- if page.date %}
+  <time datetime="{{ page.date }}">{{ page.date | date(format="%Y.%m.%d") }}</time>
+  <small>· {{ page.reading_time }} min</small>
+  {%- endif %}
+  {%- if page.taxonomies.tags %}
+  <div class="tags">
+    {%- for tag in page.taxonomies.tags %}
+    <a href="{{ get_taxonomy_url(kind="tags", term=tag) | safe }}">#{{ tag }}</a>
+    {%- endfor %}
+  </div>
+  {%- endif %}
+
+  <div class="prose">{{ page.content | safe }}</div>
+
+  {%- if page.extra.references %}
+  <section class="meta-block references">
+    <h2 class="label">references</h2>
+    <ol>
+      {%- for reference in page.extra.references %}
+      <li id="ref-{{ loop.index }}"><a href="{{ reference.url | safe }}">[{{ loop.index }}] {{ reference.title }} ↗</a></li>
+      {%- endfor %}
+    </ol>
+  </section>
+  {%- endif %}
+
+  {%- if page.extra.related %}
+  <section class="meta-block">
+    <h2 class="label">related notes</h2>
+    <ul>
+      {%- for path in page.extra.related %}
+      {%- set related = get_page(path=path) %}
+      <li><a href="{{ related.permalink | safe }}">→ {{ related.title }}</a></li>
+      {%- endfor %}
+    </ul>
+  </section>
+  {%- endif %}
+
+  {%- if page.backlinks %}
+  <section class="meta-block">
+    <h2 class="label">backlinks</h2>
+    <ul>
+      {%- for backlink in page.backlinks %}
+      <li><a href="{{ backlink.permalink | safe }}">← {{ backlink.title or backlink.permalink }}</a></li>
+      {%- endfor %}
+    </ul>
+  </section>
+  {%- endif %}
+
+  {%- if series_pages | length > 1 %}
+  <section class="meta-block">
+    <h2 class="label">{{ series_name }}</h2>
+    <ol class="sequence">
+      {%- for entry in series_pages %}
+      <li>
+        {%- if entry.permalink == page.permalink %}
+        <span aria-current="page">{{ entry.title }}</span>
+        {%- else %}
+        <a href="{{ entry.permalink | safe }}">{{ entry.title }}</a>
+        {%- endif %}
+      </li>
+      {%- endfor %}
+    </ol>
+    {%- for entry in series_pages %}
+    {%- if entry.permalink == page.permalink %}
+    <div class="pager">
+      {%- if not loop.first %}
+      <a href="{{ series_pages[loop.index0 - 1].permalink | safe }}" rel="prev">← previous</a>
+      {%- else %}
+      <span></span>
+      {%- endif %}
+      {%- if not loop.last %}
+      <a href="{{ series_pages[loop.index0 + 1].permalink | safe }}" rel="next">next →</a>
+      {%- endif %}
+    </div>
+    {%- endif %}
+    {%- endfor %}
+  </section>
+  {%- endif %}
+</article>
+{% endblock content %}

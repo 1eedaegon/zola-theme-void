@@ -1,0 +1,47 @@
+{#- What the current page is about, whatever its kind: a page, a section or a taxonomy -#}
+{%- set subject = page or section or term or taxonomy -%}
+{%- set heading = subject?.title or subject?.name or "" -%}
+{%- set meta_title = (heading ~ " · " ~ config.title) if heading and heading != config.title else config.title -%}
+{%- set meta_description = page?.description or section?.description or config.description or "" -%}
+{%- set meta_url = current_url or config.base_url -%}
+<!doctype html>
+<html lang="{{ lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ meta_title }}</title>
+  <meta name="description" content="{{ meta_description }}">
+  <link rel="canonical" href="{{ meta_url | safe }}">
+  <meta property="og:site_name" content="{{ config.title }}">
+  <meta property="og:title" content="{{ heading or config.title }}">
+  <meta property="og:description" content="{{ meta_description }}">
+  <meta property="og:url" content="{{ meta_url | safe }}">
+  <meta property="og:type" content="{{ "article" if page and page.date else "website" }}">
+  <meta name="twitter:card" content="summary">
+  {%- if config.generate_feeds %}
+  {%- for feed in config.feed_filenames %}
+  <link rel="alternate" type="application/{{ "atom" if feed is ending_with(pat="atom.xml") else "rss" }}+xml" title="{{ config.title }}" href="{{ get_url(path=feed, trailing_slash=false) | safe }}">
+  {%- endfor %}
+  {%- endif %}
+  <link rel="stylesheet" href="{{ get_url(path="void.css", trailing_slash=false, cachebust=true) | safe }}">
+  {%- block head %}{% endblock head %}
+</head>
+<body>
+  <header>
+    <a class="home" href="{{ config.base_url | safe }}" aria-label="{{ config.title }}"></a>
+    <nav aria-label="Main">
+      {%- for item in config.extra.nav %}
+      <a href="{{ (item.url if item.url is containing(pat="://") else get_url(path=item.url, trailing_slash=true)) | safe }}">{{ item.name }}</a>
+      {%- endfor %}
+    </nav>
+  </header>
+  <main>
+    {%- block content %}{% endblock content %}
+  </main>
+  <footer>
+    {%- if config.generate_feeds %}
+    <a href="{{ get_url(path=config.feed_filenames | first, trailing_slash=false) | safe }}">rss</a>
+    {%- endif %}
+  </footer>
+</body>
+</html>

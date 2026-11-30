@@ -1,0 +1,23 @@
+name = "void"
+description = "A quiet dark theme for notes: an empty surface over series, tags, references and backlinks"
+license = "MIT"
+homepage = "https://github.com/1eedaegon/zola-theme-void"
+tags = ["blog", "minimal", "dark", "series", "math"]
+min_version = "0.23.0"
+demo = "https://1eedaegon.github.io"
+
+[extra]
+# The section listed on the homepage
+posts_section = "posts/_index.md"
+# Links of the header. A `url` is either a path of the site or a full URL.
+nav = [
+    { name = "series", url = "series" },
+    { name = "tags", url = "tags" },
+    { name = "about", url = "about" },
+]
+# Fallback author of the pages that do not set `authors`
+author = ""
+
+[author]
+name = "1eedaegon"
+homepage = "https://github.com/1eedaegon"
