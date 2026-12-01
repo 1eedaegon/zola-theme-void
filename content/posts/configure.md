@@ -41,8 +41,9 @@ A note shows its own picture in previews when its front matter sets `image` unde
 ## Colours
 
 Colours and sizes are custom properties, declared once at the top of `void.css`. The page is dark
-or light as the system of the reader asks: the colours below are the dark ones, and a media
-query under them gives the light ones.
+or light as the system of the reader asks, and the disc at the end of the header switches to the
+other one and remembers it. The colours below are the dark ones, and the light ones follow them
+in the file.
 
 ```css
 :root {

@@ -26,6 +26,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark light">
+  {#- The only script of the page: it applies the scheme the reader picked before anything is drawn #}
+  <script>try{var scheme=localStorage.getItem("scheme");if(scheme)document.documentElement.dataset.scheme=scheme}catch(e){}</script>
   <title>{{ meta_title }}</title>
   <meta name="description" content="{{ meta_description }}">
   <link rel="canonical" href="{{ meta_url | safe }}">
@@ -53,6 +55,8 @@
       {%- for item in config.extra.nav %}
       <a href="{{ (item.url if item.url is containing(pat="://") else get_url(path=item.url, trailing_slash=true)) | safe }}">{{ item.name }}</a>
       {%- endfor %}
+      {#- Shown by the script below: without it, the page follows the system #}
+      <button class="scheme" type="button" aria-label="Switch between dark and light" hidden></button>
     </nav>
   </header>
   <main>
@@ -63,5 +67,24 @@
     <a href="{{ get_url(path=config.feed_filenames | first, trailing_slash=false) | safe }}">rss</a>
     {%- endif %}
   </footer>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const button = document.querySelector(".scheme");
+      const system = () => (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+      button.hidden = false;
+      button.addEventListener("click", () => {
+        const picked = (root.dataset.scheme || system()) === "dark" ? "light" : "dark";
+        // Picking what the system asks for anyway goes back to following it
+        const follows = picked === system();
+        if (follows) delete root.dataset.scheme;
+        else root.dataset.scheme = picked;
+        try {
+          if (follows) localStorage.removeItem("scheme");
+          else localStorage.setItem("scheme", picked);
+        } catch (e) {}
+      });
+    })();
+  </script>
 </body>
 </html>

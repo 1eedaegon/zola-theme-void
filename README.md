@@ -1,6 +1,6 @@
 # void
 
-Write notes in Markdown and publish them as a site drawn with dots, dark or light as the reader's system asks. A grid of dots sits behind a figure or an equation, a dotted line runs from a title to its date, and a row of squares shows where a note is in its series. Each note ends with the notes nearest to it. Pages load no script and no web font.
+Write notes in Markdown and publish them as a site drawn with dots, dark or light as the reader's system asks, or as the reader picks with the switch of the header. A grid of dots sits behind a figure or an equation, a dotted line runs from a title to its date, and a row of squares shows where a note is in its series. Each note ends with the notes nearest to it. Pages load no script file and no web font: the only script is a few inline lines that remember the dark or light choice.
 
 [Demo](https://1eedaegon.github.io/zola-theme-void/) · [Install](https://github.com/1eedaegon/zola-theme-void#install) · [Write a note](https://github.com/1eedaegon/zola-theme-void#write-a-note) · [Configure](https://github.com/1eedaegon/zola-theme-void#configure) · [한국어](https://github.com/1eedaegon/zola-theme-void/blob/main/README.ko.md)
 
@@ -90,6 +90,7 @@ Colors, in a dark and a light set, the width of the column and the two dot patte
 | Build | The demo site of this repository, with Zola 0.23.6 and with the development branch of Zola. Both write the same files |
 | Gallery | `generate_docs.py` of getzola/themes processes the theme without an error |
 | Pages | Homepage, the Markdown and math notes, a series and the tag index in Chrome 158 at 1000 px. Homepage and tag index at 390 px |
+| Dark and light | The switch of the header in Chrome 158, driven over the DevTools protocol: it follows the system, a click picks the other scheme and the choice survives a new page, and picking what the system asks for goes back to following it |
 | Metadata | Every page of the demo has a description of its own and JSON-LD that parses, checked by a script on the built HTML. Rich result validators have not been run |
 
 Other browsers and a screen reader have not been tried. Math is drawn by the browser from MathML with the math font of the system, so its look depends on the device. Zola does not convert LaTeX or Typst to MathML yet: write MathML, or produce it with another tool, as the [math note of the demo](https://1eedaegon.github.io/zola-theme-void/posts/math/) does.
