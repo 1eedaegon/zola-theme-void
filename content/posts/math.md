@@ -10,23 +10,9 @@ series = ["using void"]
 [extra]
 series_order = 5
 
-[[extra.references]]
-id = "mathml"
-title = "MathML Core"
-url = "https://www.w3.org/TR/mathml-core/"
-
-[[extra.references]]
-id = "math-core"
-title = "math-core: LaTeX to MathML Core"
-url = "https://github.com/tmke8/math-core"
-
-[[extra.references]]
-id = "typst"
-title = "Typst: HTML export"
-url = "https://typst.app/docs/reference/html/"
 +++
 
-Equations on this site are MathML. [@mathml] The browser lays them out itself,
+Equations on this site are [MathML](https://www.w3.org/TR/mathml-core/ "MathML Core"). The browser lays them out itself,
 with the math font of the system: there is no script to run and no font to download.
 
 In a sentence, an equation such as <math><msub><mi>s</mi><mn>1</mn></msub><mo>⊔</mo><msub><mi>s</mi><mn>2</mn></msub><mo>=</mo><msub><mi>s</mi><mn>2</mn></msub><mo>⊔</mo><msub><mi>s</mi><mn>1</mn></msub></math> follows the size and the colour of the text around
@@ -40,7 +26,7 @@ Zola does not turn LaTeX or Typst into MathML yet, so a note holds the MathML it
 writes that by hand. The equations of this page were written in LaTeX and in Typst, converted
 once, and pasted in.
 
-This LaTeX, converted with math-core: [@math-core]
+This LaTeX, converted with [math-core](https://github.com/tmke8/math-core "math-core: LaTeX to MathML Core"):
 
 ```latex
 \begin{pmatrix} a & b \\ c & d \end{pmatrix}
@@ -50,7 +36,7 @@ This LaTeX, converted with math-core: [@math-core]
 
 <math display="block"><mrow><mo>(</mo><mtable displaystyle="false" scriptlevel="0"><mtr><mtd><mi>a</mi></mtd><mtd><mi>b</mi></mtd></mtr><mtr><mtd><mi>c</mi></mtd><mtd><mi>d</mi></mtd></mtr></mtable><mo rspace="0.1667em">)</mo></mrow><mrow><mo>(</mo><mtable displaystyle="false" scriptlevel="0"><mtr><mtd><mi>x</mi></mtd></mtr><mtr><mtd><mi>y</mi></mtd></mtr></mtable><mo>)</mo></mrow><mo>=</mo><mrow><mo>(</mo><mtable displaystyle="false" scriptlevel="0"><mtr><mtd><mi>a</mi><mi>x</mi><mo>+</mo><mi>b</mi><mi>y</mi></mtd></mtr><mtr><mtd><mi>c</mi><mi>x</mi><mo>+</mo><mi>d</mi><mi>y</mi></mtd></mtr></mtable><mo>)</mo></mrow></math>
 
-And this Typst, converted with the HTML export of its compiler: [@typst]
+And this Typst, converted with the [HTML export](https://typst.app/docs/reference/html/ "Typst: HTML export") of its compiler:
 
 ```typ
 (a + b)^2 &= a^2 + 2 a b + b^2 \

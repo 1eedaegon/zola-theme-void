@@ -12,13 +12,7 @@ series_order = 3
 related = ["posts/locality.md"]
 
 [[extra.references]]
-id = "study"
-title = "A comprehensive study of Convergent and Commutative Replicated Data Types"
-url = "https://inria.hal.science/inria-00555588"
-
-[[extra.references]]
-id = "crdt"
-title = "Conflict-free Replicated Data Types"
+title = "Shapiro et al., Conflict-free Replicated Data Types (2011)"
 url = "https://inria.hal.science/inria-00609399"
 +++
 
@@ -27,11 +21,14 @@ of its state.
 
 Each replica evolves independently. As discussed in
 [The nature of convergence](@/posts/convergence.md), a commutative merge is one property of a
-state-based CRDT. [@study] [@crdt]
+state-based CRDT, as the
+[comprehensive study](https://inria.hal.science/inria-00555588 "A comprehensive study of Convergent and Commutative Replicated Data Types")
+of them and the [paper that named them](https://inria.hal.science/inria-00609399) show.
 
 <math display="block"><mrow><msub><mi>s</mi><mn>1</mn></msub><mo>⊔</mo><msub><mi>s</mi><mn>2</mn></msub><mo>=</mo><msub><mi>s</mi><mn>2</mn></msub><mo>⊔</mo><msub><mi>s</mi><mn>1</mn></msub></mrow></math>
 
 Associativity and idempotence are also required for a join-semilattice merge: the state
-<math><msub><mi>s</mi><mn>1</mn></msub></math> absorbs anything it has already seen.[^order]
+<math><msub><mi>s</mi><mn>1</mn></msub></math> absorbs anything it has already seen, which the
+[same study](https://inria.hal.science/inria-00555588) proves.[^order]
 
 [^order]: Which is why the order of delivery does not have to be controlled.

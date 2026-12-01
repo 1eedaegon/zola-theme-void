@@ -32,7 +32,7 @@ The homepage lists the pages of `content/posts`, newest first. Create `content/p
 
 ## Write a note
 
-Only the title is required. The rest adds a date, a description printed under the title, tags, a place in a series, notes to see also and numbered references.
+Only the title is required. The rest adds a date, a description printed under the title, tags, a place in a series and notes to see also. References need nothing there: they come from the links of the text.
 
 ```toml
 +++
@@ -49,31 +49,23 @@ series = ["distributed systems"]
 series_order = 3
 related = ["posts/locality.md"]
 
-[[extra.references]]
-id = "study"
-title = "A comprehensive study of Convergent and Commutative Replicated Data Types"
-url = "https://inria.hal.science/inria-00555588"
-
-[[extra.references]]
-id = "crdt"
-title = "Conflict-free Replicated Data Types"
-url = "https://inria.hal.science/inria-00609399"
 +++
 ```
 
-Cite a reference by its `id`. The theme numbers the references in the order of the front matter and turns each citation into a link to its source, so no number is written by hand.
+A source is a link that leaves the site, written where the note relies on it. The theme puts a number after each of these links and lists them under the note as its references, in the order they come. The address tells two sources apart: linking one again gives its number again. No number is written by hand.
 
 ```md
-A commutative merge is one property of a state-based CRDT. [@study] [@crdt]
+A commutative merge is one property of a state-based CRDT, as the
+[comprehensive study](https://inria.hal.science/inria-00555588 "A comprehensive study of Convergent and Commutative Replicated Data Types")
+of them and the [paper that named them](https://inria.hal.science/inria-00609399) show.
 ```
 
-A note points to three kinds of things, each written its own way.
+In the list, a source goes by the title of its link, or by its text. `[[extra.references]]` in the front matter is optional: an entry with the `url` of a link gives that source its `title`, and any other entry is a source the text does not link, listed after the others.
 
 | To | Written | What happens |
 | --- | --- | --- |
 | Another note | `[text](@/posts/other.md)` | Zola fails the build when the note is missing, and the other note counts yours as near under *see also* |
-| A page elsewhere | `[text](https://example.org)` | The link is marked with an arrow |
-| A source | `[@id]`, with a reference in the front matter | A number in the text, and the source in the list under the note |
+| A page elsewhere | `[text](https://example.org)` | A number after the link, and the page in the references under the note |
 
 The list under *see also* is worked out by the theme, with nothing to write for it: up to five notes, nearest first. A note is near when it links to this one or shares its tags, a rare tag counting more than a common one. `related` is only for the notes you want there whatever the theme finds: they come first.
 

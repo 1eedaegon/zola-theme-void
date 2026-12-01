@@ -3,7 +3,6 @@
 {%- set authors = page.authors or ([config.extra.author] if config.extra.author else []) -%}
 {%- set series_name = page.taxonomies?.series?[0] -%}
 {%- set tags = page.taxonomies?.tags or [] -%}
-{%- set references = page.extra?.references or [] -%}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -27,9 +26,8 @@
   {%- if authors %},
   "author": [{% for author in authors %}{"@type": "Person", "name": {{ author | json_encode | safe }}}{% if not loop.last %}, {% endif %}{% endfor %}]
   {%- endif %}
-  {%- if references %},
-  "citation": [{% for reference in references %}{"@type": "CreativeWork", "name": {{ reference.title | json_encode | safe }}, "url": {{ reference.url | json_encode | safe }}}{% if not loop.last %}, {% endif %}{% endfor %}]
-  {%- endif %}
+  {%- set sources_as = "json" %}
+  {%- include "partials/sources.html" %}
   {%- if series_name and page.extra?.series_order %},
   "position": {{ page.extra.series_order }}
   {%- endif %},
