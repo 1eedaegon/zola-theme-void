@@ -1,8 +1,8 @@
 name = "void"
-description = "A dark theme for notes, drawn with dots: series, tags, references and nearby notes, with no script"
+description = "A theme for notes, drawn with dots, dark or light with the system: series, tags, references and nearby notes, with no script"
 license = "MIT"
 homepage = "https://github.com/1eedaegon/zola-theme-void"
-tags = ["blog", "minimal", "dark", "series", "math"]
+tags = ["blog", "minimal", "dark", "light", "series", "math"]
 min_version = "0.23.0"
 demo = "https://1eedaegon.github.io/zola-theme-void/"
 

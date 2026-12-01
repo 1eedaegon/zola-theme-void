@@ -1,6 +1,6 @@
 # void
 
-Write notes in Markdown and publish them as a dark site drawn with dots. A grid of dots sits behind a figure or an equation, a dotted line runs from a title to its date, and a row of squares shows where a note is in its series. Each note lists the notes that link to it. Pages load no script and no web font.
+Write notes in Markdown and publish them as a site drawn with dots, dark or light as the reader's system asks. A grid of dots sits behind a figure or an equation, a dotted line runs from a title to its date, and a row of squares shows where a note is in its series. Each note ends with the notes nearest to it. Pages load no script and no web font.
 
 [Demo](https://1eedaegon.github.io/zola-theme-void/) · [Install](https://github.com/1eedaegon/zola-theme-void#install) · [Write a note](https://github.com/1eedaegon/zola-theme-void#write-a-note) · [Configure](https://github.com/1eedaegon/zola-theme-void#configure) · [한국어](https://github.com/1eedaegon/zola-theme-void/blob/main/README.ko.md)
 
@@ -81,7 +81,7 @@ Set these in the `[extra]` section of your `config.toml`.
 | `author` | `""` | Author of the pages that do not set `authors`, in the structured data |
 | `image` | `""` | Picture of link previews: a file of the site or a full URL. A page overrides it with `image` under `[extra]` in its front matter |
 
-Colors, the width of the column and the two dot patterns are custom properties at the top of [`static/void.css`](https://github.com/1eedaegon/zola-theme-void/blob/main/static/void.css). To change them, copy the file to `static/void.css` in your site.
+Colors, in a dark and a light set, the width of the column and the two dot patterns are custom properties at the top of [`static/void.css`](https://github.com/1eedaegon/zola-theme-void/blob/main/static/void.css). To change them, copy the file to `static/void.css` in your site.
 
 ## Verification
 

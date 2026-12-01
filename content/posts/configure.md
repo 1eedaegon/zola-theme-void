@@ -40,7 +40,9 @@ A note shows its own picture in previews when its front matter sets `image` unde
 
 ## Colours
 
-Colours and sizes are custom properties, declared once at the top of `void.css`.
+Colours and sizes are custom properties, declared once at the top of `void.css`. The page is dark
+or light as the system of the reader asks: the colours below are the dark ones, and a media
+query under them gives the light ones.
 
 ```css
 :root {
