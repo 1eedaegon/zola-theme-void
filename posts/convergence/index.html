@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <script>try{var scheme=localStorage.getItem("scheme");if(scheme)document.documentElement.dataset.scheme=scheme}catch(e){}</script>
+  <title>The nature of convergence · void</title>
+  <meta name="description" content="What it takes for replicas that diverged to agree again.">
+  <meta name="author" content="1eedaegon">
+  <link rel="canonical" href="https://1eedaegon.github.io/zola-theme-void/posts/convergence/">
+  <meta property="og:site_name" content="void">
+  <meta property="og:title" content="The nature of convergence">
+  <meta property="og:description" content="What it takes for replicas that diverged to agree again.">
+  <meta property="og:url" content="https://1eedaegon.github.io/zola-theme-void/posts/convergence/">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en">
+  <meta property="og:image" content="https://1eedaegon.github.io/zola-theme-void/void-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" type="application/atom+xml" title="void" href="https://1eedaegon.github.io/zola-theme-void/atom.xml">
+  <link rel="stylesheet" href="https://1eedaegon.github.io/zola-theme-void/void.css?h=ae64888e36986617e80d">
+<meta property="article:published_time" content="2025-11-18">
+<meta property="article:tag" content="crdt">
+<meta property="article:tag" content="distributed">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "The nature of convergence",
+  "description": "What it takes for replicas that diverged to agree again.",
+  "url": "https://1eedaegon.github.io/zola-theme-void/posts/convergence/",
+  "mainEntityOfPage": "https://1eedaegon.github.io/zola-theme-void/posts/convergence/",
+  "inLanguage": "en",
+  "datePublished": "2025-11-18",
+  "dateModified": "2025-11-18",
+  "wordCount": 91,
+  "keywords": ["crdt","distributed"]
+,
+  "image": "https://1eedaegon.github.io/zola-theme-void/void-card.png",
+  "author": [{"@type": "Person", "name": "1eedaegon", "url": "https://github.com/1eedaegon"}],
+  "position": 2,
+  "isPartOf": [
+    {"@type": "CreativeWorkSeries", "name": "distributed systems", "url": "https://1eedaegon.github.io/zola-theme-void/series/distributed-systems/"},
+    {"@type": "Blog", "name": "void", "url": "https://1eedaegon.github.io/zola-theme-void/"}
+  ]
+}
+</script><script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "void", "item": "https://1eedaegon.github.io/zola-theme-void/"},
+    {"@type": "ListItem", "position": 2, "name": "notes", "item": "https://1eedaegon.github.io/zola-theme-void/posts/"},
+    {"@type": "ListItem", "position": 3, "name": "The nature of convergence", "item": "https://1eedaegon.github.io/zola-theme-void/posts/convergence/"}
+  ]
+}
+</script>
+
+
+</head>
+<body>
+  <header>
+    <a class="home" href="https://1eedaegon.github.io/zola-theme-void/" aria-label="void"></a>
+    <nav aria-label="Main">
+      <a href="https://1eedaegon.github.io/zola-theme-void/series/">series</a>
+      <a href="https://1eedaegon.github.io/zola-theme-void/tags/">tags</a>
+      <a href="https://1eedaegon.github.io/zola-theme-void/search/">search</a>
+      <a href="https://1eedaegon.github.io/zola-theme-void/about/">about</a>
+      <a href="https://1eedaegon.github.io/zola-theme-void/ko/" hreflang="ko" lang="ko">ko</a>
+      <button class="scheme" type="button" aria-label="Switch between dark and light" hidden></button>
+    </nav>
+  </header>
+  <main>
+<article>
+  <a class="eyebrow" href="https://1eedaegon.github.io/zola-theme-void/series/distributed-systems/">distributed systems
+    <span class="steps" aria-hidden="true"><i></i><i class="on"></i><i></i></span>
+  </a>
+  <h1>The nature of convergence</h1>
+  <p class="lede">What it takes for replicas that diverged to agree again.</p>
+  <time datetime="2025-11-18">2025.11.18</time>
+  <small>· 1 min</small>
+  <div class="tags">
+    <a href="https://1eedaegon.github.io/zola-theme-void/tags/crdt/">#crdt</a>
+    <a href="https://1eedaegon.github.io/zola-theme-void/tags/distributed/">#distributed</a>
+  </div>
+  <div class="prose"><p>Replicas that accept writes <a href="https://1eedaegon.github.io/zola-theme-void/posts/locality/">on their own</a> diverge. They converge again if
+merging their states does not depend on the order in which the states arrive.</p>
+<p>Three properties of the merge are enough:</p>
+<table><thead><tr><th>property</th><th>meaning</th></tr></thead><tbody>
+<tr><td>commutative</td><td>the order of two merges does not matter</td></tr>
+<tr><td>associative</td><td>the grouping of merges does not matter</td></tr>
+<tr><td>idempotent</td><td>merging the same state twice changes nothing</td></tr>
+</tbody></table>
+<p>A merge with these properties is the join of a semilattice. A counter that only grows is the
+smallest useful example:</p>
+<pre class="giallo" style="color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" ><code data-lang="rust"><span class="giallo-l"><span style="color: light-dark(#D73A49, #F97583);">fn</span><span style="color: light-dark(#6F42C1, #B392F0);"> merge</span><span>(</span><span>a</span><span style="color: light-dark(#D73A49, #F97583);">:</span><span style="color: light-dark(#6F42C1, #B392F0);"> u64</span><span>,</span><span> b</span><span style="color: light-dark(#D73A49, #F97583);">:</span><span style="color: light-dark(#6F42C1, #B392F0);"> u64</span><span>)</span><span style="color: light-dark(#D73A49, #F97583);"> -&gt;</span><span style="color: light-dark(#6F42C1, #B392F0);"> u64</span><span> {</span></span>
+<span class="giallo-l"><span>    a</span><span style="color: light-dark(#D73A49, #F97583);">.</span><span style="color: light-dark(#6F42C1, #B392F0);">max</span><span>(</span><span>b</span><span>)</span></span>
+<span class="giallo-l"><span>}</span></span></code></pre>
+<p><a href="https://1eedaegon.github.io/zola-theme-void/posts/memory/">On distributed memory</a> builds on this.</p>
+</div>
+  
+  <section class="meta-block">
+    <h2 class="label">distributed systems</h2>
+    <ol class="sequence">
+      <li>
+        <a href="https://1eedaegon.github.io/zola-theme-void/posts/locality/">Locality and coordination</a>
+      </li>
+      <li>
+        <span aria-current="page">The nature of convergence</span>
+      </li>
+      <li>
+        <a href="https://1eedaegon.github.io/zola-theme-void/posts/memory/">On distributed memory</a>
+      </li>
+    </ol>
+    <div class="pager">
+      <a href="https://1eedaegon.github.io/zola-theme-void/posts/locality/" rel="prev">← previous</a>
+      <a href="https://1eedaegon.github.io/zola-theme-void/posts/memory/" rel="next">next →</a>
+    </div>
+  </section>
+
+  
+<section class="meta-block">
+  <h2 class="label">see also</h2>
+  <ol class="nearby">
+    <li><a href="https://1eedaegon.github.io/zola-theme-void/posts/structure/">Series, tags and nearby notes</a></li>
+  </ol>
+</section>
+
+</article>
+
+  </main>
+  <footer>
+    <a href="https://1eedaegon.github.io/zola-theme-void/atom.xml">rss</a>
+  </footer>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const button = document.querySelector(".scheme");
+      const system = () => (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+      button.hidden = false;
+      button.addEventListener("click", () => {
+        const picked = (root.dataset.scheme || system()) === "dark" ? "light" : "dark";
+        // Picking what the system asks for anyway goes back to following it
+        const follows = picked === system();
+        if (follows) delete root.dataset.scheme;
+        else root.dataset.scheme = picked;
+        try {
+          if (follows) localStorage.removeItem("scheme");
+          else localStorage.setItem("scheme", picked);
+        } catch (e) {}
+      });
+    })();
+  </script>
+</body>
+</html>

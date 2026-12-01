@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <script>try{var scheme=localStorage.getItem("scheme");if(scheme)document.documentElement.dataset.scheme=scheme}catch(e){}</script>
+  <title>notes · void · page 2</title>
+  <meta name="description" content="notes: 18 notes · void · page 2">
+  <meta name="author" content="1eedaegon">
+  <link rel="canonical" href="https://1eedaegon.github.io/zola-theme-void/posts/page/2/">
+  <link rel="alternate" hreflang="en" href="https://1eedaegon.github.io/zola-theme-void/posts/">
+  <link rel="alternate" hreflang="x-default" href="https://1eedaegon.github.io/zola-theme-void/posts/">
+  <link rel="alternate" hreflang="ko" href="https://1eedaegon.github.io/zola-theme-void/ko/posts/">
+  <meta property="og:site_name" content="void">
+  <meta property="og:title" content="notes">
+  <meta property="og:description" content="notes: 18 notes · void · page 2">
+  <meta property="og:url" content="https://1eedaegon.github.io/zola-theme-void/posts/page/2/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en">
+  <meta property="og:image" content="https://1eedaegon.github.io/zola-theme-void/void-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" type="application/atom+xml" title="void" href="https://1eedaegon.github.io/zola-theme-void/atom.xml">
+  <link rel="stylesheet" href="https://1eedaegon.github.io/zola-theme-void/void.css?h=ae64888e36986617e80d">
+</head>
+<body>
+  <header>
+    <a class="home" href="https://1eedaegon.github.io/zola-theme-void/" aria-label="void"></a>
+    <nav aria-label="Main">
+      <a href="https://1eedaegon.github.io/zola-theme-void/series/">series</a>
+      <a href="https://1eedaegon.github.io/zola-theme-void/tags/">tags</a>
+      <a href="https://1eedaegon.github.io/zola-theme-void/search/">search</a>
+      <a href="https://1eedaegon.github.io/zola-theme-void/about/">about</a>
+      <a href="https://1eedaegon.github.io/zola-theme-void/ko/posts/" hreflang="ko" lang="ko">ko</a>
+      <button class="scheme" type="button" aria-label="Switch between dark and light" hidden></button>
+    </nav>
+  </header>
+  <main>
+<p class="eyebrow">18 notes</p>
+<h1>notes</h1>
+<ul class="entries">
+  <li>
+    <div class="row">
+      <a href="https://1eedaegon.github.io/zola-theme-void/posts/structure/">Series, tags and nearby notes</a>
+      <time datetime="2026-11-23">2026.11.23</time>
+    </div>
+    <small>using void · 3</small>
+  </li>
+
+  <li>
+    <div class="row">
+      <a href="https://1eedaegon.github.io/zola-theme-void/posts/writing/">Write a note</a>
+      <time datetime="2026-11-22">2026.11.22</time>
+    </div>
+    <small>using void · 2</small>
+  </li>
+
+  <li>
+    <div class="row">
+      <a href="https://1eedaegon.github.io/zola-theme-void/posts/install/">Install void</a>
+      <time datetime="2026-11-21">2026.11.21</time>
+    </div>
+    <small>using void · 1</small>
+  </li>
+
+  <li>
+    <div class="row">
+      <a href="https://1eedaegon.github.io/zola-theme-void/posts/zola-publish/">From a folder to a site</a>
+      <time datetime="2026-10-17">2026.10.17</time>
+    </div>
+    <small>using Zola · 6</small>
+  </li>
+
+  <li>
+    <div class="row">
+      <a href="https://1eedaegon.github.io/zola-theme-void/posts/zola-templates/">A note is a template</a>
+      <time datetime="2026-10-16">2026.10.16</time>
+    </div>
+    <small>using Zola · 5</small>
+  </li>
+
+  <li>
+    <div class="row">
+      <a href="https://1eedaegon.github.io/zola-theme-void/posts/zola-code/">Code, line by line</a>
+      <time datetime="2026-10-15">2026.10.15</time>
+    </div>
+    <small>using Zola · 4</small>
+  </li>
+
+</ul>
+
+<nav class="pager" aria-label="page">
+  <a href="https://1eedaegon.github.io/zola-theme-void/posts/" rel="prev">← newer</a>
+  <small>2 / 3</small>
+  <a href="https://1eedaegon.github.io/zola-theme-void/posts/page/3/" rel="next">older →</a>
+</nav>
+
+
+  </main>
+  <footer>
+    <a href="https://1eedaegon.github.io/zola-theme-void/atom.xml">rss</a>
+  </footer>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const button = document.querySelector(".scheme");
+      const system = () => (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+      button.hidden = false;
+      button.addEventListener("click", () => {
+        const picked = (root.dataset.scheme || system()) === "dark" ? "light" : "dark";
+        // Picking what the system asks for anyway goes back to following it
+        const follows = picked === system();
+        if (follows) delete root.dataset.scheme;
+        else root.dataset.scheme = picked;
+        try {
+          if (follows) localStorage.removeItem("scheme");
+          else localStorage.setItem("scheme", picked);
+        } catch (e) {}
+      });
+    })();
+  </script>
+</body>
+</html>

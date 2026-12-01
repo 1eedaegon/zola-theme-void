@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <script>try{var scheme=localStorage.getItem("scheme");if(scheme)document.documentElement.dataset.scheme=scheme}catch(e){}</script>
+  <title>Write a note · void</title>
+  <meta name="description" content="The front matter of a note, from a bare title to its references.">
+  <meta name="author" content="1eedaegon">
+  <link rel="canonical" href="https://1eedaegon.github.io/zola-theme-void/posts/writing/">
+  <link rel="alternate" hreflang="en" href="https://1eedaegon.github.io/zola-theme-void/posts/writing/">
+  <link rel="alternate" hreflang="x-default" href="https://1eedaegon.github.io/zola-theme-void/posts/writing/">
+  <link rel="alternate" hreflang="ko" href="https://1eedaegon.github.io/zola-theme-void/ko/posts/writing/">
+  <meta property="og:site_name" content="void">
+  <meta property="og:title" content="Write a note">
+  <meta property="og:description" content="The front matter of a note, from a bare title to its references.">
+  <meta property="og:url" content="https://1eedaegon.github.io/zola-theme-void/posts/writing/">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en">
+  <meta property="og:image" content="https://1eedaegon.github.io/zola-theme-void/void-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" type="application/atom+xml" title="void" href="https://1eedaegon.github.io/zola-theme-void/atom.xml">
+  <link rel="stylesheet" href="https://1eedaegon.github.io/zola-theme-void/void.css?h=ae64888e36986617e80d">
+<meta property="article:published_time" content="2026-11-22">
+<meta property="article:modified_time" content="2026-12-01">
+<meta property="article:tag" content="guide">
+<meta property="article:tag" content="markdown">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Write a note",
+  "description": "The front matter of a note, from a bare title to its references.",
+  "url": "https://1eedaegon.github.io/zola-theme-void/posts/writing/",
+  "mainEntityOfPage": "https://1eedaegon.github.io/zola-theme-void/posts/writing/",
+  "inLanguage": "en",
+  "datePublished": "2026-11-22",
+  "dateModified": "2026-12-01",
+  "wordCount": 469,
+  "keywords": ["guide","markdown"]
+,
+  "image": "https://1eedaegon.github.io/zola-theme-void/void-card.png",
+  "author": [{"@type": "Person", "name": "1eedaegon", "url": "https://github.com/1eedaegon"}],
+  "position": 2,
+  "isPartOf": [
+    {"@type": "CreativeWorkSeries", "name": "using void", "url": "https://1eedaegon.github.io/zola-theme-void/series/using-void/"},
+    {"@type": "Blog", "name": "void", "url": "https://1eedaegon.github.io/zola-theme-void/"}
+  ]
+}
+</script><script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "void", "item": "https://1eedaegon.github.io/zola-theme-void/"},
+    {"@type": "ListItem", "position": 2, "name": "notes", "item": "https://1eedaegon.github.io/zola-theme-void/posts/"},
+    {"@type": "ListItem", "position": 3, "name": "Write a note", "item": "https://1eedaegon.github.io/zola-theme-void/posts/writing/"}
+  ]
+}
+</script>
+
+
+</head>
+<body>
+  <header>
+    <a class="home" href="https://1eedaegon.github.io/zola-theme-void/" aria-label="void"></a>
+    <nav aria-label="Main">
+      <a href="https://1eedaegon.github.io/zola-theme-void/series/">series</a>
+      <a href="https://1eedaegon.github.io/zola-theme-void/tags/">tags</a>
+      <a href="https://1eedaegon.github.io/zola-theme-void/search/">search</a>
+      <a href="https://1eedaegon.github.io/zola-theme-void/about/">about</a>
+      <a href="https://1eedaegon.github.io/zola-theme-void/ko/posts/writing/" hreflang="ko" lang="ko">ko</a>
+      <button class="scheme" type="button" aria-label="Switch between dark and light" hidden></button>
+    </nav>
+  </header>
+  <main>
+<article>
+  <a class="eyebrow" href="https://1eedaegon.github.io/zola-theme-void/series/using-void/">using void
+    <span class="steps" aria-hidden="true"><i></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+  </a>
+  <h1>Write a note</h1>
+  <p class="lede">The front matter of a note, from a bare title to its references.</p>
+  <time datetime="2026-11-22">2026.11.22</time>
+  <small>· updated <time datetime="2026-12-01">2026.12.01</time> · 2 min</small>
+  <div class="tags">
+    <a href="https://1eedaegon.github.io/zola-theme-void/tags/guide/">#guide</a>
+    <a href="https://1eedaegon.github.io/zola-theme-void/tags/markdown/">#markdown</a>
+  </div>
+  <div class="prose"><p>A note is a Markdown file in <code>content/posts</code>. Its front matter needs a title and nothing else.</p>
+<pre class="giallo" style="color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" ><code data-lang="toml"><span class="giallo-l"><span style="color: light-dark(#B31D28, #FDAEB7);font-style: italic;">+++</span></span>
+<span class="giallo-l"><span>title</span><span> =</span><span style="color: light-dark(#032F62, #9ECBFF);"> &quot;</span><span style="color: light-dark(#032F62, #9ECBFF);">On distributed memory</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#B31D28, #FDAEB7);font-style: italic;">+++</span></span></code></pre>
+<p>A date puts the note in the list of the homepage, under its year, and <code>updated</code> adds the day it
+last changed next to it. A description is printed under the title, and is what search engines
+and link previews show. A note without one is described by its first words.</p>
+<pre class="giallo" style="color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" ><code data-lang="toml"><span class="giallo-l"><span>date</span><span> =</span><span style="color: light-dark(#005CC5, #79B8FF);"> 2026-01-12</span></span>
+<span class="giallo-l"><span>updated</span><span> =</span><span style="color: light-dark(#005CC5, #79B8FF);"> 2026-02-03</span></span>
+<span class="giallo-l"><span>description</span><span> =</span><span style="color: light-dark(#032F62, #9ECBFF);"> &quot;</span><span style="color: light-dark(#032F62, #9ECBFF);">A note on convergent replicated states.</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span></span></code></pre><h2 id="drafts">Drafts<a class="zola-anchor" href="#drafts" aria-label="drafts"></a></h2>
+<p>A note with <code>draft = true</code> is left out of the site until you remove the line. <code>zola serve --drafts</code>
+shows it while you write.</p>
+<h2 id="references">References<a class="zola-anchor" href="#references" aria-label="references"></a></h2>
+<p>A source is a link. Write it where you rely on it, like any link that leaves the site.</p>
+<pre class="giallo" style="color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" ><code data-lang="markdown"><span class="giallo-l"><span>A commutative merge is one property of a state-based CRDT, as the</span></span>
+<span class="giallo-l"><span>[</span><span style="color: light-dark(#032F62, #DBEDFF);text-decoration: underline;">comprehensive study</span><span>]</span><span>(</span><span style="text-decoration: underline;">https://inria.hal.science/inria-00555588</span><span>)</span><span> of them and the</span></span>
+<span class="giallo-l"><span>[</span><span style="color: light-dark(#032F62, #DBEDFF);text-decoration: underline;">paper that named them</span><span>]</span><span>(</span><span style="text-decoration: underline;">https://inria.hal.science/inria-00609399</span><span>)</span><span> show.</span></span></code></pre>
+<p>That is all there is to write. The theme puts a number after each of these links, and lists
+them under the note, in the order they come: here <code>[1]</code> and <code>[2]</code>. The address is what tells two
+sources apart, so linking the first one again later gives <code>[1]</code> again. Nothing is numbered by
+hand, and nothing has to be kept in step when the text moves.</p>
+<p>In the list, a source goes by the text of its link. Give the link a title when the text is not a
+name for it:</p>
+<pre class="giallo" style="color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" ><code data-lang="markdown"><span class="giallo-l"><span>the [comprehensive study](https://inria.hal.science/inria-00555588 &quot;A comprehensive study of</span></span>
+<span class="giallo-l"><span>Convergent and Commutative Replicated Data Types&quot;)</span></span></code></pre>
+<p>The front matter is only for what the text cannot say. An entry with the address of a link names
+that source, which keeps a long title out of the sentence. An entry with another address, or
+with no address, is a source the text does not link: it is listed after the others.</p>
+<pre class="giallo" style="color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" ><code data-lang="toml"><span class="giallo-l"><span>[[</span><span style="color: light-dark(#6F42C1, #B392F0);">extra</span><span>.</span><span style="color: light-dark(#6F42C1, #B392F0);">references</span><span>]]</span></span>
+<span class="giallo-l"><span>title</span><span> =</span><span style="color: light-dark(#032F62, #9ECBFF);"> &quot;</span><span style="color: light-dark(#032F62, #9ECBFF);">Shapiro et al., Conflict-free Replicated Data Types (2011)</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span></span>
+<span class="giallo-l"><span>url</span><span> =</span><span style="color: light-dark(#032F62, #9ECBFF);"> &quot;</span><span style="color: light-dark(#032F62, #9ECBFF);">https://inria.hal.science/inria-00609399</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>[[</span><span style="color: light-dark(#6F42C1, #B392F0);">extra</span><span>.</span><span style="color: light-dark(#6F42C1, #B392F0);">references</span><span>]]</span></span>
+<span class="giallo-l"><span>title</span><span> =</span><span style="color: light-dark(#032F62, #9ECBFF);"> &quot;</span><span style="color: light-dark(#032F62, #9ECBFF);">A book that is not on the web</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span></span></code></pre>
+<p><a href="https://1eedaegon.github.io/zola-theme-void/posts/memory/">On distributed memory</a> cites two sources, one of them twice.</p>
+<h2 id="links-to-notes-links-to-elsewhere">Links to notes, links to elsewhere<a class="zola-anchor" href="#links-to-notes-links-to-elsewhere" aria-label="links-to-notes-links-to-elsewhere"></a></h2>
+<table><thead><tr><th>to</th><th>written</th><th>what happens</th></tr></thead><tbody>
+<tr><td>another note</td><td><code>[text](@/posts/other.md)</code></td><td>Zola fails the build when the note is missing, and the other note counts yours as near under <em>see also</em></td></tr>
+<tr><td>a page elsewhere</td><td><code>[text](https://example.org)</code></td><td>a number after the link, and the page in the references under the note</td></tr>
+</tbody></table>
+<p>The path after <code>@/</code> starts at the content directory. That form is how Zola itself links pages,
+and the only one it can check: use it for every note of the site rather than its address, which
+nothing checks.</p>
+<h2 id="see-also">See also<a class="zola-anchor" href="#see-also" aria-label="see-also"></a></h2>
+<p>The list under <em>see also</em>, at the end of a note, is worked out by the theme: there is nothing to
+write for it. It takes the notes that link to this one and the notes that share its tags, and
+puts the nearest first. The next note tells how near is measured.</p>
+<p><code>related</code> is for the notes you want there whatever the theme finds. They are paths from the
+content directory, they come first, and the theme fills what is left of the five places. This
+note picks one.</p>
+<pre class="giallo" style="color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" ><code data-lang="toml"><span class="giallo-l"><span>[</span><span style="color: light-dark(#6F42C1, #B392F0);">extra</span><span>]</span></span>
+<span class="giallo-l"><span>related</span><span> =</span><span> [</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span><span style="color: light-dark(#032F62, #9ECBFF);">posts/markdown/index.md</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span><span>]</span></span></code></pre>
+<p>Grouping notes is the subject of <a href="https://1eedaegon.github.io/zola-theme-void/posts/structure/">the next note</a>.</p>
+</div>
+  
+  <section class="meta-block">
+    <h2 class="label">using void</h2>
+    <ol class="sequence">
+      <li>
+        <a href="https://1eedaegon.github.io/zola-theme-void/posts/install/">Install void</a>
+      </li>
+      <li>
+        <span aria-current="page">Write a note</span>
+      </li>
+      <li>
+        <a href="https://1eedaegon.github.io/zola-theme-void/posts/structure/">Series, tags and nearby notes</a>
+      </li>
+      <li>
+        <a href="https://1eedaegon.github.io/zola-theme-void/posts/markdown/">What Markdown looks like</a>
+      </li>
+      <li>
+        <a href="https://1eedaegon.github.io/zola-theme-void/posts/math/">Math</a>
+      </li>
+      <li>
+        <a href="https://1eedaegon.github.io/zola-theme-void/posts/configure/">Configure the theme</a>
+      </li>
+      <li>
+        <a href="https://1eedaegon.github.io/zola-theme-void/posts/blocks/">Code, alerts and contents</a>
+      </li>
+      <li>
+        <a href="https://1eedaegon.github.io/zola-theme-void/posts/site/">Languages, pages and search</a>
+      </li>
+    </ol>
+    <div class="pager">
+      <a href="https://1eedaegon.github.io/zola-theme-void/posts/install/" rel="prev">← previous</a>
+      <a href="https://1eedaegon.github.io/zola-theme-void/posts/structure/" rel="next">next →</a>
+    </div>
+  </section>
+
+  
+<section class="meta-block">
+  <h2 class="label">see also</h2>
+  <ol class="nearby">
+    <li><a href="https://1eedaegon.github.io/zola-theme-void/posts/markdown/">What Markdown looks like</a></li>
+    <li><a href="https://1eedaegon.github.io/zola-theme-void/posts/zola-code/">Code, line by line</a></li>
+  </ol>
+</section>
+
+</article>
+
+  </main>
+  <footer>
+    <a href="https://1eedaegon.github.io/zola-theme-void/atom.xml">rss</a>
+  </footer>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const button = document.querySelector(".scheme");
+      const system = () => (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+      button.hidden = false;
+      button.addEventListener("click", () => {
+        const picked = (root.dataset.scheme || system()) === "dark" ? "light" : "dark";
+        // Picking what the system asks for anyway goes back to following it
+        const follows = picked === system();
+        if (follows) delete root.dataset.scheme;
+        else root.dataset.scheme = picked;
+        try {
+          if (follows) localStorage.removeItem("scheme");
+          else localStorage.setItem("scheme", picked);
+        } catch (e) {}
+      });
+    })();
+  </script>
+</body>
+</html>

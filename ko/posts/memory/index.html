@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <script>try{var scheme=localStorage.getItem("scheme");if(scheme)document.documentElement.dataset.scheme=scheme}catch(e){}</script>
+  <title>분산 메모리에 대하여 · void</title>
+  <meta name="description" content="복제본들이 결국 같은 상태에 이르는 조건에 관한 노트.">
+  <meta name="author" content="1eedaegon">
+  <link rel="canonical" href="https://1eedaegon.github.io/zola-theme-void/ko/posts/memory/">
+  <link rel="alternate" hreflang="en" href="https://1eedaegon.github.io/zola-theme-void/posts/memory/">
+  <link rel="alternate" hreflang="x-default" href="https://1eedaegon.github.io/zola-theme-void/posts/memory/">
+  <link rel="alternate" hreflang="ko" href="https://1eedaegon.github.io/zola-theme-void/ko/posts/memory/">
+  <meta property="og:site_name" content="void">
+  <meta property="og:title" content="분산 메모리에 대하여">
+  <meta property="og:description" content="복제본들이 결국 같은 상태에 이르는 조건에 관한 노트.">
+  <meta property="og:url" content="https://1eedaegon.github.io/zola-theme-void/ko/posts/memory/">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="ko">
+  <meta property="og:image" content="https://1eedaegon.github.io/zola-theme-void/void-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" type="application/atom+xml" title="void" href="https://1eedaegon.github.io/zola-theme-void/ko/atom.xml">
+  <link rel="stylesheet" href="https://1eedaegon.github.io/zola-theme-void/void.css?h=ae64888e36986617e80d">
+<meta property="article:published_time" content="2026-01-12">
+<meta property="article:tag" content="crdt">
+<meta property="article:tag" content="메모리">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "분산 메모리에 대하여",
+  "description": "복제본들이 결국 같은 상태에 이르는 조건에 관한 노트.",
+  "url": "https://1eedaegon.github.io/zola-theme-void/ko/posts/memory/",
+  "mainEntityOfPage": "https://1eedaegon.github.io/zola-theme-void/ko/posts/memory/",
+  "inLanguage": "ko",
+  "datePublished": "2026-01-12",
+  "dateModified": "2026-01-12",
+  "wordCount": 155,
+  "keywords": ["crdt","메모리"]
+,
+  "image": "https://1eedaegon.github.io/zola-theme-void/void-card.png",
+  "author": [{"@type": "Person", "name": "1eedaegon", "url": "https://github.com/1eedaegon"}],
+  "citation": [
+    {"@type": "CreativeWork", "name": "A comprehensive study of Convergent and Commutative Replicated Data Types", "url": "https://inria.hal.science/inria-00555588"}
+    ,{"@type": "CreativeWork", "name": "Shapiro 외, Conflict-free Replicated Data Types (2011)", "url": "https://inria.hal.science/inria-00609399"}
+    ,{"@type": "CreativeWork", "name": "Kleppmann, Designing Data-Intensive Applications (2017), 5장"}
+  ],
+  "isPartOf": [
+    {"@type": "Blog", "name": "void", "url": "https://1eedaegon.github.io/zola-theme-void/ko/"}
+  ]
+}
+</script><script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "void", "item": "https://1eedaegon.github.io/zola-theme-void/ko/"},
+    {"@type": "ListItem", "position": 2, "name": "노트", "item": "https://1eedaegon.github.io/zola-theme-void/ko/posts/"},
+    {"@type": "ListItem", "position": 3, "name": "분산 메모리에 대하여", "item": "https://1eedaegon.github.io/zola-theme-void/ko/posts/memory/"}
+  ]
+}
+</script>
+
+
+</head>
+<body>
+  <header>
+    <a class="home" href="https://1eedaegon.github.io/zola-theme-void/ko/" aria-label="void"></a>
+    <nav aria-label="Main">
+      <a href="https://1eedaegon.github.io/zola-theme-void/ko/series/">시리즈</a>
+      <a href="https://1eedaegon.github.io/zola-theme-void/ko/tags/">태그</a>
+      <a href="https://1eedaegon.github.io/zola-theme-void/ko/search/">검색</a>
+      <a href="https://1eedaegon.github.io/zola-theme-void/ko/about/">소개</a>
+      <a href="https://1eedaegon.github.io/zola-theme-void/posts/memory/" hreflang="en" lang="en">en</a>
+      <button class="scheme" type="button" aria-label="어두운 화면과 밝은 화면 바꾸기" hidden></button>
+    </nav>
+  </header>
+  <main>
+<article>
+  <h1>분산 메모리에 대하여</h1>
+  <p class="lede">복제본들이 결국 같은 상태에 이르는 조건에 관한 노트.</p>
+  <time datetime="2026-01-12">2026.01.12</time>
+  <small>· 1 분</small>
+  <div class="tags">
+    <a href="https://1eedaegon.github.io/zola-theme-void/ko/tags/crdt/">#crdt</a>
+    <a href="https://1eedaegon.github.io/zola-theme-void/ko/tags/memori/">#메모리</a>
+  </div>
+  <div class="prose"><p>분산 메모리 시스템이라고 해서 "진짜" 상태가 꼭 한 곳에만 있어야 하는 것은 아닙니다.</p>
+<p>복제본은 각자 따로 바뀝니다. 그래도 병합이 교환법칙을 만족하면 복제본들은 결국 같은 상태에
+이릅니다. 상태 기반 CRDT가 갖춰야 하는 성질 중 하나이고,
+<a rel="external" title="A comprehensive study of Convergent and Commutative Replicated Data Types" href="https://inria.hal.science/inria-00555588">종합 연구</a><a class="cite" href="#ref-1" aria-label="출처 1">[1]</a>와
+<a rel="external" href="https://inria.hal.science/inria-00609399">CRDT라는 이름을 처음 쓴 논문</a><a class="cite" href="#ref-2" aria-label="출처 2">[2]</a>에 정리되어 있습니다.</p>
+<p><math display="block"><mrow><msub><mi>s</mi><mn>1</mn></msub><mo>⊔</mo><msub><mi>s</mi><mn>2</mn></msub><mo>=</mo><msub><mi>s</mi><mn>2</mn></msub><mo>⊔</mo><msub><mi>s</mi><mn>1</mn></msub></mrow></math></p>
+<p>교환법칙만으로는 부족하고, 결합법칙과 멱등성도 필요합니다. 멱등성이 있으면 상태
+<math><msub><mi>s</mi><mn>1</mn></msub></math>은 이미 받은 것을 다시 받아도 변하지 않습니다. 이 세
+가지면 충분하다는 것도 <a rel="external" href="https://inria.hal.science/inria-00555588">같은 연구</a><a class="cite" href="#ref-1" aria-label="출처 1">[1]</a>에 증명되어
+있습니다.<sup class="footnote-reference"><a href="#order">1</a></sup></p>
+<div class="footnote-definition" id="order"><sup class="footnote-definition-label">1</sup>
+<p>그래서 메시지가 어떤 순서로 도착하든 상관없습니다.</p>
+</div>
+</div>
+  
+  <section class="meta-block references">
+    <h2 class="label">참고문헌</h2>
+    <ol>
+      <li id="ref-1"><a href="https://inria.hal.science/inria-00555588">[1] A comprehensive study of Convergent and Commutative Replicated Data Types ↗</a></li>
+      <li id="ref-2"><a href="https://inria.hal.science/inria-00609399">[2] Shapiro 외, Conflict-free Replicated Data Types (2011) ↗</a></li>
+      <li id="ref-3">[3] Kleppmann, Designing Data-Intensive Applications (2017), 5장</li>
+    </ol>
+  </section>
+
+  
+<section class="meta-block">
+  <h2 class="label">함께 보기</h2>
+  <ol class="nearby">
+    <li><a href="https://1eedaegon.github.io/zola-theme-void/ko/posts/structure/">시리즈, 태그, 함께 보기</a></li>
+    <li><a href="https://1eedaegon.github.io/zola-theme-void/ko/posts/writing/">노트 쓰기</a></li>
+  </ol>
+</section>
+
+</article>
+
+  </main>
+  <footer>
+    <a href="https://1eedaegon.github.io/zola-theme-void/ko/atom.xml">rss</a>
+  </footer>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const button = document.querySelector(".scheme");
+      const system = () => (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+      button.hidden = false;
+      button.addEventListener("click", () => {
+        const picked = (root.dataset.scheme || system()) === "dark" ? "light" : "dark";
+        // Picking what the system asks for anyway goes back to following it
+        const follows = picked === system();
+        if (follows) delete root.dataset.scheme;
+        else root.dataset.scheme = picked;
+        try {
+          if (follows) localStorage.removeItem("scheme");
+          else localStorage.setItem("scheme", picked);
+        } catch (e) {}
+      });
+    })();
+  </script>
+</body>
+</html>

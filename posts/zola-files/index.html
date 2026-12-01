@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <script>try{var scheme=localStorage.getItem("scheme");if(scheme)document.documentElement.dataset.scheme=scheme}catch(e){}</script>
+  <title>Files become pages · void</title>
+  <meta name="description" content="How Zola turns the files of a folder into the addresses of a site.">
+  <meta name="author" content="1eedaegon">
+  <link rel="canonical" href="https://1eedaegon.github.io/zola-theme-void/posts/zola-files/">
+  <link rel="alternate" hreflang="en" href="https://1eedaegon.github.io/zola-theme-void/posts/zola-files/">
+  <link rel="alternate" hreflang="x-default" href="https://1eedaegon.github.io/zola-theme-void/posts/zola-files/">
+  <link rel="alternate" hreflang="ko" href="https://1eedaegon.github.io/zola-theme-void/ko/posts/zola-files/">
+  <meta property="og:site_name" content="void">
+  <meta property="og:title" content="Files become pages">
+  <meta property="og:description" content="How Zola turns the files of a folder into the addresses of a site.">
+  <meta property="og:url" content="https://1eedaegon.github.io/zola-theme-void/posts/zola-files/">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en">
+  <meta property="og:image" content="https://1eedaegon.github.io/zola-theme-void/void-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" type="application/atom+xml" title="void" href="https://1eedaegon.github.io/zola-theme-void/atom.xml">
+  <link rel="stylesheet" href="https://1eedaegon.github.io/zola-theme-void/void.css?h=ae64888e36986617e80d">
+<meta property="article:published_time" content="2026-10-12">
+<meta property="article:tag" content="zola">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Files become pages",
+  "description": "How Zola turns the files of a folder into the addresses of a site.",
+  "url": "https://1eedaegon.github.io/zola-theme-void/posts/zola-files/",
+  "mainEntityOfPage": "https://1eedaegon.github.io/zola-theme-void/posts/zola-files/",
+  "inLanguage": "en",
+  "datePublished": "2026-10-12",
+  "dateModified": "2026-10-12",
+  "wordCount": 269,
+  "keywords": ["zola"]
+,
+  "image": "https://1eedaegon.github.io/zola-theme-void/void-card.png",
+  "author": [{"@type": "Person", "name": "1eedaegon", "url": "https://github.com/1eedaegon"}],
+  "position": 1,
+  "isPartOf": [
+    {"@type": "CreativeWorkSeries", "name": "using Zola", "url": "https://1eedaegon.github.io/zola-theme-void/series/using-zola/"},
+    {"@type": "Blog", "name": "void", "url": "https://1eedaegon.github.io/zola-theme-void/"}
+  ]
+}
+</script><script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "void", "item": "https://1eedaegon.github.io/zola-theme-void/"},
+    {"@type": "ListItem", "position": 2, "name": "notes", "item": "https://1eedaegon.github.io/zola-theme-void/posts/"},
+    {"@type": "ListItem", "position": 3, "name": "Files become pages", "item": "https://1eedaegon.github.io/zola-theme-void/posts/zola-files/"}
+  ]
+}
+</script>
+
+
+</head>
+<body>
+  <header>
+    <a class="home" href="https://1eedaegon.github.io/zola-theme-void/" aria-label="void"></a>
+    <nav aria-label="Main">
+      <a href="https://1eedaegon.github.io/zola-theme-void/series/">series</a>
+      <a href="https://1eedaegon.github.io/zola-theme-void/tags/">tags</a>
+      <a href="https://1eedaegon.github.io/zola-theme-void/search/">search</a>
+      <a href="https://1eedaegon.github.io/zola-theme-void/about/">about</a>
+      <a href="https://1eedaegon.github.io/zola-theme-void/ko/posts/zola-files/" hreflang="ko" lang="ko">ko</a>
+      <button class="scheme" type="button" aria-label="Switch between dark and light" hidden></button>
+    </nav>
+  </header>
+  <main>
+<article>
+  <a class="eyebrow" href="https://1eedaegon.github.io/zola-theme-void/series/using-zola/">using Zola
+    <span class="steps" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></span>
+  </a>
+  <h1>Files become pages</h1>
+  <p class="lede">How Zola turns the files of a folder into the addresses of a site.</p>
+  <time datetime="2026-10-12">2026.10.12</time>
+  <small>· 2 min</small>
+  <div class="tags">
+    <a href="https://1eedaegon.github.io/zola-theme-void/tags/zola/">#zola</a>
+  </div>
+  <div class="prose"><p>Zola has no database and no list of routes. The <code>content</code> folder is the site: each Markdown file
+is a page, and its place in the folder is its address.</p>
+<pre class="giallo" style="color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" ><code data-lang="plain"><span class="giallo-l"><span>content/</span></span>
+<span class="giallo-l"><span>├── about.md                  /about/</span></span>
+<span class="giallo-l"><span>└── posts/</span></span>
+<span class="giallo-l"><span>    ├── _index.md             /posts/</span></span>
+<span class="giallo-l"><span>    ├── writing.md            /posts/writing/</span></span>
+<span class="giallo-l"><span>    └── markdown/</span></span>
+<span class="giallo-l"><span>        ├── index.md          /posts/markdown/</span></span>
+<span class="giallo-l"><span>        └── replicas.svg      /posts/markdown/replicas.svg</span></span></code></pre><h2 id="a-page-with-its-files">A page with its files<a class="zola-anchor" href="#a-page-with-its-files" aria-label="a-page-with-its-files"></a></h2>
+<p>A page can be a folder. Name the Markdown file <code>index.md</code>, and whatever else is in the folder is
+published beside the page. The text reaches these files by their name alone.</p>
+<pre class="giallo" style="color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" ><code data-lang="markdown"><span class="giallo-l"><span>![</span><span style="color: light-dark(#032F62, #DBEDFF);text-decoration: underline;">Three replicas exchanging their states</span><span>]</span><span>(</span><span style="text-decoration: underline;">replicas.svg</span><span>)</span></span></code></pre>
+<p><a href="https://1eedaegon.github.io/zola-theme-void/posts/markdown/">What Markdown looks like</a> is such a folder, and its figure is the
+file next to it.</p>
+<h2 id="the-date-in-the-name">The date in the name<a class="zola-anchor" href="#the-date-in-the-name" aria-label="the-date-in-the-name"></a></h2>
+<p>A file whose name starts with a date takes that date, and loses it in its address. This note is
+<code>2026-10-12-zola-files.md</code>. It has no <code>date</code> in its front matter, it is dated 12 October, and
+its address ends in <code>/zola-files/</code>.</p>
+<h2 id="another-address">Another address<a class="zola-anchor" href="#another-address" aria-label="another-address"></a></h2>
+<p>Two keys of the front matter change where a page is published.</p>
+<dl>
+<dt><code>slug</code></dt>
+<dd>Replaces the name of the file. The folders above it still count.</dd>
+<dt><code>path</code></dt>
+<dd>Replaces the whole address, folders included.</dd>
+</dl>
+<pre class="giallo" style="color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" ><code data-lang="toml"><span class="giallo-l"><span>slug</span><span> =</span><span style="color: light-dark(#032F62, #9ECBFF);"> &quot;</span><span style="color: light-dark(#032F62, #9ECBFF);">files</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span><span style="color: light-dark(#6A737D, #6A737D);">                 #</span><span style="color: light-dark(#6A737D, #6A737D);"> /posts/files/</span></span>
+<span class="giallo-l"><span>path</span><span> =</span><span style="color: light-dark(#032F62, #9ECBFF);"> &quot;</span><span style="color: light-dark(#032F62, #9ECBFF);">guides/zola/files</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span><span style="color: light-dark(#6A737D, #6A737D);">     #</span><span style="color: light-dark(#6A737D, #6A737D);"> /guides/zola/files/</span></span></code></pre><h2 id="aliases">A page that moved<a class="zola-anchor" href="#aliases" aria-label="aliases"></a></h2>
+<p>When a page changes address, the old one should keep working. <code>aliases</code> lists the addresses a
+page used to have, and Zola writes at each of them a small page that sends the reader on.</p>
+<pre class="giallo" style="color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" ><code data-lang="toml"><span class="giallo-l"><span>aliases</span><span> =</span><span> [</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span><span style="color: light-dark(#032F62, #9ECBFF);">posts/files-become-pages</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span><span>]</span></span></code></pre>
+<p>This note declares that alias, so <code>/posts/files-become-pages/</code> on this site leads here.</p>
+<h2 id="not-yet">Not yet<a class="zola-anchor" href="#not-yet" aria-label="not-yet"></a></h2>
+<p><code>draft = true</code> keeps a page out of the site. <code>zola serve --drafts</code> and <code>zola build --drafts</code>
+bring the drafts back, to read them before they are published.</p>
+<p>Folders are more than containers: <a href="https://1eedaegon.github.io/zola-theme-void/posts/zola-sections/">the next note</a> is about sections.</p>
+</div>
+  
+  <section class="meta-block">
+    <h2 class="label">using Zola</h2>
+    <ol class="sequence">
+      <li>
+        <span aria-current="page">Files become pages</span>
+      </li>
+      <li>
+        <a href="https://1eedaegon.github.io/zola-theme-void/posts/zola-sections/">Sections put pages in order</a>
+      </li>
+      <li>
+        <a href="https://1eedaegon.github.io/zola-theme-void/posts/zola-links/">Links that are checked</a>
+      </li>
+      <li>
+        <a href="https://1eedaegon.github.io/zola-theme-void/posts/zola-code/">Code, line by line</a>
+      </li>
+      <li>
+        <a href="https://1eedaegon.github.io/zola-theme-void/posts/zola-templates/">A note is a template</a>
+      </li>
+      <li>
+        <a href="https://1eedaegon.github.io/zola-theme-void/posts/zola-publish/">From a folder to a site</a>
+      </li>
+    </ol>
+    <div class="pager">
+      <span></span>
+      <a href="https://1eedaegon.github.io/zola-theme-void/posts/zola-sections/" rel="next">next →</a>
+    </div>
+  </section>
+
+  
+
+</article>
+
+  </main>
+  <footer>
+    <a href="https://1eedaegon.github.io/zola-theme-void/atom.xml">rss</a>
+  </footer>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const button = document.querySelector(".scheme");
+      const system = () => (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+      button.hidden = false;
+      button.addEventListener("click", () => {
+        const picked = (root.dataset.scheme || system()) === "dark" ? "light" : "dark";
+        // Picking what the system asks for anyway goes back to following it
+        const follows = picked === system();
+        if (follows) delete root.dataset.scheme;
+        else root.dataset.scheme = picked;
+        try {
+          if (follows) localStorage.removeItem("scheme");
+          else localStorage.setItem("scheme", picked);
+        } catch (e) {}
+      });
+    })();
+  </script>
+</body>
+</html>

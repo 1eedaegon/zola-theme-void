@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <script>try{var scheme=localStorage.getItem("scheme");if(scheme)document.documentElement.dataset.scheme=scheme}catch(e){}</script>
+  <title>섹션: 페이지를 정렬하고 나열하기 · void</title>
+  <meta name="description" content="폴더의 _index.md가 정하는 것들. 페이지의 순서와 목록을 보여 주는 방식.">
+  <meta name="author" content="1eedaegon">
+  <link rel="canonical" href="https://1eedaegon.github.io/zola-theme-void/ko/posts/zola-sections/">
+  <link rel="alternate" hreflang="en" href="https://1eedaegon.github.io/zola-theme-void/posts/zola-sections/">
+  <link rel="alternate" hreflang="x-default" href="https://1eedaegon.github.io/zola-theme-void/posts/zola-sections/">
+  <link rel="alternate" hreflang="ko" href="https://1eedaegon.github.io/zola-theme-void/ko/posts/zola-sections/">
+  <meta property="og:site_name" content="void">
+  <meta property="og:title" content="섹션: 페이지를 정렬하고 나열하기">
+  <meta property="og:description" content="폴더의 _index.md가 정하는 것들. 페이지의 순서와 목록을 보여 주는 방식.">
+  <meta property="og:url" content="https://1eedaegon.github.io/zola-theme-void/ko/posts/zola-sections/">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="ko">
+  <meta property="og:image" content="https://1eedaegon.github.io/zola-theme-void/void-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" type="application/atom+xml" title="void" href="https://1eedaegon.github.io/zola-theme-void/ko/atom.xml">
+  <link rel="stylesheet" href="https://1eedaegon.github.io/zola-theme-void/void.css?h=ae64888e36986617e80d">
+<meta property="article:published_time" content="2026-10-13">
+<meta property="article:tag" content="zola">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "섹션: 페이지를 정렬하고 나열하기",
+  "description": "폴더의 _index.md가 정하는 것들. 페이지의 순서와 목록을 보여 주는 방식.",
+  "url": "https://1eedaegon.github.io/zola-theme-void/ko/posts/zola-sections/",
+  "mainEntityOfPage": "https://1eedaegon.github.io/zola-theme-void/ko/posts/zola-sections/",
+  "inLanguage": "ko",
+  "datePublished": "2026-10-13",
+  "dateModified": "2026-10-13",
+  "wordCount": 241,
+  "keywords": ["zola"]
+,
+  "image": "https://1eedaegon.github.io/zola-theme-void/void-card.png",
+  "author": [{"@type": "Person", "name": "1eedaegon", "url": "https://github.com/1eedaegon"}],
+  "position": 2,
+  "isPartOf": [
+    {"@type": "CreativeWorkSeries", "name": "Zola 쓰기", "url": "https://1eedaegon.github.io/zola-theme-void/ko/series/zola-sseugi/"},
+    {"@type": "Blog", "name": "void", "url": "https://1eedaegon.github.io/zola-theme-void/ko/"}
+  ]
+}
+</script><script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "void", "item": "https://1eedaegon.github.io/zola-theme-void/ko/"},
+    {"@type": "ListItem", "position": 2, "name": "노트", "item": "https://1eedaegon.github.io/zola-theme-void/ko/posts/"},
+    {"@type": "ListItem", "position": 3, "name": "섹션: 페이지를 정렬하고 나열하기", "item": "https://1eedaegon.github.io/zola-theme-void/ko/posts/zola-sections/"}
+  ]
+}
+</script>
+
+
+</head>
+<body>
+  <header>
+    <a class="home" href="https://1eedaegon.github.io/zola-theme-void/ko/" aria-label="void"></a>
+    <nav aria-label="Main">
+      <a href="https://1eedaegon.github.io/zola-theme-void/ko/series/">시리즈</a>
+      <a href="https://1eedaegon.github.io/zola-theme-void/ko/tags/">태그</a>
+      <a href="https://1eedaegon.github.io/zola-theme-void/ko/search/">검색</a>
+      <a href="https://1eedaegon.github.io/zola-theme-void/ko/about/">소개</a>
+      <a href="https://1eedaegon.github.io/zola-theme-void/posts/zola-sections/" hreflang="en" lang="en">en</a>
+      <button class="scheme" type="button" aria-label="어두운 화면과 밝은 화면 바꾸기" hidden></button>
+    </nav>
+  </header>
+  <main>
+<article>
+  <a class="eyebrow" href="https://1eedaegon.github.io/zola-theme-void/ko/series/zola-sseugi/">Zola 쓰기
+    <span class="steps" aria-hidden="true"><i></i><i class="on"></i><i></i><i></i><i></i><i></i></span>
+  </a>
+  <h1>섹션: 페이지를 정렬하고 나열하기</h1>
+  <p class="lede">폴더의 _index.md가 정하는 것들. 페이지의 순서와 목록을 보여 주는 방식.</p>
+  <time datetime="2026-10-13">2026.10.13</time>
+  <small>· 2 분</small>
+  <div class="tags">
+    <a href="https://1eedaegon.github.io/zola-theme-void/ko/tags/zola/">#zola</a>
+  </div>
+  <div class="prose"><p><code>content</code> 안의 폴더를 섹션이라고 부릅니다. 섹션의 설정은 그 폴더의 <code>_index.md</code>에 씁니다. 이 파일도
+페이지처럼 front matter와 본문을 가질 수 있습니다. <code>_index.md</code>가 없어도 폴더 안의 페이지는
+만들어지지만, 그 페이지들을 모아 보여 주는 목록 페이지는 생기지 않습니다.</p>
+<pre class="giallo" style="color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" ><code data-lang="toml"><span class="giallo-l"><span style="color: light-dark(#B31D28, #FDAEB7);font-style: italic;">+++</span></span>
+<span class="giallo-l"><span>title</span><span> =</span><span style="color: light-dark(#032F62, #9ECBFF);"> &quot;</span><span style="color: light-dark(#032F62, #9ECBFF);">notes</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span></span>
+<span class="giallo-l"><span>sort_by</span><span> =</span><span style="color: light-dark(#032F62, #9ECBFF);"> &quot;</span><span style="color: light-dark(#032F62, #9ECBFF);">date</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span></span>
+<span class="giallo-l"><span>paginate_by</span><span> =</span><span style="color: light-dark(#005CC5, #79B8FF);"> 6</span></span>
+<span class="giallo-l"><span style="color: light-dark(#B31D28, #FDAEB7);font-style: italic;">+++</span></span></code></pre>
+<p>이 사이트의 노트 섹션에 실제로 들어 있는 <code>_index.md</code>입니다.</p>
+<h2 id="jeongryeol">정렬<a class="zola-anchor" href="#jeongryeol" aria-label="jeongryeol"></a></h2>
+<p><code>sort_by</code>로 섹션 안의 페이지를 어떤 순서로 놓을지 정합니다.</p>
+<table><thead><tr><th>값</th><th>순서</th></tr></thead><tbody>
+<tr><td><code>date</code></td><td>최신 글부터</td></tr>
+<tr><td><code>update_date</code></td><td><code>date</code>와 같지만 <code>updated</code>가 있으면 그 날짜를 기준으로</td></tr>
+<tr><td><code>title</code></td><td>제목순. 숫자와 악센트 문자도 자연스러운 순서로 정렬합니다</td></tr>
+<tr><td><code>weight</code></td><td>페이지마다 쓴 <code>weight</code>가 작은 것부터</td></tr>
+<tr><td><code>slug</code></td><td>주소순</td></tr>
+<tr><td><code>none</code></td><td>정렬하지 않음. 기본값입니다</td></tr>
+</tbody></table>
+<blockquote class="markdown-alert-warning">
+<p>정렬 기준이 되는 값이 없는 페이지는 사이트에서 빠집니다. <code>sort_by = "date"</code>인 섹션에 날짜 없는
+페이지를 넣으면 그 페이지는 만들어지지 않고, 빌드할 때 경고가 나옵니다.</p>
+</blockquote>
+<p>매뉴얼처럼 날짜가 의미 없는 글에는 <code>weight</code>를 씁니다.</p>
+<pre class="giallo" style="color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" ><code data-lang="toml"><span class="giallo-l"><span style="color: light-dark(#B31D28, #FDAEB7);font-style: italic;">+++</span></span>
+<span class="giallo-l"><span>title</span><span> =</span><span style="color: light-dark(#032F62, #9ECBFF);"> &quot;</span><span style="color: light-dark(#032F62, #9ECBFF);">설치</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span></span>
+<span class="giallo-l"><span>weight</span><span> =</span><span style="color: light-dark(#005CC5, #79B8FF);"> 10</span></span>
+<span class="giallo-l"><span style="color: light-dark(#B31D28, #FDAEB7);font-style: italic;">+++</span></span></code></pre><h2 id="mogrogeul-yeoreo-peijiro-nanugi">목록을 여러 페이지로 나누기<a class="zola-anchor" href="#mogrogeul-yeoreo-peijiro-nanugi" aria-label="mogrogeul-yeoreo-peijiro-nanugi"></a></h2>
+<p><code>paginate_by</code>에 숫자를 쓰면 목록이 그 개수씩 나뉩니다. 첫 페이지는 섹션 주소에, 나머지는 그 아래
+<code>page/2/</code>, <code>page/3/</code>에 만들어집니다. <code>paginate_reversed = true</code>를 쓰면 순서가 뒤집힙니다.</p>
+<h2 id="segsyeon-anyi-segsyeon">섹션 안의 섹션<a class="zola-anchor" href="#segsyeon-anyi-segsyeon" aria-label="segsyeon-anyi-segsyeon"></a></h2>
+<p>섹션 안에 섹션을 둘 수 있고, 각 섹션은 자기 폴더의 페이지만 나열합니다. 하위 섹션에
+<code>transparent = true</code>를 쓰면 그 섹션의 페이지가 상위 섹션 목록에도 들어갑니다. 글을 연도별
+폴더에 나눠 두면서 목록은 하나로 보여 주고 싶을 때 씁니다.</p>
+<pre class="giallo" style="color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" ><code data-lang="plain"><span class="giallo-l"><span>content/posts/</span></span>
+<span class="giallo-l"><span>├── _index.md             sort_by = &quot;date&quot;</span></span>
+<span class="giallo-l"><span>├── 2025/</span></span>
+<span class="giallo-l"><span>│   ├── _index.md         transparent = true</span></span>
+<span class="giallo-l"><span>│   └── a-note.md</span></span>
+<span class="giallo-l"><span>└── 2026/</span></span>
+<span class="giallo-l"><span>    ├── _index.md         transparent = true</span></span>
+<span class="giallo-l"><span>    └── another-note.md</span></span></code></pre><h2 id="mogrog-peijiga-pilyo-eobsneun-segsyeon">목록 페이지가 필요 없는 섹션<a class="zola-anchor" href="#mogrog-peijiga-pilyo-eobsneun-segsyeon" aria-label="mogrog-peijiga-pilyo-eobsneun-segsyeon"></a></h2>
+<p>페이지를 묶는 용도로만 쓰는 폴더도 있습니다. <code>render = false</code>를 쓰면 섹션의 목록 페이지를 만들지
+않습니다. <code>redirect_to</code>를 쓰면 섹션 주소로 들어온 사람을 다른 페이지로 보냅니다.</p>
+<pre class="giallo" style="color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" ><code data-lang="toml"><span class="giallo-l"><span style="color: light-dark(#B31D28, #FDAEB7);font-style: italic;">+++</span></span>
+<span class="giallo-l"><span>redirect_to</span><span> =</span><span style="color: light-dark(#032F62, #9ECBFF);"> &quot;</span><span style="color: light-dark(#032F62, #9ECBFF);">docs/install</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#B31D28, #FDAEB7);font-style: italic;">+++</span></span></code></pre>
+<p>페이지끼리는 폴더 구조와 상관없이 서로를 가리키기도 합니다. <a href="https://1eedaegon.github.io/zola-theme-void/ko/posts/zola-links/">다음 노트</a>는
+링크를 다룹니다.</p>
+</div>
+  
+  <section class="meta-block">
+    <h2 class="label">Zola 쓰기</h2>
+    <ol class="sequence">
+      <li>
+        <a href="https://1eedaegon.github.io/zola-theme-void/ko/posts/zola-files/">파일이 곧 페이지</a>
+      </li>
+      <li>
+        <span aria-current="page">섹션: 페이지를 정렬하고 나열하기</span>
+      </li>
+      <li>
+        <a href="https://1eedaegon.github.io/zola-theme-void/ko/posts/zola-links/">깨지면 알려 주는 링크</a>
+      </li>
+      <li>
+        <a href="https://1eedaegon.github.io/zola-theme-void/ko/posts/zola-code/">코드 블록 옵션</a>
+      </li>
+      <li>
+        <a href="https://1eedaegon.github.io/zola-theme-void/ko/posts/zola-templates/">본문에서 템플릿 쓰기</a>
+      </li>
+      <li>
+        <a href="https://1eedaegon.github.io/zola-theme-void/ko/posts/zola-publish/">빌드하고 올리기</a>
+      </li>
+    </ol>
+    <div class="pager">
+      <a href="https://1eedaegon.github.io/zola-theme-void/ko/posts/zola-files/" rel="prev">← 이전</a>
+      <a href="https://1eedaegon.github.io/zola-theme-void/ko/posts/zola-links/" rel="next">다음 →</a>
+    </div>
+  </section>
+
+  
+
+</article>
+
+  </main>
+  <footer>
+    <a href="https://1eedaegon.github.io/zola-theme-void/ko/atom.xml">rss</a>
+  </footer>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const button = document.querySelector(".scheme");
+      const system = () => (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+      button.hidden = false;
+      button.addEventListener("click", () => {
+        const picked = (root.dataset.scheme || system()) === "dark" ? "light" : "dark";
+        // Picking what the system asks for anyway goes back to following it
+        const follows = picked === system();
+        if (follows) delete root.dataset.scheme;
+        else root.dataset.scheme = picked;
+        try {
+          if (follows) localStorage.removeItem("scheme");
+          else localStorage.setItem("scheme", picked);
+        } catch (e) {}
+      });
+    })();
+  </script>
+</body>
+</html>
