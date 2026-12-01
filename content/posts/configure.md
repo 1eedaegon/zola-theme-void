@@ -33,8 +33,10 @@ author = ""
 | `nav` | the links of the header: a path of the site, or a full URL |
 | `eyebrow` | the small label above the title of the homepage |
 | `author` | the author of the notes that do not set `authors` |
+| `image` | the picture of link previews: a file of the site, or a full URL |
 
 The title and the description of the homepage are the `title` and the `description` of the site.
+A note shows its own picture in previews when its front matter sets `image` under `[extra]`.
 
 ## Colours
 

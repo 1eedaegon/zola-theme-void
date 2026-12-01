@@ -7,8 +7,8 @@
 {%- if page.updated %}
 <meta property="article:modified_time" content="{{ page.updated }}">
 {%- endif %}
-{% include "partials/json_ld.html" %}
 {%- endif %}
+{% include "partials/json_ld.html" %}
 {% endblock head %}
 
 {% block content %}
@@ -27,9 +27,14 @@
   </a>
   {%- endif %}
   <h1>{{ page.title }}</h1>
+  {%- if page.description %}
+  <p class="lede">{{ page.description }}</p>
+  {%- endif %}
   {%- if page.date %}
   <time datetime="{{ page.date }}">{{ page.date | date(format="%Y.%m.%d") }}</time>
-  <small>· {{ page.reading_time }} min</small>
+  <small>
+    {%- if page.updated and page.updated != page.date %}· updated <time datetime="{{ page.updated }}">{{ page.updated | date(format="%Y.%m.%d") }}</time> {% endif -%}
+    · {{ page.reading_time }} min</small>
   {%- endif %}
   {%- if page.taxonomies.tags %}
   <div class="tags">
@@ -52,28 +57,7 @@
   </section>
   {%- endif %}
 
-  {%- if page.extra.related %}
-  <section class="meta-block">
-    <h2 class="label">related notes</h2>
-    <ul>
-      {%- for path in page.extra.related %}
-      {%- set related = get_page(path=path) %}
-      <li><a href="{{ related.permalink | safe }}">→ {{ related.title }}</a></li>
-      {%- endfor %}
-    </ul>
-  </section>
-  {%- endif %}
-
-  {%- if page.backlinks %}
-  <section class="meta-block">
-    <h2 class="label">backlinks</h2>
-    <ul>
-      {%- for backlink in page.backlinks %}
-      <li><a href="{{ backlink.permalink | safe }}">← {{ backlink.title or backlink.permalink }}</a></li>
-      {%- endfor %}
-    </ul>
-  </section>
-  {%- endif %}
+  {% include "partials/see_also.html" %}
 
   {%- if series_pages | length > 1 %}
   <section class="meta-block">

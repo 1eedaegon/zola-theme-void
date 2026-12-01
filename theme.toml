@@ -1,5 +1,5 @@
 name = "void"
-description = "A dark theme for notes, drawn with dots: series, tags, references and backlinks, with no script"
+description = "A dark theme for notes, drawn with dots: series, tags, references and nearby notes, with no script"
 license = "MIT"
 homepage = "https://github.com/1eedaegon/zola-theme-void"
 tags = ["blog", "minimal", "dark", "series", "math"]
@@ -19,6 +19,8 @@ nav = [
 author = ""
 # The small label above the title of the homepage
 eyebrow = "notes"
+# The picture of link previews, for the pages that do not set their own: a file of the site or a full URL
+image = ""
 
 [author]
 name = "1eedaegon"

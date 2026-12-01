@@ -3,8 +3,23 @@
 {%- set subject = current or page or section or term or taxonomy -%}
 {%- set heading = subject?.title or subject?.name or "" -%}
 {%- set meta_title = (heading ~ " · " ~ config.title) if heading and heading != config.title else config.title -%}
-{%- set meta_description = subject?.description or config.description or "" -%}
+{#- Every page gets a description of its own: the one written for it, else what it lists or says.
+    Pages sharing the description of the site would look like copies of each other. -#}
+{%- set excerpt = (subject?.summary or subject?.content or "") | striptags | regex_replace(pattern="[[:space:]]+", rep=" ") | trim | truncate(length=160) -%}
+{%- if term -%}
+{%- set listing = term.page_count ~ (" note" if term.page_count == 1 else " notes") ~ " in " ~ taxonomy.name ~ ": " ~ term.name -%}
+{%- elif terms -%}
+{%- set listing = (terms | length) ~ " " ~ taxonomy.name ~ " of " ~ config.title -%}
+{%- elif subject?.pages and subject?.title -%}
+{%- set listing = (subject.pages | length) ~ " notes in " ~ subject.title ~ " · " ~ config.title -%}
+{%- else -%}
+{%- set listing = "" -%}
+{%- endif -%}
+{%- set meta_description = subject?.description or listing or excerpt or config.description or "" -%}
 {%- set meta_url = current_url or config.base_url -%}
+{#- The picture of link previews: a path served by the site, or a full URL -#}
+{%- set image = subject?.extra?.image or config.extra.image or "" -%}
+{%- set meta_image = (image if image is containing(pat="://") else get_url(path=image, trailing_slash=false)) if image else "" -%}
 <!doctype html>
 <html lang="{{ lang }}">
 <head>
@@ -18,7 +33,10 @@
   <meta property="og:description" content="{{ meta_description }}">
   <meta property="og:url" content="{{ meta_url | safe }}">
   <meta property="og:type" content="{{ "article" if subject?.date else "website" }}">
-  <meta name="twitter:card" content="summary">
+  {%- if meta_image %}
+  <meta property="og:image" content="{{ meta_image | safe }}">
+  {%- endif %}
+  <meta name="twitter:card" content="{{ "summary_large_image" if meta_image else "summary" }}">
   {%- if config.generate_feeds %}
   {%- for feed in config.feed_filenames %}
   <link rel="alternate" type="application/{{ "atom" if feed is ending_with(pat="atom.xml") else "rss" }}+xml" title="{{ config.title }}" href="{{ get_url(path=feed, trailing_slash=false) | safe }}">

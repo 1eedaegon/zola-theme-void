@@ -32,12 +32,13 @@ The homepage lists the pages of `content/posts`, newest first. Create `content/p
 
 ## Write a note
 
-Only the title is required. The rest adds a date, tags, a place in a series, related notes and numbered references.
+Only the title is required. The rest adds a date, a description printed under the title, tags, a place in a series, notes to see also and numbered references.
 
 ```toml
 +++
 title = "On distributed memory"
 date = 2026-11-30
+updated = 2026-12-01
 description = "A note on convergent replicated states."
 
 [taxonomies]
@@ -54,7 +55,7 @@ url = "https://inria.hal.science/inria-00555588"
 +++
 ```
 
-Link to another note with `[text](@/posts/other.md)` and the other note lists yours under its backlinks. Cite a reference by its number with an HTML link, because Zola checks the anchors of Markdown links against the content and the reference list is drawn by the theme.
+Under *see also*, a note lists up to five others, nearest first: the ones picked with `related`, then the notes that link to it with `[text](@/posts/other.md)` or share its tags, a rare tag counting more than a common one. Cite a reference by its number with an HTML link, because Zola checks the anchors of Markdown links against the content and the reference list is drawn by the theme.
 
 ```html
 A commutative merge is one property of a state-based CRDT. <a href="#ref-1">[1]</a>
@@ -66,7 +67,7 @@ An image or a block of MathML alone in its paragraph is laid on a grid of dots.
 <math display="block"><msup><mi>e</mi><mrow><mi>i</mi><mi>π</mi></mrow></msup><mo>+</mo><mn>1</mn><mo>=</mo><mn>0</mn></math>
 ```
 
-[The same thing, rendered](https://1eedaegon.github.io/zola-theme-void/posts/writing/) · [A note with references, backlinks and math](https://github.com/1eedaegon/zola-theme-void/blob/main/content/posts/memory.md) · [The source of the demo](https://github.com/1eedaegon/zola-theme-void/tree/main/content)
+[The same thing, rendered](https://1eedaegon.github.io/zola-theme-void/posts/writing/) · [A note with references, nearby notes and math](https://github.com/1eedaegon/zola-theme-void/blob/main/content/posts/memory.md) · [The source of the demo](https://github.com/1eedaegon/zola-theme-void/tree/main/content)
 
 ## Configure
 
@@ -78,6 +79,7 @@ Set these in the `[extra]` section of your `config.toml`.
 | `nav` | series, tags, about | Links of the header. Each has a `name` and a `url`, which is a path of the site or a full URL |
 | `eyebrow` | `"notes"` | The small label above the title of the homepage |
 | `author` | `""` | Author of the pages that do not set `authors`, in the structured data |
+| `image` | `""` | Picture of link previews: a file of the site or a full URL. A page overrides it with `image` under `[extra]` in its front matter |
 
 Colors, the width of the column and the two dot patterns are custom properties at the top of [`static/void.css`](https://github.com/1eedaegon/zola-theme-void/blob/main/static/void.css). To change them, copy the file to `static/void.css` in your site.
 
@@ -88,7 +90,7 @@ Colors, the width of the column and the two dot patterns are custom properties a
 | Build | The demo site of this repository, with Zola 0.23.6 and with the development branch of Zola. Both write the same files |
 | Gallery | `generate_docs.py` of getzola/themes processes the theme without an error |
 | Pages | Homepage, the Markdown and math notes, a series and the tag index in Chrome 158 at 1000 px. Homepage and tag index at 390 px |
-| Metadata | Canonical URL, Open Graph and JSON-LD of a note, read in the built HTML |
+| Metadata | Every page of the demo has a description of its own and JSON-LD that parses, checked by a script on the built HTML. Rich result validators have not been run |
 
 Other browsers and a screen reader have not been tried. Math is drawn by the browser from MathML with the math font of the system, so its look depends on the device. Zola does not convert LaTeX or Typst to MathML yet: write MathML, or produce it with another tool, as the [math note of the demo](https://1eedaegon.github.io/zola-theme-void/posts/math/) does.
 

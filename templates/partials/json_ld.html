@@ -1,20 +1,43 @@
-{#- Structured data of a dated page, for search engines. Expects `page`. -#}
+{#- Structured data for search and answer engines: a post when the page is dated, a plain page
+    otherwise. Expects `page`, and `meta_description` and `meta_image` from the base template. -#}
 {%- set authors = page.authors or ([config.extra.author] if config.extra.author else []) -%}
+{%- set series_name = page.taxonomies?.series?[0] -%}
+{%- set tags = page.taxonomies?.tags or [] -%}
+{%- set references = page.extra?.references or [] -%}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "BlogPosting",
+  "@type": "{{ "BlogPosting" if page.date else "WebPage" }}",
   "headline": {{ page.title | json_encode | safe }},
-  "description": {{ (page.description or config.description or "") | json_encode | safe }},
+  "description": {{ meta_description | json_encode | safe }},
   "url": {{ page.permalink | json_encode | safe }},
   "mainEntityOfPage": {{ page.permalink | json_encode | safe }},
+  "inLanguage": {{ lang | json_encode | safe }}
+  {%- if page.date %},
   "datePublished": {{ page.date | json_encode | safe }},
   "dateModified": {{ (page.updated or page.date) | json_encode | safe }},
-  "inLanguage": {{ lang | json_encode | safe }},
-  "keywords": {{ (page.taxonomies?.tags or []) | json_encode | safe }},
-  {%- if authors %}
-  "author": [{% for author in authors %}{"@type": "Person", "name": {{ author | json_encode | safe }}}{% if not loop.last %}, {% endif %}{% endfor %}],
+  "wordCount": {{ page.word_count }}
   {%- endif %}
-  "isPartOf": {"@type": "Blog", "name": {{ config.title | json_encode | safe }}, "url": {{ config.base_url | json_encode | safe }}}
+  {%- if tags %},
+  "keywords": {{ tags | json_encode | safe }}
+  {%- endif %}
+  {%- if meta_image %},
+  "image": {{ meta_image | json_encode | safe }}
+  {%- endif %}
+  {%- if authors %},
+  "author": [{% for author in authors %}{"@type": "Person", "name": {{ author | json_encode | safe }}}{% if not loop.last %}, {% endif %}{% endfor %}]
+  {%- endif %}
+  {%- if references %},
+  "citation": [{% for reference in references %}{"@type": "CreativeWork", "name": {{ reference.title | json_encode | safe }}, "url": {{ reference.url | json_encode | safe }}}{% if not loop.last %}, {% endif %}{% endfor %}]
+  {%- endif %}
+  {%- if series_name and page.extra?.series_order %},
+  "position": {{ page.extra.series_order }}
+  {%- endif %},
+  "isPartOf": [
+    {%- if series_name %}
+    {"@type": "CreativeWorkSeries", "name": {{ series_name | json_encode | safe }}, "url": {{ get_taxonomy_url(kind="series", term=series_name) | json_encode | safe }}},
+    {%- endif %}
+    {"@type": "{{ "Blog" if page.date else "WebSite" }}", "name": {{ config.title | json_encode | safe }}, "url": {{ config.base_url | json_encode | safe }}}
+  ]
 }
 </script>

@@ -1,6 +1,7 @@
 +++
 title = "Write a note"
 date = 2026-11-22
+updated = 2026-12-01
 description = "The front matter of a note, from a bare title to its references."
 
 [taxonomies]
@@ -20,11 +21,13 @@ title = "On distributed memory"
 +++
 ```
 
-A date puts the note in the list of the homepage, under its year. A description is what search
-engines and link previews show.
+A date puts the note in the list of the homepage, under its year, and `updated` adds the day it
+last changed next to it. A description is printed under the title, and is what search engines
+and link previews show. A note without one is described by its first words.
 
 ```toml
 date = 2026-01-12
+updated = 2026-02-03
 description = "A note on convergent replicated states."
 ```
 
@@ -54,10 +57,11 @@ A commutative merge is one property of a state-based CRDT. <a href="#ref-1">[1]<
 Zola checks the anchors of Markdown links against the content of the note, and the list of
 references is drawn by the theme.
 
-## Related notes
+## See also
 
-`related` lists other notes worth reading, as paths from the content directory. This note points
-to one, below.
+`related` lists the notes to read next, as paths from the content directory. They open the list
+under *see also* at the end of the note, and the theme fills what is left of it by itself. This
+note picks one.
 
 ```toml
 [extra]

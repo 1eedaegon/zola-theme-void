@@ -1,5 +1,5 @@
 +++
-title = "Series, tags and backlinks"
+title = "Series, tags and nearby notes"
 date = 2026-11-23
 description = "Three ways a note is tied to the others."
 
@@ -44,15 +44,21 @@ tagged `memory`.
 tags = ["crdt", "memory", "distributed"]
 ```
 
-## Backlinks
+## See also
 
-Backlinks are the relation you do not maintain. When a note links to another one with an
-internal link, Zola records it, and the theme lists it under the note that was linked.
+The last relation is the one you do not maintain. Under *see also*, a note lists up to five
+others, each at the end of a line of dots: the shorter the line, the nearer the note. The notes
+you picked with `related` come first. The theme finds the rest: a note is near when it links to
+this one, or when it shares its tags, and a tag carried by few notes counts more than a tag
+carried by many. The notes of the same series are left to the list of the series.
+
+A link is recorded by Zola when a note points to another one with an internal link.
 
 ```md
 Replicas that accept writes [on their own](@/posts/locality.md) diverge.
 ```
 
-That line is in [The nature of convergence](@/posts/convergence.md), so the note on locality
-lists it. This note links to four others, and each of them now names it under its backlinks.
+That line is in [The nature of convergence](@/posts/convergence.md). The two notes are in the
+same series, so the list of the series already ties them. A link from elsewhere is what brings a
+note in: this one links to four others, and each of them can now show it under *see also*.
 The fourth is [What Markdown looks like](@/posts/markdown/index.md), which comes next.

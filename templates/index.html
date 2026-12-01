@@ -1,5 +1,18 @@
 {% extends "base.html" %}
 
+{% block head %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": {{ config.title | json_encode | safe }},
+  "description": {{ meta_description | json_encode | safe }},
+  "url": {{ config.base_url | json_encode | safe }},
+  "inLanguage": {{ lang | json_encode | safe }}
+}
+</script>
+{% endblock head %}
+
 {% block content %}
 <section class="field hero">
   <p class="eyebrow">{{ config.extra.eyebrow }}</p>
