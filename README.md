@@ -87,6 +87,7 @@ Set these in the `[extra]` section of your `config.toml`.
 | `eyebrow` | `"notes"` | The small label above the title of the homepage |
 | `author` | `""` | Author of the pages that do not set `authors`, in the structured data |
 | `image` | `""` | Picture of link previews: a file of the site or a full URL. A page overrides it with `image` under `[extra]` in its front matter |
+| `search_page` | `""` | The page that searches, as `"search.md"`. With it, the homepage asks for words above its list and hands them to that page |
 | `home_limit` | `0` | How many notes the homepage lists before it sends to the section for the rest. `0` lists them all |
 | `toc` | `false` | Whether every note opens with the list of its headings. A note asks for its own with `toc = true` under `[extra]` |
 

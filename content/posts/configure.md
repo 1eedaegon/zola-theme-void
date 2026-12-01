@@ -26,6 +26,7 @@ nav = [
 eyebrow = "notes"
 author = ""
 image = ""
+search_page = ""
 home_limit = 0
 toc = false
 ```
@@ -37,6 +38,7 @@ toc = false
 | `eyebrow` | the small label above the title of the homepage |
 | `author` | the author of the notes that do not set `authors` |
 | `image` | the picture of link previews: a file of the site, or a full URL |
+| `search_page` | the page that searches, as `"search.md"`: with it, the homepage asks for words above its list |
 | `home_limit` | how many notes the homepage lists before it sends to the section for the rest: `0` lists them all |
 | `toc` | whether every note opens with the list of its headings |
 

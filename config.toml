@@ -55,5 +55,7 @@ nav = [
 author = ""
 eyebrow = "notes"
 image = ""
-home_limit = 0
+# The homepage shows the six latest notes, and the section lists them all, six at a time
+home_limit = 6
+search_page = "search.md"
 toc = false

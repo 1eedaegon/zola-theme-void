@@ -21,6 +21,13 @@
   <p class="lede">{{ config.description }}</p>
   {%- endif %}
 </section>
+{#- With `search_page`, the homepage asks for words and hands them to that page. It is a plain
+    form: nothing runs here. #}
+{%- if config.extra.search_page %}
+<form class="search" role="search" action="{{ get_url(path="@/" ~ config.extra.search_page, lang=lang) | safe }}" method="get">
+  <input type="search" name="q" autocomplete="off" aria-label="{{ word.search_hint }}" placeholder="{{ word.search }}">
+</form>
+{%- endif %}
 {%- set posts_section = get_section(path=posts_path) %}
 {#- `home_limit` keeps the homepage to the latest notes and sends to the section for the rest #}
 {%- set limit = config.extra.home_limit or 0 %}

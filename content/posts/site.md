@@ -78,7 +78,7 @@ taxonomies = [
 
 The homepage lists another section than its own, so Zola cannot cut it. `home_limit`, in the
 `[extra]` of `config.toml`, keeps it to the latest notes and adds a link to the section, where
-the rest is.
+the rest is. The homepage of this site does that.
 
 ## A feed for each tag
 
@@ -109,6 +109,9 @@ title = "search"
 template = "search.html"
 +++
 ```
+
+With `search_page = "search.md"` in the `[extra]` of `config.toml`, the homepage also asks for
+words, above its list, and hands them to that page.
 
 A note is found when it holds every word you type, anywhere in a word. That is what finds a
 Korean noun under its particle. The index and the script are loaded by that page alone:

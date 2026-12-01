@@ -19,6 +19,9 @@ nav = [
 author = ""
 # The small label above the title of the homepage
 eyebrow = "notes"
+# The page that searches, as a path from the content directory: "search.md". When it is set, the
+# homepage asks for words above its list and hands them to that page.
+search_page = ""
 # How many notes the homepage lists before it sends to the section for the rest. 0 lists them all.
 home_limit = 0
 # Whether every note opens with the list of its headings. A note asks for its own with `toc = true`.

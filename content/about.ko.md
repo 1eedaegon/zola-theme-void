@@ -1,14 +1,15 @@
 +++
 title = "소개"
-description = "이 사이트가 무엇인지."
+description = "이 사이트는 void 테마의 데모입니다."
 +++
 
-[Zola](https://www.getzola.org)용 테마 [void](https://github.com/1eedaegon/zola-theme-void)의
-데모입니다. 영어가 기본이고, 이 페이지들은 같은 테마가 한국어를 어떻게 그리는지 보여 줍니다.
+[Zola](https://www.getzola.org) 테마 [void](https://github.com/1eedaegon/zola-theme-void)의
+데모입니다. 테마의 기본 언어는 영어이고, 여기서는 같은 테마로 한국어 글을 쓰면 어떻게 보이는지
+보여 줍니다.
 
-화면은 점으로 그립니다. 홀로 선 것 뒤에는 점 격자가 깔리고, 제목에서 날짜까지는 점선이 이어지고,
-시리즈의 노트 하나하나는 사각형이 됩니다. 그 아래에서 노트는 시리즈에 속하고, 태그를 달고, 출처를
-밝히고, 어떤 노트가 자신과 가까운지 압니다.
+void는 화면을 점으로 그립니다. 그림이나 수식 뒤에는 점 격자를 깔고, 제목과 날짜 사이는 점선으로
+잇고, 시리즈의 노트는 사각형으로 표시합니다. 노트끼리는 시리즈와 태그로 묶이고, 노트 끝에는
+참고문헌과 관련 노트가 자동으로 붙습니다.
 
-[void 설치하기](@/posts/install.ko.md)부터 읽거나,
-[Markdown이 어떻게 보이는지](@/posts/markdown/index.ko.md) 살펴보세요.
+[void 설치하기](@/posts/install.ko.md)부터 순서대로 읽거나,
+[Markdown이 어떻게 보이는지](@/posts/markdown/index.ko.md) 먼저 봐도 좋습니다.
