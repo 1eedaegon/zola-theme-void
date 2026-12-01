@@ -63,9 +63,16 @@
 {%- set meta_title = meta_title ~ page_mark -%}
 {%- set meta_description = (subject?.description or listing or excerpt or config.description or "") ~ page_mark -%}
 {%- set meta_url = current_url or config.base_url -%}
-{#- The picture of link previews: a path served by the site, or a full URL -#}
-{%- set image = subject?.extra?.image or config.extra.image or "" -%}
-{%- set meta_image = (image if image is containing(pat="://") else get_url(path=image, trailing_slash=false)) if image else "" -%}
+{#- The picture of link previews: a path served by the site, or a full URL. Without one, the
+    card of the theme, so that a shared link is never bare. -#}
+{%- set image = subject?.extra?.image or config.extra.image or "void-card.png" -%}
+{%- set meta_image = image if image is containing(pat="://") else get_url(path=image, trailing_slash=false) -%}
+{#- Who writes here. A site served at `name.github.io` belongs to the GitHub account `name`: when
+    the configuration says nothing, that account is the author, and its profile is who they are. -#}
+{%- set host = config.base_url | replace(from="https://", to="") | replace(from="http://", to="") | split(pat="/") | first -%}
+{%- set github_account = (host | replace(from=".github.io", to="")) if host is ending_with(pat=".github.io") else "" -%}
+{%- set site_author = config.extra.author or github_account -%}
+{%- set site_author_url = config.extra.author_url or (("https://github.com/" ~ github_account) if github_account else "") -%}
 {%- set home_url = get_url(path="/", lang=lang, trailing_slash=true) -%}
 {%- set translations = subject?.translations or [] -%}
 {#- The section of the notes, in the language of the page: `posts/_index.md`, `posts/_index.ko.md` -#}
@@ -80,6 +87,16 @@
   <script>try{var scheme=localStorage.getItem("scheme");if(scheme)document.documentElement.dataset.scheme=scheme}catch(e){}</script>
   <title>{{ meta_title }}</title>
   <meta name="description" content="{{ meta_description }}">
+  {%- if site_author %}
+  <meta name="author" content="{{ site_author }}">
+  {%- endif %}
+  {#- The codes search engines give to prove the site is yours #}
+  {%- if config.extra.google_site_verification %}
+  <meta name="google-site-verification" content="{{ config.extra.google_site_verification }}">
+  {%- endif %}
+  {%- if config.extra.naver_site_verification %}
+  <meta name="naver-site-verification" content="{{ config.extra.naver_site_verification }}">
+  {%- endif %}
   <link rel="canonical" href="{{ meta_url | safe }}">
   {#- The same page in the other languages, for search engines #}
   {%- if translations | length > 1 %}
@@ -96,10 +113,8 @@
   <meta property="og:url" content="{{ meta_url | safe }}">
   <meta property="og:type" content="{{ "article" if subject?.date else "website" }}">
   <meta property="og:locale" content="{{ lang }}">
-  {%- if meta_image %}
   <meta property="og:image" content="{{ meta_image | safe }}">
-  {%- endif %}
-  <meta name="twitter:card" content="{{ "summary_large_image" if meta_image else "summary" }}">
+  <meta name="twitter:card" content="summary_large_image">
   {%- if config.generate_feeds %}
   {%- for feed in config.feed_filenames %}
   <link rel="alternate" type="application/{{ "atom" if feed is ending_with(pat="atom.xml") else "rss" }}+xml" title="{{ config.title }}" href="{{ get_url(path=feed, lang=lang, trailing_slash=false) | safe }}">

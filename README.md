@@ -87,13 +87,30 @@ Set these in the `[extra]` section of your `config.toml`.
 | `posts_section` | `"posts/_index.md"` | The section listed on the homepage |
 | `nav` | series, tags, about | Links of the header. Each has a `name` and a `url`, which is a path of the site or a full URL. A link takes its name in another language under the code of that language: `ko = "태그"` |
 | `eyebrow` | `"notes"` | The small label above the title of the homepage |
-| `author` | `""` | Author of the pages that do not set `authors`, in the structured data |
-| `image` | `""` | Picture of link previews: a file of the site or a full URL. A page overrides it with `image` under `[extra]` in its front matter |
+| `author` | `""` | Author of the pages that do not set `authors`. Left empty on a site served at `name.github.io`, it is `name` |
+| `author_url` | `""` | Where the author can be found. Left empty on such a site, it is `https://github.com/name` |
+| `image` | `""` | Picture of link previews: a file of the site or a full URL. Left empty, it is a card of the theme. A page overrides it with `image` under `[extra]` in its front matter |
+| `google_site_verification`, `naver_site_verification` | `""` | The codes Google Search Console and Naver Search Advisor give to prove the site is yours |
 | `search_page` | `""` | The page that searches, as `"search.md"`. With it, the homepage asks for words above its list and hands them to that page |
 | `home_limit` | `0` | How many notes the homepage lists before it sends to the section for the rest. `0` lists them all |
 | `toc` | `false` | Whether every note opens with the list of its headings. A note asks for its own with `toc = true` under `[extra]` |
 
 Colors, in a dark and a light set, the width of the column and the two dot patterns are custom properties at the top of [`static/void.css`](https://github.com/1eedaegon/zola-theme-void/blob/main/static/void.css). To change them, copy the file to `static/void.css` in your site.
+
+## Search engines
+
+Nothing has to be set for this. Each page gets what search and answer engines read, from what the site already says.
+
+| What | Where it comes from |
+| --- | --- |
+| A title, a description of its own and a canonical address | The front matter, or the first words of the page |
+| Who wrote it, with a profile | `author` and `author_url`, or the GitHub account of a `name.github.io` site |
+| A picture for link previews | `image`, or the card of the theme |
+| Structured data | A note says its dates, tags, length, series, place in it and sources. The homepage says how to search the site. Each page says its path from the homepage |
+| A sitemap | Written by the theme: without the numbered pages of lists and without the search page, which is also marked not to be indexed |
+| The same page in other languages | The translations Zola knows |
+
+Two things remain yours: registering the site with the search engines, for which the two verification settings exist, and what the notes say.
 
 ## Turn on more
 

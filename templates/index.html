@@ -9,6 +9,16 @@
   "description": {{ meta_description | json_encode | safe }},
   "url": {{ home_url | json_encode | safe }},
   "inLanguage": {{ lang | json_encode | safe }}
+  {%- if site_author %},
+  "author": {"@type": "Person", "name": {{ site_author | json_encode | safe }}{% if site_author_url %}, "url": {{ site_author_url | json_encode | safe }}{% endif %}}
+  {%- endif %}
+  {%- if config.extra.search_page %},
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": {"@type": "EntryPoint", "urlTemplate": {{ (get_url(path="@/" ~ config.extra.search_page, lang=lang) ~ "?q={search_term_string}") | json_encode | safe }}},
+    "query-input": "required name=search_term_string"
+  }
+  {%- endif %}
 }
 </script>
 {% endblock head %}

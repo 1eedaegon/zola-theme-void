@@ -34,8 +34,10 @@ toc = false
 | `posts_section` | 홈에 보여 줄 섹션 |
 | `nav` | 헤더 링크. `url`에는 사이트 안의 경로나 전체 주소를 씁니다. 다른 언어에서 쓸 이름은 언어 코드로 추가합니다: `ko = "태그"` |
 | `eyebrow` | 홈 제목 위의 작은 글자 |
-| `author` | `authors`를 쓰지 않은 노트의 저자 |
-| `image` | 링크 미리보기에 쓸 그림. 사이트의 파일이나 전체 주소 |
+| `author` | `authors`를 쓰지 않은 노트의 저자. 비워 두면 `name.github.io` 사이트에서는 `name`이 됩니다 |
+| `author_url` | 저자의 프로필 주소. 비워 두면 그런 사이트에서는 `https://github.com/name`이 됩니다 |
+| `image` | 링크 미리보기에 쓸 그림. 사이트의 파일이나 전체 주소. 비워 두면 테마의 기본 그림을 씁니다 |
+| `google_site_verification`, `naver_site_verification` | 두 검색엔진이 사이트 소유를 확인하려고 주는 코드 |
 | `search_page` | 검색 페이지의 경로(`"search.md"`). 쓰면 홈의 목록 위에 검색창이 생깁니다 |
 | `home_limit` | 홈에 보여 줄 노트 수. 나머지는 섹션 페이지로 가는 링크로 대신합니다. `0`이면 전부 보여 줍니다 |
 | `toc` | 모든 노트에 목차를 넣을지 여부 |

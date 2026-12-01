@@ -16,6 +16,11 @@
 
     The index is loaded by the pages that search, when the reader comes to the field. -#}
 
+{#- A page with nothing to read: search engines are asked to leave it out #}
+{% block head %}
+<meta name="robots" content="noindex, follow">
+{% endblock head %}
+
 {% block content %}
 {%- set page = page or current %}
 <p class="eyebrow">{{ word.search }}</p>

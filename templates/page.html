@@ -8,6 +8,9 @@
 <meta property="article:modified_time" content="{{ page.updated }}">
 {%- endif %}
 {%- endif %}
+{%- for tag in page.taxonomies?.tags or [] %}
+<meta property="article:tag" content="{{ tag }}">
+{%- endfor %}
 {% include "partials/json_ld.html" %}
 {% endblock head %}
 

@@ -36,8 +36,10 @@ toc = false
 | `posts_section` | the section listed on the homepage |
 | `nav` | the links of the header: a path of the site, or a full URL. A link takes its name in another language under the code of that language, as in `ko = "태그"` |
 | `eyebrow` | the small label above the title of the homepage |
-| `author` | the author of the notes that do not set `authors` |
-| `image` | the picture of link previews: a file of the site, or a full URL |
+| `author` | the author of the notes that do not set `authors`. Left empty on a site served at `name.github.io`, it is `name` |
+| `author_url` | where the author can be found. Left empty on such a site, it is `https://github.com/name` |
+| `image` | the picture of link previews: a file of the site, or a full URL. Left empty, it is a card of the theme |
+| `google_site_verification`, `naver_site_verification` | the codes the two search engines give to prove the site is yours |
 | `search_page` | the page that searches, as `"search.md"`: with it, the homepage asks for words above its list |
 | `home_limit` | how many notes the homepage lists before it sends to the section for the rest: `0` lists them all |
 | `toc` | whether every note opens with the list of its headings |
