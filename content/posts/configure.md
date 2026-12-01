@@ -43,10 +43,10 @@ Colours and sizes are custom properties, declared once at the top of `void.css`.
 ```css
 :root {
   --bg: #111;
-  --fg: #bcbcbc;
-  --ink: #e6e6e6;
-  --muted: #858585;
-  --accent: #a4b5a9;
+  --fg: #d7d7d7;
+  --ink: #f5f5f5;
+  --muted: #a8a8a8;
+  --accent: #b5cfbd;
   --width: 640px;
 }
 ```
