@@ -11,6 +11,11 @@ series = ["void 쓰기"]
 series_order = 1
 +++
 
+사이트를 새로 만든다면
+[스타터](https://github.com/1eedaegon/zola-void-starter/blob/main/README.ko.md "zola-void-starter, 템플릿 저장소")가
+가장 빠릅니다. 스타터로 저장소를 만들면 이 테마와 예시 노트 두 편, GitHub Pages에 발행하는
+워크플로가 함께 들어옵니다. 아래는 이미 있는 사이트에 테마를 추가하는 방법입니다.
+
 void를 쓰려면 Zola 0.23 이상이 필요합니다. 사이트에 submodule로 추가하세요.
 
 ```sh

@@ -11,6 +11,11 @@ series = ["using void"]
 series_order = 1
 +++
 
+For a new site, the shortest way is the
+[starter](https://github.com/1eedaegon/zola-void-starter "zola-void-starter, a template repository"):
+make a repository from it and you have this theme, two sample notes and a workflow that publishes
+on GitHub Pages. The rest of this note is for a site that already exists.
+
 void needs Zola 0.23 or later. Add it to your site as a submodule.
 
 ```sh

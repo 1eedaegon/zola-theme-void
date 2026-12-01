@@ -2,7 +2,7 @@
 
 Write notes in Markdown and publish them as a site drawn with dots, dark or light as the reader's system asks, or as the reader picks with the switch of the header. A grid of dots sits behind a figure or an equation, a dotted line runs from a title to its date, and a row of squares shows where a note is in its series. Each note ends with its references and with the notes nearest to it, both worked out by the theme. Pages load no script file and no web font: the only script is a few inline lines that remember the dark or light choice.
 
-[Demo](https://1eedaegon.github.io/zola-theme-void/) · [Install](https://github.com/1eedaegon/zola-theme-void#install) · [Write a note](https://github.com/1eedaegon/zola-theme-void#write-a-note) · [Configure](https://github.com/1eedaegon/zola-theme-void#configure) · [Turn on more](https://github.com/1eedaegon/zola-theme-void#turn-on-more) · [한국어](https://github.com/1eedaegon/zola-theme-void/blob/main/README.ko.md)
+[Demo](https://1eedaegon.github.io/zola-theme-void/) · [Starter template](https://github.com/1eedaegon/zola-void-starter) · [Install](https://github.com/1eedaegon/zola-theme-void#install) · [Write a note](https://github.com/1eedaegon/zola-theme-void#write-a-note) · [Configure](https://github.com/1eedaegon/zola-theme-void#configure) · [Turn on more](https://github.com/1eedaegon/zola-theme-void#turn-on-more) · [한국어](https://github.com/1eedaegon/zola-theme-void/blob/main/README.ko.md)
 
 ![The homepage of the void theme](screenshot.png)
 

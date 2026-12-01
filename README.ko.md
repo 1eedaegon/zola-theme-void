@@ -4,7 +4,7 @@ Markdown으로 쓴 노트를 점으로 그린 사이트로 발행하는 Zola 테
 
 테마의 기본 언어는 영어이고, 한국어를 함께 지원합니다. 이 문서는 [영어 README](https://github.com/1eedaegon/zola-theme-void/blob/main/README.md)와 같은 내용입니다.
 
-[데모](https://1eedaegon.github.io/zola-theme-void/ko/) · [설치](https://github.com/1eedaegon/zola-theme-void/blob/main/README.ko.md#설치) · [노트 쓰기](https://github.com/1eedaegon/zola-theme-void/blob/main/README.ko.md#노트-쓰기) · [설정](https://github.com/1eedaegon/zola-theme-void/blob/main/README.ko.md#설정) · [더 켜기](https://github.com/1eedaegon/zola-theme-void/blob/main/README.ko.md#더-켜기) · [한국어 사이트](https://github.com/1eedaegon/zola-theme-void/blob/main/README.ko.md#한국어-사이트) · [English](https://github.com/1eedaegon/zola-theme-void/blob/main/README.md)
+[데모](https://1eedaegon.github.io/zola-theme-void/ko/) · [스타터 템플릿](https://github.com/1eedaegon/zola-void-starter/blob/main/README.ko.md) · [설치](https://github.com/1eedaegon/zola-theme-void/blob/main/README.ko.md#설치) · [노트 쓰기](https://github.com/1eedaegon/zola-theme-void/blob/main/README.ko.md#노트-쓰기) · [설정](https://github.com/1eedaegon/zola-theme-void/blob/main/README.ko.md#설정) · [더 켜기](https://github.com/1eedaegon/zola-theme-void/blob/main/README.ko.md#더-켜기) · [한국어 사이트](https://github.com/1eedaegon/zola-theme-void/blob/main/README.ko.md#한국어-사이트) · [English](https://github.com/1eedaegon/zola-theme-void/blob/main/README.md)
 
 ![void 테마의 홈 화면](screenshot.png)
 
