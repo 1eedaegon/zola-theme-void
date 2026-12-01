@@ -114,8 +114,31 @@ With `search_page = "search.md"` in the `[extra]` of `config.toml`, the homepage
 words, above its list, and hands them to that page.
 
 A note is found when it holds every word you type, anywhere in a word. That is what finds a
-Korean noun under its particle. The index and the script are loaded by that page alone:
-[try it](@/search.md).
+Korean noun under its particle. [Try it](@/search.md).
+
+Once the index exists, the page of a tag and the page of a series get a field too. It looks in
+the notes of that tag or series only, on whichever page of the list it is. The lists of all the
+tags and of all the series have a field that narrows the list as you type.
+
+### Keeping search light
+
+The index holds the text of every note. On this site that is nineteen notes in 9 kB once
+compressed, about half a kilobyte for a short note. It is fetched once, when the reader first
+comes to a search field, and not at all by the pages that have none. Typing then searches what
+is already there: no request is made, and no service is paid.
+
+When the notes become many or long, cut the index rather than the search. Zola can keep the
+beginning of each note only, and the description beside it.
+
+```toml
+[search]
+index_format = "fuse_json"
+include_description = true
+truncate_content_length = 2000
+```
+
+A word that only comes late in a long note is then no longer found. Words of the title and of
+the description always are.
 
 A second language has its own index. Set `build_search_index = true` under `[languages.ko]`, and
 create `content/search.ko.md`.

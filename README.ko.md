@@ -105,7 +105,7 @@ related = ["posts/locality.md"]
 | `> [!NOTE]`로 쓰는 알림 상자 | `[markdown]` 아래 `github_alerts = true` |
 | 용어와 뜻의 목록 | `[markdown]` 아래 `definition_list = true` |
 | 제목마다 자신을 가리키는 링크 | `[markdown]` 아래 `insert_anchor_links = "right"` |
-| 섹션이나 태그의 목록을 쪽으로 나누기 | 섹션의 `_index.md`에, 또는 taxonomy에 `paginate_by` |
+| 섹션, 태그, 시리즈의 목록을 쪽으로 나누기 | 섹션의 `_index.md`에, 또는 taxonomy에 `paginate_by` |
 | 태그마다의 피드 | taxonomy에 `feed = true` |
 | 노트를 검색하는 페이지 | `build_search_index = true`, `[search]` 아래 `index_format = "fuse_json"`, 그리고 `template = "search.html"`인 페이지 |
 | 두 번째 언어 | taxonomy를 갖춘 `[languages.ko]`, 그리고 `note.ko.md` 같은 이름의 파일 |
@@ -155,6 +155,7 @@ nav = [
 - 한국어 노트는 원본 옆에 `writing.ko.md`처럼 둡니다. 노트의 섹션에도 `_index.ko.md`가 있어야 합니다.
 - 한국어 페이지는 `/ko/` 아래에 놓입니다. 헤더는 페이지를 그 번역과 잇고, 검색엔진에는 어느 페이지가 어느 언어인지 알립니다.
 - 한국어 노트 안의 내부 링크는 한국어 파일을 가리켜야 합니다: `[글](@/posts/other.ko.md)`.
+- 색인을 켜면 태그 페이지와 시리즈 페이지에서도 그 안의 노트를 검색할 수 있고, 태그·시리즈 전체 목록은 입력하는 대로 좁혀집니다. 색인은 검색창에 처음 들어갈 때 한 번만 내려받고, 노트가 많아지면 `[search]`의 `truncate_content_length`로 줄일 수 있습니다.
 - 검색은 입력한 낱말이 다른 낱말의 일부여도 찾으므로 조사가 붙은 명사도 찾습니다. `복제본`으로 찾으면 `복제본은`, `복제본이`가 있는 노트가 나옵니다. 한국어 색인을 쓰려면 `[languages.ko]` 아래에 `build_search_index = true`를 쓰고 `content/search.ko.md`를 만듭니다.
 
 데모의 한국어 쪽이 이 구성으로 만든 예시입니다: [화면](https://1eedaegon.github.io/zola-theme-void/ko/) · [원본 파일](https://github.com/1eedaegon/zola-theme-void/tree/main/content/posts)

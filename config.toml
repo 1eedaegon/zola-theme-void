@@ -12,9 +12,9 @@ feed_filenames = ["atom.xml"]
 build_search_index = true
 
 taxonomies = [
-    # Each tag has a feed, and lists its notes five at a time
+    # Each tag has a feed. A tag and a series list their notes five at a time
     { name = "tags", feed = true, paginate_by = 5 },
-    { name = "series" },
+    { name = "series", paginate_by = 5 },
 ]
 
 [search]
@@ -40,7 +40,7 @@ generate_feeds = true
 build_search_index = true
 taxonomies = [
     { name = "tags", feed = true, paginate_by = 5 },
-    { name = "series" },
+    { name = "series", paginate_by = 5 },
 ]
 
 [extra]

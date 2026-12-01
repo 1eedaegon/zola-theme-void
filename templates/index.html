@@ -25,7 +25,7 @@
     form: nothing runs here. #}
 {%- if config.extra.search_page %}
 <form class="search" role="search" action="{{ get_url(path="@/" ~ config.extra.search_page, lang=lang) | safe }}" method="get">
-  <input type="search" name="q" autocomplete="off" aria-label="{{ word.search_hint }}" placeholder="{{ word.search }}">
+{% include "partials/search_field.html" %}
 </form>
 {%- endif %}
 {%- set posts_section = get_section(path=posts_path) %}
@@ -41,6 +41,8 @@
 <h2 class="eyebrow">{{ post.year or word.undated }}</h2>
 <ul class="entries">
 {%- endif %}
+  {#- The year stands above: the day is enough #}
+  {%- set entry_date = "%m.%d" %}
   {% include "partials/entry.html" %}
 {%- if loop.last %}
 </ul>

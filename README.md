@@ -103,7 +103,7 @@ These are features of Zola. Each is off until the configuration of the site asks
 | Alerts, written `> [!NOTE]` | `github_alerts = true` under `[markdown]` |
 | Lists of terms | `definition_list = true` under `[markdown]` |
 | A link on each heading to itself | `insert_anchor_links = "right"` under `[markdown]` |
-| The list of a section or of a tag, cut in pages | `paginate_by` in the `_index.md` of the section, or on the taxonomy |
+| The list of a section, of a tag or of a series, cut in pages | `paginate_by` in the `_index.md` of the section, or on the taxonomy |
 | A feed for each tag | `feed = true` on the taxonomy |
 | A page that searches the notes | `build_search_index = true`, `index_format = "fuse_json"` under `[search]`, and a page with `template = "search.html"` |
 | A second language | `[languages.ko]` with its taxonomies, and files named `note.ko.md` |
@@ -125,7 +125,7 @@ taxonomies = [
 
 A note in the second language is a file beside the original, `writing.ko.md` beside `writing.md`, and the section needs its `_index.ko.md`. The header links each page to its translations, and search engines are told which page is in which language.
 
-Search finds the notes that hold every word typed, anywhere in a word, which is what finds a Korean noun under its particle. It is the one page with more script than the switch: the page loads the index and reads it.
+Search finds the notes that hold every word typed, anywhere in a word, which is what finds a Korean noun under its particle. With an index, the page of a tag or of a series also searches its own notes, and the lists of all tags and all series narrow as you type. The index is fetched once, when the reader first comes to a search field, and typing then makes no request. When the notes become many, `truncate_content_length` under `[search]` keeps the index small.
 
 [Code, alerts and contents](https://1eedaegon.github.io/zola-theme-void/posts/blocks/) · [A series on Zola itself](https://1eedaegon.github.io/zola-theme-void/series/using-zola/) · [Languages, pages and search](https://1eedaegon.github.io/zola-theme-void/posts/site/) · [The configuration of the demo](https://github.com/1eedaegon/zola-theme-void/blob/main/config.toml) · [The demo in Korean](https://1eedaegon.github.io/zola-theme-void/ko/)
 
