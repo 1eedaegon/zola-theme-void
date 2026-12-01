@@ -51,7 +51,7 @@
 {%- if picked or nearest %}
 <section class="meta-block">
   <h2 class="label">see also</h2>
-  <ol class="nearby field">
+  <ol class="nearby">
     {%- for path in picked %}
     {%- set note = get_page(path=path) %}
     <li><a href="{{ note.permalink | safe }}">{{ note.title }}</a></li>

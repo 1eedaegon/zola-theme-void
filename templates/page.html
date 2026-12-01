@@ -57,8 +57,6 @@
   </section>
   {%- endif %}
 
-  {% include "partials/see_also.html" %}
-
   {%- if series_pages | length > 1 %}
   <section class="meta-block">
     <h2 class="label">{{ series_name }}</h2>
@@ -89,5 +87,7 @@
     {%- endfor %}
   </section>
   {%- endif %}
+
+  {% include "partials/see_also.html" %}
 </article>
 {% endblock content %}
