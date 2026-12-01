@@ -12,8 +12,8 @@ series_order = 6
 related = ["posts/dots.md"]
 +++
 
-The theme has four settings. They go in the `[extra]` section of your `config.toml`, and these
-are their defaults.
+The settings of the theme go in the `[extra]` section of your `config.toml`. These are their
+defaults.
 
 ```toml
 [extra]
@@ -25,15 +25,20 @@ nav = [
 ]
 eyebrow = "notes"
 author = ""
+image = ""
+home_limit = 0
+toc = false
 ```
 
 | setting | use |
 | --- | --- |
 | `posts_section` | the section listed on the homepage |
-| `nav` | the links of the header: a path of the site, or a full URL |
+| `nav` | the links of the header: a path of the site, or a full URL. A link takes its name in another language under the code of that language, as in `ko = "태그"` |
 | `eyebrow` | the small label above the title of the homepage |
 | `author` | the author of the notes that do not set `authors` |
 | `image` | the picture of link previews: a file of the site, or a full URL |
+| `home_limit` | how many notes the homepage lists before it sends to the section for the rest: `0` lists them all |
+| `toc` | whether every note opens with the list of its headings |
 
 The title and the description of the homepage are the `title` and the `description` of the site.
 A note shows its own picture in previews when its front matter sets `image` under `[extra]`.
@@ -59,4 +64,5 @@ in the file.
 To change them, copy `themes/void/static/void.css` to `static/void.css` in your site and edit the
 copy: Zola serves yours instead of the one of the theme.
 
-How the dots themselves are drawn is told in [Two gradients](@/posts/dots.md).
+How the dots themselves are drawn is told in [Two gradients](@/posts/dots.md). What Zola itself
+can be asked for, from coloured code to a second language, is in the two notes that follow.

@@ -29,7 +29,7 @@ series_order = 3
 
 The name of the series sits above the title with one square per note, the current one lit.
 Under the note, the whole series is listed on a dotted line, with links to the previous and the
-next note. You are reading the third of six.
+next note. You are reading the third of eight.
 
 A note belongs to one series at most. The `series` link of the header lists them all.
 

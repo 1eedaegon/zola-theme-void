@@ -2,7 +2,7 @@ name = "void"
 description = "A theme for notes, drawn with dots, dark or light with the system: series, tags, references and nearby notes, with no script file and no web font"
 license = "MIT"
 homepage = "https://github.com/1eedaegon/zola-theme-void"
-tags = ["blog", "minimal", "dark", "light", "series", "math"]
+tags = ["blog", "minimal", "dark", "light", "series", "math", "multilingual", "search"]
 min_version = "0.23.0"
 demo = "https://1eedaegon.github.io/zola-theme-void/"
 
@@ -19,6 +19,10 @@ nav = [
 author = ""
 # The small label above the title of the homepage
 eyebrow = "notes"
+# How many notes the homepage lists before it sends to the section for the rest. 0 lists them all.
+home_limit = 0
+# Whether every note opens with the list of its headings. A note asks for its own with `toc = true`.
+toc = false
 # The picture of link previews, for the pages that do not set their own: a file of the site or a full URL
 image = ""
 

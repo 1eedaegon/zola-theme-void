@@ -46,7 +46,7 @@
 {%- set address = (link | split(pat='href="'))[1] | split(pat='"') | first -%}
 {%- for known in linked -%}
 {%- if known == address -%}
-<a class="cite" href="#ref-{{ loop.index }}" aria-label="Source {{ loop.index }}">[{{ loop.index }}]</a>
+<a class="cite" href="#ref-{{ loop.index }}" aria-label="{{ word.source }} {{ loop.index }}">[{{ loop.index }}]</a>
 {%- endif -%}
 {%- endfor -%}
 {%- endif -%}
@@ -56,7 +56,7 @@
 {%- elif sources_as == "list" -%}
 {%- if linked or declared %}
   <section class="meta-block references">
-    <h2 class="label">references</h2>
+    <h2 class="label">{{ word.references }}</h2>
     <ol>
       {%- for address in linked %}
       {#- The address as it was written, to compare it with the ones of the front matter -#}

@@ -1,8 +1,8 @@
 # void
 
-Write notes in Markdown and publish them as a site drawn with dots, dark or light as the reader's system asks, or as the reader picks with the switch of the header. A grid of dots sits behind a figure or an equation, a dotted line runs from a title to its date, and a row of squares shows where a note is in its series. Each note ends with the notes nearest to it. Pages load no script file and no web font: the only script is a few inline lines that remember the dark or light choice.
+Write notes in Markdown and publish them as a site drawn with dots, dark or light as the reader's system asks, or as the reader picks with the switch of the header. A grid of dots sits behind a figure or an equation, a dotted line runs from a title to its date, and a row of squares shows where a note is in its series. Each note ends with its references and with the notes nearest to it, both worked out by the theme. Pages load no script file and no web font: the only script is a few inline lines that remember the dark or light choice.
 
-[Demo](https://1eedaegon.github.io/zola-theme-void/) · [Install](https://github.com/1eedaegon/zola-theme-void#install) · [Write a note](https://github.com/1eedaegon/zola-theme-void#write-a-note) · [Configure](https://github.com/1eedaegon/zola-theme-void#configure) · [한국어](https://github.com/1eedaegon/zola-theme-void/blob/main/README.ko.md)
+[Demo](https://1eedaegon.github.io/zola-theme-void/) · [Install](https://github.com/1eedaegon/zola-theme-void#install) · [Write a note](https://github.com/1eedaegon/zola-theme-void#write-a-note) · [Configure](https://github.com/1eedaegon/zola-theme-void#configure) · [Turn on more](https://github.com/1eedaegon/zola-theme-void#turn-on-more) · [한국어](https://github.com/1eedaegon/zola-theme-void/blob/main/README.ko.md)
 
 ![The homepage of the void theme](screenshot.png)
 
@@ -32,7 +32,7 @@ The homepage lists the pages of `content/posts`, newest first. Create `content/p
 
 ## Write a note
 
-Only the title is required. The rest adds a date, a description printed under the title, tags, a place in a series and notes to see also. References need nothing there: they come from the links of the text.
+Only the title is required. The rest adds a date, a description printed under the title, tags, a place in a series and notes to see also.
 
 ```toml
 +++
@@ -48,11 +48,10 @@ series = ["distributed systems"]
 [extra]
 series_order = 3
 related = ["posts/locality.md"]
-
 +++
 ```
 
-A source is a link that leaves the site, written where the note relies on it. The theme puts a number after each of these links and lists them under the note as its references, in the order they come. The address tells two sources apart: linking one again gives its number again. No number is written by hand.
+References need nothing there. A source is a link that leaves the site, written where the note relies on it. The theme puts a number after each of these links and lists them under the note, in the order they come. The address tells two sources apart: linking one again gives its number again.
 
 ```md
 A commutative merge is one property of a state-based CRDT, as the
@@ -84,24 +83,63 @@ Set these in the `[extra]` section of your `config.toml`.
 | Setting | Default | Use |
 | --- | --- | --- |
 | `posts_section` | `"posts/_index.md"` | The section listed on the homepage |
-| `nav` | series, tags, about | Links of the header. Each has a `name` and a `url`, which is a path of the site or a full URL |
+| `nav` | series, tags, about | Links of the header. Each has a `name` and a `url`, which is a path of the site or a full URL. A link takes its name in another language under the code of that language: `ko = "태그"` |
 | `eyebrow` | `"notes"` | The small label above the title of the homepage |
 | `author` | `""` | Author of the pages that do not set `authors`, in the structured data |
 | `image` | `""` | Picture of link previews: a file of the site or a full URL. A page overrides it with `image` under `[extra]` in its front matter |
+| `home_limit` | `0` | How many notes the homepage lists before it sends to the section for the rest. `0` lists them all |
+| `toc` | `false` | Whether every note opens with the list of its headings. A note asks for its own with `toc = true` under `[extra]` |
 
 Colors, in a dark and a light set, the width of the column and the two dot patterns are custom properties at the top of [`static/void.css`](https://github.com/1eedaegon/zola-theme-void/blob/main/static/void.css). To change them, copy the file to `static/void.css` in your site.
+
+## Turn on more
+
+These are features of Zola. Each is off until the configuration of the site asks for it, and the theme draws them all.
+
+| For | In `config.toml` |
+| --- | --- |
+| Code coloured in both schemes | `light_theme` and `dark_theme` under `[markdown.highlighting]` |
+| Alerts, written `> [!NOTE]` | `github_alerts = true` under `[markdown]` |
+| Lists of terms | `definition_list = true` under `[markdown]` |
+| A link on each heading to itself | `insert_anchor_links = "right"` under `[markdown]` |
+| The list of a section or of a tag, cut in pages | `paginate_by` in the `_index.md` of the section, or on the taxonomy |
+| A feed for each tag | `feed = true` on the taxonomy |
+| A page that searches the notes | `build_search_index = true`, `index_format = "fuse_json"` under `[search]`, and a page with `template = "search.html"` |
+| A second language | `[languages.ko]` with its taxonomies, and files named `note.ko.md` |
+
+The theme is written in English and also speaks Korean. In a language it does not know, its own words stay English. For a site in Korean only, `default_language = "ko"` is all it takes.
+
+```toml
+default_language = "en"
+
+[languages.ko]
+title = "void"
+generate_feeds = true
+build_search_index = true
+taxonomies = [
+    { name = "tags" },
+    { name = "series" },
+]
+```
+
+A note in the second language is a file beside the original, `writing.ko.md` beside `writing.md`, and the section needs its `_index.ko.md`. The header links each page to its translations, and search engines are told which page is in which language.
+
+Search finds the notes that hold every word typed, anywhere in a word, which is what finds a Korean noun under its particle. It is the one page with more script than the switch: the page loads the index and reads it.
+
+[Code, alerts and contents](https://1eedaegon.github.io/zola-theme-void/posts/blocks/) · [Languages, pages and search](https://1eedaegon.github.io/zola-theme-void/posts/site/) · [The configuration of the demo](https://github.com/1eedaegon/zola-theme-void/blob/main/config.toml) · [The demo in Korean](https://1eedaegon.github.io/zola-theme-void/ko/)
 
 ## Verification
 
 | Check | Scope |
 | --- | --- |
-| Build | The demo site of this repository, with Zola 0.23.6 and with the development branch of Zola. Both write the same files |
+| Build | The demo site of this repository, in English and Korean, with Zola 0.23.6 and with the development branch of Zola. Both write the same files |
 | Gallery | `generate_docs.py` of getzola/themes processes the theme without an error |
-| Pages | Homepage, the Markdown and math notes, a series and the tag index in Chrome 158 at 1000 px. Homepage and tag index at 390 px |
-| Dark and light | The switch of the header in Chrome 158, driven over the DevTools protocol: it follows the system, a click picks the other scheme and the choice survives a new page, and picking what the system asks for goes back to following it |
+| Pages | A note with code, alerts and contents in both schemes, the Korean homepage and a Korean note, a tag cut in pages, in Chrome 158 at 820 px |
+| Dark and light | The switch of the header in Chrome 158, driven over the DevTools protocol: it follows the system, a click picks the other scheme and the choice survives a new page, picking what the system asks for goes back to following it, and coloured code changes with it |
+| Search | In the same way: two English words find the notes that hold both, a Korean noun is found under its particles, and a word that is nowhere says so |
 | Metadata | Every page of the demo has a description of its own and JSON-LD that parses, checked by a script on the built HTML. Rich result validators have not been run |
 
-Other browsers and a screen reader have not been tried. Math is drawn by the browser from MathML with the math font of the system, so its look depends on the device. Zola does not convert LaTeX or Typst to MathML yet: write MathML, or produce it with another tool, as the [math note of the demo](https://1eedaegon.github.io/zola-theme-void/posts/math/) does.
+Other browsers, a phone and a screen reader have not been tried. Math is drawn by the browser from MathML with the math font of the system, so its look depends on the device. Zola does not convert LaTeX or Typst to MathML yet: write MathML, or produce it with another tool, as the [math note of the demo](https://1eedaegon.github.io/zola-theme-void/posts/math/) does. A block of Typst code is coloured differently by the two versions of Zola, so the demo leaves its one such block plain.
 
 ## License
 

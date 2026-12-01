@@ -33,9 +33,9 @@
   {%- endif %},
   "isPartOf": [
     {%- if series_name %}
-    {"@type": "CreativeWorkSeries", "name": {{ series_name | json_encode | safe }}, "url": {{ get_taxonomy_url(kind="series", term=series_name) | json_encode | safe }}},
+    {"@type": "CreativeWorkSeries", "name": {{ series_name | json_encode | safe }}, "url": {{ get_taxonomy_url(kind="series", term=series_name, lang=lang) | json_encode | safe }}},
     {%- endif %}
-    {"@type": "{{ "Blog" if page.date else "WebSite" }}", "name": {{ config.title | json_encode | safe }}, "url": {{ config.base_url | json_encode | safe }}}
+    {"@type": "{{ "Blog" if page.date else "WebSite" }}", "name": {{ config.title | json_encode | safe }}, "url": {{ home_url | json_encode | safe }}}
   ]
 }
 </script>

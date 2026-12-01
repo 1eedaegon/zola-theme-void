@@ -7,7 +7,7 @@
   "@type": "WebSite",
   "name": {{ config.title | json_encode | safe }},
   "description": {{ meta_description | json_encode | safe }},
-  "url": {{ config.base_url | json_encode | safe }},
+  "url": {{ home_url | json_encode | safe }},
   "inLanguage": {{ lang | json_encode | safe }}
 }
 </script>
@@ -15,21 +15,23 @@
 
 {% block content %}
 <section class="field hero">
-  <p class="eyebrow">{{ config.extra.eyebrow }}</p>
+  <p class="eyebrow">{{ config.extra.eyebrow if lang == config.default_language else word.notes }}</p>
   <h1>{{ config.title }}<span>.</span></h1>
   {%- if config.description %}
   <p class="lede">{{ config.description }}</p>
   {%- endif %}
 </section>
-{%- set posts_section = get_section(path=config.extra.posts_section) %}
-{%- set posts = posts_section.pages %}
+{%- set posts_section = get_section(path=posts_path) %}
+{#- `home_limit` keeps the homepage to the latest notes and sends to the section for the rest #}
+{%- set limit = config.extra.home_limit or 0 %}
+{%- set posts = posts_section.pages[:limit] if limit > 0 else posts_section.pages %}
 {%- for post in posts %}
 {#- Posts come newest first: a year is announced once, above its first post #}
 {%- if loop.first or posts[loop.index0 - 1].year != post.year %}
 {%- if not loop.first %}
 </ul>
 {%- endif %}
-<h2 class="eyebrow">{{ post.year or "undated" }}</h2>
+<h2 class="eyebrow">{{ post.year or word.undated }}</h2>
 <ul class="entries">
 {%- endif %}
   {% include "partials/entry.html" %}
@@ -37,4 +39,7 @@
 </ul>
 {%- endif %}
 {%- endfor %}
+{%- if limit > 0 and posts_section.pages | length > limit %}
+<p><a href="{{ posts_section.permalink | safe }}">{{ word.all_notes }}</a></p>
+{%- endif %}
 {% endblock content %}

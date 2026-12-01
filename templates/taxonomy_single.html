@@ -1,7 +1,16 @@
 {% extends "base.html" %}
 
+{% block head %}
+{#- A taxonomy declared with `feed = true` gives each of its terms a feed #}
+{%- if taxonomy.feed %}
+{%- for feed in config.feed_filenames %}
+<link rel="alternate" type="application/{{ "atom" if feed is ending_with(pat="atom.xml") else "rss" }}+xml" title="{{ term.name }} · {{ config.title }}" href="{{ term.permalink | safe }}{{ feed }}">
+{%- endfor %}
+{%- endif %}
+{% endblock head %}
+
 {% block content %}
-<p class="eyebrow">{{ taxonomy.name }} · {{ term.page_count }} {{ "note" if term.page_count == 1 else "notes" }}</p>
+<p class="eyebrow">{{ taxonomy_name }} · {{ term.page_count }} {{ word.note if term.page_count == 1 else word.notes }}</p>
 <h1>{{ "#" if taxonomy.name == "tags" else "" }}{{ term.name }}</h1>
 {%- if taxonomy.name == "series" %}
 <ol class="sequence">
@@ -10,10 +19,15 @@
   {%- endfor %}
 </ol>
 {%- else %}
+{#- With `paginate_by` on the taxonomy, the list comes one page at a time #}
 <ul class="entries">
-  {%- for post in term.pages %}
+  {%- for post in paginator.pages if paginator else term.pages %}
   {% include "partials/entry.html" %}
   {%- endfor %}
 </ul>
+{% include "partials/pager.html" %}
+{%- endif %}
+{%- if taxonomy.feed %}
+<p class="muted"><a href="{{ term.permalink | safe }}{{ config.feed_filenames | first }}">{{ word.feed }}</a></p>
 {%- endif %}
 {% endblock content %}

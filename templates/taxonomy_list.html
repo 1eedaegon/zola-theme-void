@@ -1,8 +1,8 @@
 {% extends "base.html" %}
 
 {% block content %}
-<p class="eyebrow">index</p>
-<h1>{{ taxonomy.name }}</h1>
+<p class="eyebrow">{{ word.index }}</p>
+<h1>{{ taxonomy_name }}</h1>
 <ul class="index">
   {%- for term in terms %}
   <li>

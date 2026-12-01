@@ -38,7 +38,7 @@ This LaTeX, converted with [math-core](https://github.com/tmke8/math-core "math-
 
 And this Typst, converted with the [HTML export](https://typst.app/docs/reference/html/ "Typst: HTML export") of its compiler:
 
-```typ
+```
 (a + b)^2 &= a^2 + 2 a b + b^2 \
 (a - b)^2 &= a^2 - 2 a b + b^2
 ```

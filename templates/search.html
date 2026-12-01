@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+
+{#- A page that searches the notes. Give a page of the site this template:
+
+      +++
+      title = "Search"
+      template = "search.html"
+      +++
+
+    and have Zola write the index it reads, in `config.toml`:
+
+      build_search_index = true
+
+      [search]
+      index_format = "fuse_json"
+
+    The index and the script are loaded by this page only. -#}
+
+{% block content %}
+{%- set page = page or current %}
+<p class="eyebrow">{{ word.search }}</p>
+<h1>{{ page.title }}</h1>
+<form class="search" role="search" hidden>
+  <input type="search" name="q" autocomplete="off" aria-label="{{ word.search_hint }}" placeholder="{{ word.search_hint }}">
+</form>
+<noscript><p class="muted">{{ word.search_off }}</p></noscript>
+<p class="muted search-status" role="status"></p>
+<ul class="entries search-results"></ul>
+{% endblock content %}
+
+{% block scripts %}
+<script>
+  (() => {
+    const INDEX = {{ get_url(path="search_index." ~ lang ~ ".json", trailing_slash=false) | json_encode | safe }};
+    const NONE = {{ word.search_none | json_encode | safe }};
+    const SHOWN = 30;
+    const AROUND = 60;
+    const form = document.querySelector(".search");
+    const input = form.querySelector("input");
+    const status = document.querySelector(".search-status");
+    const results = document.querySelector(".search-results");
+    let notes = null;
+
+    // A note is found when it holds every word, wherever in a word: this is what finds a
+    // Korean noun under its particle. A word found in a title counts more than one in the text.
+    const search = (query) => {
+      const words = query.toLowerCase().split(/\s+/).filter(Boolean);
+      if (!words.length) return [];
+      return notes
+        .map((note) => {
+          const title = note.title.toLowerCase();
+          const body = note.body.toLowerCase();
+          if (!words.every((word) => title.includes(word) || body.includes(word))) return null;
+          const inTitle = words.filter((word) => title.includes(word)).length;
+          const at = Math.max(0, body.indexOf(words[0]));
+          const from = Math.max(0, at - AROUND);
+          const excerpt = (from > 0 ? "…" : "") + note.body.slice(from, at + AROUND * 2).replace(/\s+/g, " ").trim();
+          return { note, inTitle, excerpt };
+        })
+        .filter(Boolean)
+        .sort((a, b) => b.inTitle - a.inTitle)
+        .slice(0, SHOWN);
+    };
+
+    const show = (query) => {
+      const found = search(query);
+      results.replaceChildren(
+        ...found.map(({ note, excerpt }) => {
+          const item = document.createElement("li");
+          const row = document.createElement("div");
+          const link = document.createElement("a");
+          const text = document.createElement("small");
+          row.className = "row";
+          link.href = note.url;
+          link.textContent = note.title;
+          text.textContent = excerpt;
+          row.append(link);
+          item.append(row, text);
+          return item;
+        })
+      );
+      status.textContent = query.trim() && !found.length ? NONE : "";
+    };
+
+    form.hidden = false;
+    form.addEventListener("submit", (event) => event.preventDefault());
+    fetch(INDEX)
+      .then((response) => response.json())
+      .then((index) => {
+        // The index also lists the sections and this page: only what has a text is a note
+        notes = index.filter((entry) => entry.body && entry.url !== location.href.split(/[?#]/)[0]);
+        input.value = new URLSearchParams(location.search).get("q") || "";
+        input.addEventListener("input", () => show(input.value));
+        show(input.value);
+        input.focus();
+      })
+      .catch(() => {
+        status.textContent = NONE;
+      });
+  })();
+</script>
+{% endblock scripts %}

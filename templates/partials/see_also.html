@@ -20,14 +20,14 @@
 {#- What a shared tag is worth, in the order of `tags`: a thousand over the notes it holds -#}
 {%- set tag_weights = "" %}
 {%- for tag in tags %}
-{%- set tag_term = get_taxonomy_term(kind="tags", term=tag) %}
+{%- set tag_term = get_taxonomy_term(kind="tags", term=tag, lang=lang) %}
 {%- set holding = tag_term.pages | length %}
 {%- set_global tag_weights = tag_weights ~ ((1000 / holding) | round | int) ~ " " %}
 {%- endfor %}
 {%- set tag_weights = tag_weights | trim | split(pat=" ") %}
 
 {#- One sortable key per near note: its score, its date to settle ties, its place in the list -#}
-{%- set posts_section = get_section(path=config.extra.posts_section) %}
+{%- set posts_section = get_section(path=posts_path) %}
 {%- set candidates = posts_section.pages %}
 {%- set keys = "" %}
 {%- for candidate in candidates %}
@@ -50,7 +50,7 @@
 
 {%- if picked or nearest %}
 <section class="meta-block">
-  <h2 class="label">see also</h2>
+  <h2 class="label">{{ word.see_also }}</h2>
   <ol class="nearby">
     {%- for path in picked %}
     {%- set note = get_page(path=path) %}
