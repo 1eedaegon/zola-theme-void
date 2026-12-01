@@ -44,7 +44,17 @@
   </div>
   {%- endif %}
 
-  <div class="prose">{{ page.content | safe }}</div>
+  {#- A citation is written `[@id]` with the `id` of a reference of the page. It becomes a link to
+      that reference, under the number its place in the list gives it. #}
+  {%- set body = page.content %}
+  {%- for reference in page.extra?.references or [] %}
+  {%- if reference.id %}
+  {%- set mark = "[@" ~ reference.id ~ "]" %}
+  {%- set citation = '<a href="#ref-' ~ loop.index ~ '">[' ~ loop.index ~ ']</a>' %}
+  {%- set_global body = body | replace(from=mark, to=citation) %}
+  {%- endif %}
+  {%- endfor %}
+  <div class="prose">{{ body | safe }}</div>
 
   {%- if page.extra.references %}
   <section class="meta-block references">

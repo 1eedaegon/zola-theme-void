@@ -5,7 +5,7 @@
 {%- set meta_title = (heading ~ " · " ~ config.title) if heading and heading != config.title else config.title -%}
 {#- Every page gets a description of its own: the one written for it, else what it lists or says.
     Pages sharing the description of the site would look like copies of each other. -#}
-{%- set excerpt = (subject?.summary or subject?.content or "") | striptags | regex_replace(pattern="[[:space:]]+", rep=" ") | trim | truncate(length=160) -%}
+{%- set excerpt = (subject?.summary or subject?.content or "") | striptags | regex_replace(pattern=" ?\\[@[^\\]]*\\]", rep="") | regex_replace(pattern="[[:space:]]+", rep=" ") | trim | truncate(length=160) -%}
 {%- if term -%}
 {%- set listing = term.page_count ~ (" note" if term.page_count == 1 else " notes") ~ " in " ~ taxonomy.name ~ ": " ~ term.name -%}
 {%- elif terms -%}

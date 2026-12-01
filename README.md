@@ -50,16 +50,32 @@ series_order = 3
 related = ["posts/locality.md"]
 
 [[extra.references]]
+id = "study"
 title = "A comprehensive study of Convergent and Commutative Replicated Data Types"
 url = "https://inria.hal.science/inria-00555588"
+
+[[extra.references]]
+id = "crdt"
+title = "Conflict-free Replicated Data Types"
+url = "https://inria.hal.science/inria-00609399"
 +++
 ```
 
-Under *see also*, a note lists up to five others, nearest first: the ones picked with `related`, then the notes that link to it with `[text](@/posts/other.md)` or share its tags, a rare tag counting more than a common one. Cite a reference by its number with an HTML link, because Zola checks the anchors of Markdown links against the content and the reference list is drawn by the theme.
+Cite a reference by its `id`. The theme numbers the references in the order of the front matter and turns each citation into a link to its source, so no number is written by hand.
 
-```html
-A commutative merge is one property of a state-based CRDT. <a href="#ref-1">[1]</a>
+```md
+A commutative merge is one property of a state-based CRDT. [@study] [@crdt]
 ```
+
+A note points to three kinds of things, each written its own way.
+
+| To | Written | What happens |
+| --- | --- | --- |
+| Another note | `[text](@/posts/other.md)` | Zola fails the build when the note is missing, and the other note counts yours as near under *see also* |
+| A page elsewhere | `[text](https://example.org)` | The link is marked with an arrow |
+| A source | `[@id]`, with a reference in the front matter | A number in the text, and the source in the list under the note |
+
+The list under *see also* is worked out by the theme, with nothing to write for it: up to five notes, nearest first. A note is near when it links to this one or shares its tags, a rare tag counting more than a common one. `related` is only for the notes you want there whatever the theme finds: they come first.
 
 An image or a block of MathML alone in its paragraph is laid on a grid of dots.
 
