@@ -3,8 +3,9 @@
     is declared: the address is the key. `extra.references` only adds to it, by the same key: an
     entry gives a title to the source of its `url`, or lists a source the text does not link.
 
-    Zola marks a link that leaves the site with `rel="external"`. The content is cut at each
-    `</a>`, so the end of each piece but the last is one link.
+    Zola marks a link that leaves the site with `rel="external"`, and also a link to the site
+    itself written as a full address, which is not a source. The content is cut at each `</a>`,
+    so the end of each piece but the last is one link.
 
     Expects `page`, and `sources_as`: "content" writes the content with a number after each of
     these links, "list" writes the list of the sources, "json" writes them as structured data. -#}
@@ -21,7 +22,7 @@
 {%- set rel = link | split(pat='rel="') -%}
 {%- if rel | length > 1 and (rel[1] | split(pat='"') | first) is containing(pat="external") -%}
 {%- set address = (link | split(pat='href="'))[1] | split(pat='"') | first -%}
-{%- if not addresses is containing(pat=" " ~ address ~ " ") -%}
+{%- if not address is starting_with(pat=config.base_url) and not addresses is containing(pat=" " ~ address ~ " ") -%}
 {#- Named by the title of the link when it has one, else by its text -#}
 {%- set titled = link | split(pat='title="') -%}
 {%- set text = link | split(pat='href="' ~ address ~ '">') | last | striptags | trim -%}

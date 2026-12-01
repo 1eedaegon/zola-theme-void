@@ -110,7 +110,7 @@ related = ["posts/locality.md"]
 | 노트를 검색하는 페이지 | `build_search_index = true`, `[search]` 아래 `index_format = "fuse_json"`, 그리고 `template = "search.html"`인 페이지 |
 | 두 번째 언어 | taxonomy를 갖춘 `[languages.ko]`, 그리고 `note.ko.md` 같은 이름의 파일 |
 
-[코드, 알림 상자, 목차](https://1eedaegon.github.io/zola-theme-void/ko/posts/blocks/) · [언어, 쪽 나누기, 검색](https://1eedaegon.github.io/zola-theme-void/ko/posts/site/) · [데모의 설정 파일](https://github.com/1eedaegon/zola-theme-void/blob/main/config.toml)
+[코드, 알림 상자, 목차](https://1eedaegon.github.io/zola-theme-void/ko/posts/blocks/) · [Zola 사용법 시리즈](https://1eedaegon.github.io/zola-theme-void/ko/series/zola-sseugi/) · [언어, 쪽 나누기, 검색](https://1eedaegon.github.io/zola-theme-void/ko/posts/site/) · [데모의 설정 파일](https://github.com/1eedaegon/zola-theme-void/blob/main/config.toml)
 
 ## 한국어 사이트
 

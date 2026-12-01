@@ -83,7 +83,7 @@ title = "A book that is not on the web"
 
 The path after `@/` starts at the content directory. That form is how Zola itself links pages,
 and the only one it can check: use it for every note of the site rather than its address, which
-the theme would take for a source.
+nothing checks.
 
 ## See also
 

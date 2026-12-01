@@ -127,7 +127,7 @@ A note in the second language is a file beside the original, `writing.ko.md` bes
 
 Search finds the notes that hold every word typed, anywhere in a word, which is what finds a Korean noun under its particle. It is the one page with more script than the switch: the page loads the index and reads it.
 
-[Code, alerts and contents](https://1eedaegon.github.io/zola-theme-void/posts/blocks/) · [Languages, pages and search](https://1eedaegon.github.io/zola-theme-void/posts/site/) · [The configuration of the demo](https://github.com/1eedaegon/zola-theme-void/blob/main/config.toml) · [The demo in Korean](https://1eedaegon.github.io/zola-theme-void/ko/)
+[Code, alerts and contents](https://1eedaegon.github.io/zola-theme-void/posts/blocks/) · [A series on Zola itself](https://1eedaegon.github.io/zola-theme-void/series/using-zola/) · [Languages, pages and search](https://1eedaegon.github.io/zola-theme-void/posts/site/) · [The configuration of the demo](https://github.com/1eedaegon/zola-theme-void/blob/main/config.toml) · [The demo in Korean](https://1eedaegon.github.io/zola-theme-void/ko/)
 
 ## Verification
 

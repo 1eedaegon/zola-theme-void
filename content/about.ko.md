@@ -12,4 +12,5 @@ void는 화면을 점으로 그립니다. 그림이나 수식 뒤에는 점 격�
 참고문헌과 관련 노트가 자동으로 붙습니다.
 
 [void 설치하기](@/posts/install.ko.md)부터 순서대로 읽거나,
-[Markdown이 어떻게 보이는지](@/posts/markdown/index.ko.md) 먼저 봐도 좋습니다.
+[Markdown이 어떻게 보이는지](@/posts/markdown/index.ko.md) 먼저 봐도 좋습니다. Zola 자체의 사용법은
+[파일이 곧 페이지](@/posts/2026-10-12-zola-files.ko.md)로 시작하는 시리즈에 따로 정리했습니다.
