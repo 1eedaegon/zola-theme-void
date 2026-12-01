@@ -8,6 +8,8 @@ Write notes in Markdown and publish them as a site drawn with dots, dark or ligh
 
 ## Install
 
+To start a new site, make a repository from the [starter](https://github.com/1eedaegon/zola-void-starter): it has the theme, two sample notes and a workflow that publishes on GitHub Pages.
+
 Add the theme to a site built with Zola 0.23 or later. The templates also build with the development version of Zola, where a page and a section are both named `current`.
 
 ```sh

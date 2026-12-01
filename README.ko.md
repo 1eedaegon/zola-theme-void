@@ -10,6 +10,8 @@ Markdown으로 쓴 노트를 점으로 그린 사이트로 발행하는 Zola 테
 
 ## 설치
 
+새 사이트를 시작한다면 [스타터](https://github.com/1eedaegon/zola-void-starter/blob/main/README.ko.md)로 저장소를 만드는 것이 가장 빠릅니다. 테마와 예시 노트 두 편, GitHub Pages에 발행하는 워크플로가 들어 있습니다.
+
 Zola 0.23 이상으로 만든 사이트에 테마를 추가합니다.
 
 ```sh
