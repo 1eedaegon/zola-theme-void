@@ -1,0 +1,57 @@
++++
+title = "Configure the theme"
+date = 2026-11-26
+description = "The header, the homepage and the colours."
+
+[taxonomies]
+tags = ["guide"]
+series = ["using void"]
+
+[extra]
+series_order = 6
+related = ["posts/dots.md"]
++++
+
+The theme has four settings. They go in the `[extra]` section of your `config.toml`, and these
+are their defaults.
+
+```toml
+[extra]
+posts_section = "posts/_index.md"
+nav = [
+    { name = "series", url = "series" },
+    { name = "tags", url = "tags" },
+    { name = "about", url = "about" },
+]
+eyebrow = "notes"
+author = ""
+```
+
+| setting | use |
+| --- | --- |
+| `posts_section` | the section listed on the homepage |
+| `nav` | the links of the header: a path of the site, or a full URL |
+| `eyebrow` | the small label above the title of the homepage |
+| `author` | the author of the notes that do not set `authors` |
+
+The title and the description of the homepage are the `title` and the `description` of the site.
+
+## Colours
+
+Colours and sizes are custom properties, declared once at the top of `void.css`.
+
+```css
+:root {
+  --bg: #111;
+  --fg: #bcbcbc;
+  --ink: #e6e6e6;
+  --muted: #858585;
+  --accent: #a4b5a9;
+  --width: 640px;
+}
+```
+
+To change them, copy `themes/void/static/void.css` to `static/void.css` in your site and edit the
+copy: Zola serves yours instead of the one of the theme.
+
+How the dots themselves are drawn is told in [Two gradients](@/posts/dots.md).

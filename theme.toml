@@ -4,7 +4,7 @@ license = "MIT"
 homepage = "https://github.com/1eedaegon/zola-theme-void"
 tags = ["blog", "minimal", "dark", "series", "math"]
 min_version = "0.23.0"
-demo = "https://1eedaegon.github.io"
+demo = "https://1eedaegon.github.io/zola-theme-void/"
 
 [extra]
 # The section listed on the homepage

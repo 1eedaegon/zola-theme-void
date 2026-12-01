@@ -1,8 +1,9 @@
-{#- What the current page is about, whatever its kind: a page, a section or a taxonomy -#}
-{%- set subject = page or section or term or taxonomy -%}
+{#- What the current page is about, whatever its kind: a page, a section or a taxonomy.
+    Zola 0.23 names the first two `page` and `section`, later versions name both `current`. -#}
+{%- set subject = current or page or section or term or taxonomy -%}
 {%- set heading = subject?.title or subject?.name or "" -%}
 {%- set meta_title = (heading ~ " · " ~ config.title) if heading and heading != config.title else config.title -%}
-{%- set meta_description = page?.description or section?.description or config.description or "" -%}
+{%- set meta_description = subject?.description or config.description or "" -%}
 {%- set meta_url = current_url or config.base_url -%}
 <!doctype html>
 <html lang="{{ lang }}">
@@ -16,7 +17,7 @@
   <meta property="og:title" content="{{ heading or config.title }}">
   <meta property="og:description" content="{{ meta_description }}">
   <meta property="og:url" content="{{ meta_url | safe }}">
-  <meta property="og:type" content="{{ "article" if page and page.date else "website" }}">
+  <meta property="og:type" content="{{ "article" if subject?.date else "website" }}">
   <meta name="twitter:card" content="summary">
   {%- if config.generate_feeds %}
   {%- for feed in config.feed_filenames %}

@@ -1,6 +1,6 @@
 +++
 title = "Locality and coordination"
-date = 2026-11-03
+date = 2025-11-03
 description = "Why a replica should be able to decide alone."
 
 [taxonomies]

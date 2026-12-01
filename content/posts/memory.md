@@ -1,6 +1,6 @@
 +++
 title = "On distributed memory"
-date = 2026-11-30
+date = 2026-01-12
 description = "A note on convergent replicated states."
 
 [taxonomies]

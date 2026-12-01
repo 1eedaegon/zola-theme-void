@@ -1,7 +1,7 @@
 # The configuration of the demo site. When using void as a theme, copy what you need from here.
-base_url = "https://example.com"
+base_url = "https://1eedaegon.github.io/zola-theme-void"
 title = "void"
-description = "Personal notes on computation."
+description = "A dark Zola theme for notes, drawn with dots."
 default_language = "en"
 
 compile_sass = false

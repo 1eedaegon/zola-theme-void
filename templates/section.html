@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 
 {% block content %}
+{%- set section = section or current %}
 <p class="eyebrow">{{ section.pages | length }} {{ "note" if section.pages | length == 1 else "notes" }}</p>
 <h1>{{ section.title }}</h1>
 {%- if section.content %}

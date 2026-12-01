@@ -2,13 +2,13 @@
 
 Write notes in Markdown and publish them as a dark site drawn with dots. A grid of dots sits behind a figure or an equation, a dotted line runs from a title to its date, and a row of squares shows where a note is in its series. Each note lists the notes that link to it. Pages load no script and no web font.
 
-[Install](https://github.com/1eedaegon/zola-theme-void#install) · [Write a note](https://github.com/1eedaegon/zola-theme-void#write-a-note) · [Configure](https://github.com/1eedaegon/zola-theme-void#configure) · [한국어](https://github.com/1eedaegon/zola-theme-void/blob/main/README.ko.md)
+[Demo](https://1eedaegon.github.io/zola-theme-void/) · [Install](https://github.com/1eedaegon/zola-theme-void#install) · [Write a note](https://github.com/1eedaegon/zola-theme-void#write-a-note) · [Configure](https://github.com/1eedaegon/zola-theme-void#configure) · [한국어](https://github.com/1eedaegon/zola-theme-void/blob/main/README.ko.md)
 
 ![The homepage of the void theme](screenshot.png)
 
 ## Install
 
-Add the theme to a site built with Zola 0.23 or later.
+Add the theme to a site built with Zola 0.23 or later. The templates also build with the development version of Zola, where a page and a section are both named `current`.
 
 ```sh
 git submodule add https://github.com/1eedaegon/zola-theme-void themes/void
@@ -66,7 +66,7 @@ An image or a block of MathML alone in its paragraph is laid on a grid of dots.
 <math display="block"><msup><mi>e</mi><mrow><mi>i</mi><mi>π</mi></mrow></msup><mo>+</mo><mn>1</mn><mo>=</mo><mn>0</mn></math>
 ```
 
-[A note with references, backlinks and math](https://github.com/1eedaegon/zola-theme-void/blob/main/content/posts/memory.md) · [The demo site](https://github.com/1eedaegon/zola-theme-void/tree/main/content)
+[The same thing, rendered](https://1eedaegon.github.io/zola-theme-void/posts/writing/) · [A note with references, backlinks and math](https://github.com/1eedaegon/zola-theme-void/blob/main/content/posts/memory.md) · [The source of the demo](https://github.com/1eedaegon/zola-theme-void/tree/main/content)
 
 ## Configure
 
@@ -85,11 +85,12 @@ Colors, the width of the column and the two dot patterns are custom properties a
 
 | Check | Scope |
 | --- | --- |
-| Build | The demo site of this repository, with Zola 0.23.6 |
-| Pages | Homepage, a note, a series and the tag index in Chrome 158 at 1000 px. Homepage and tag index at 390 px |
+| Build | The demo site of this repository, with Zola 0.23.6 and with the development branch of Zola. Both write the same files |
+| Gallery | `generate_docs.py` of getzola/themes processes the theme without an error |
+| Pages | Homepage, the Markdown and math notes, a series and the tag index in Chrome 158 at 1000 px. Homepage and tag index at 390 px |
 | Metadata | Canonical URL, Open Graph and JSON-LD of a note, read in the built HTML |
 
-Other browsers and a screen reader have not been tried. Math is drawn by the browser from MathML with the math font of the system, so its look depends on the device. Zola does not convert LaTeX or Typst to MathML yet: write MathML, or produce it with another tool.
+Other browsers and a screen reader have not been tried. Math is drawn by the browser from MathML with the math font of the system, so its look depends on the device. Zola does not convert LaTeX or Typst to MathML yet: write MathML, or produce it with another tool, as the [math note of the demo](https://1eedaegon.github.io/zola-theme-void/posts/math/) does.
 
 ## License
 

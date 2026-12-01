@@ -1,6 +1,6 @@
 +++
 title = "The nature of convergence"
-date = 2026-11-18
+date = 2025-11-18
 description = "What it takes for replicas that diverged to agree again."
 
 [taxonomies]
