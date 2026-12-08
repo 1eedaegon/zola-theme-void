@@ -1,0 +1,270 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="ko">
+    <title>void - markdown</title>
+    <subtitle>점으로 그린 노트용 Zola 테마.</subtitle>
+    <link rel="self" type="application/atom+xml" href="https://1eedaegon.github.io/zola-theme-void/ko/tags/markdown/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://1eedaegon.github.io/zola-theme-void"/>
+    <generator uri="https://www.getzola.org/">Zola</generator>
+    <updated>2026-12-01T00:00:00+00:00</updated>
+    <id>https://1eedaegon.github.io/zola-theme-void/ko/tags/markdown/atom.xml</id>
+    <entry xml:lang="ko">
+        <title>코드, 알림 상자, 목차</title>
+        <published>2026-11-27T00:00:00+00:00</published>
+        <updated>2026-11-27T00:00:00+00:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://1eedaegon.github.io/zola-theme-void/ko/posts/blocks/"/>
+        <id>https://1eedaegon.github.io/zola-theme-void/ko/posts/blocks/</id>
+        
+        <content type="html" xml:base="https://1eedaegon.github.io/zola-theme-void/ko/posts/blocks/">&lt;p&gt;Zola에는 기본으로 꺼져 있는 Markdown 기능이 여럿 있습니다. 아래 기능은 모두 &lt;code&gt;config.toml&lt;/code&gt;에 한 줄을
+추가하면 켜지고, 켜면 테마가 알맞게 그려 줍니다. 이 노트 맨 위에 목차가 있는 것도 front matter에서
+목차를 켰기 때문입니다.&lt;/p&gt;
+&lt;h2 id=&quot;kodeue-saeg-ibhigi&quot;&gt;코드에 색 입히기&lt;a class=&quot;zola-anchor&quot; href=&quot;#kodeue-saeg-ibhigi&quot; aria-label=&quot;kodeue-saeg-ibhigi&quot;&gt;&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;밝은 화면용과 어두운 화면용 테마를 하나씩 지정합니다. 코드의 색은 화면을 따라 바뀝니다. 시스템
+설정이 바뀌거나 헤더의 전환 버튼을 누르면 코드도 같이 바뀝니다.&lt;/p&gt;
+&lt;pre class=&quot;giallo&quot; style=&quot;color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);&quot; &gt;&lt;code data-lang=&quot;toml&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;[&lt;/span&gt;&lt;span style=&quot;color: light-dark(#6F42C1, #B392F0);&quot;&gt;markdown&lt;/span&gt;&lt;span&gt;.&lt;/span&gt;&lt;span style=&quot;color: light-dark(#6F42C1, #B392F0);&quot;&gt;highlighting&lt;/span&gt;&lt;span&gt;]&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;light_theme&lt;/span&gt;&lt;span&gt; =&lt;/span&gt;&lt;span style=&quot;color: light-dark(#032F62, #9ECBFF);&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span style=&quot;color: light-dark(#032F62, #9ECBFF);&quot;&gt;github-light&lt;/span&gt;&lt;span style=&quot;color: light-dark(#032F62, #9ECBFF);&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;dark_theme&lt;/span&gt;&lt;span&gt; =&lt;/span&gt;&lt;span style=&quot;color: light-dark(#032F62, #9ECBFF);&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span style=&quot;color: light-dark(#032F62, #9ECBFF);&quot;&gt;github-dark&lt;/span&gt;&lt;span style=&quot;color: light-dark(#032F62, #9ECBFF);&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;pre class=&quot;giallo&quot; style=&quot;color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);&quot; &gt;&lt;code data-lang=&quot;rust&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: light-dark(#6A737D, #6A737D);&quot;&gt;///&lt;/span&gt;&lt;span style=&quot;color: light-dark(#6A737D, #6A737D);&quot;&gt; 증가만 하는 카운터. 복제본마다 칸을 하나씩 가진다.&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;#&lt;/span&gt;&lt;span&gt;[&lt;/span&gt;&lt;span&gt;derive&lt;/span&gt;&lt;span&gt;(&lt;/span&gt;&lt;span style=&quot;color: light-dark(#6F42C1, #B392F0);&quot;&gt;Clone&lt;/span&gt;&lt;span&gt;,&lt;/span&gt;&lt;span style=&quot;color: light-dark(#6F42C1, #B392F0);&quot;&gt; Default&lt;/span&gt;&lt;span&gt;)&lt;/span&gt;&lt;span&gt;]&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: light-dark(#D73A49, #F97583);&quot;&gt;struct&lt;/span&gt;&lt;span style=&quot;color: light-dark(#6F42C1, #B392F0);&quot;&gt; GCounter&lt;/span&gt;&lt;span&gt; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    slots&lt;/span&gt;&lt;span style=&quot;color: light-dark(#D73A49, #F97583);&quot;&gt;:&lt;/span&gt;&lt;span style=&quot;color: light-dark(#6F42C1, #B392F0);&quot;&gt; Vec&lt;/span&gt;&lt;span&gt;&amp;lt;&lt;/span&gt;&lt;span style=&quot;color: light-dark(#6F42C1, #B392F0);&quot;&gt;u64&lt;/span&gt;&lt;span&gt;&amp;gt;&lt;/span&gt;&lt;span&gt;,&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: light-dark(#D73A49, #F97583);&quot;&gt;impl&lt;/span&gt;&lt;span style=&quot;color: light-dark(#6F42C1, #B392F0);&quot;&gt; GCounter&lt;/span&gt;&lt;span&gt; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: light-dark(#D73A49, #F97583);&quot;&gt;    fn&lt;/span&gt;&lt;span style=&quot;color: light-dark(#6F42C1, #B392F0);&quot;&gt; merge&lt;/span&gt;&lt;span&gt;(&lt;/span&gt;&lt;span style=&quot;color: light-dark(#D73A49, #F97583);&quot;&gt;&amp;amp;&lt;/span&gt;&lt;span style=&quot;color: light-dark(#D73A49, #F97583);&quot;&gt;mut&lt;/span&gt;&lt;span style=&quot;color: light-dark(#005CC5, #79B8FF);&quot;&gt; self&lt;/span&gt;&lt;span&gt;,&lt;/span&gt;&lt;span&gt; other&lt;/span&gt;&lt;span style=&quot;color: light-dark(#D73A49, #F97583);&quot;&gt;:&lt;/span&gt;&lt;span style=&quot;color: light-dark(#D73A49, #F97583);&quot;&gt; &amp;amp;&lt;/span&gt;&lt;span style=&quot;color: light-dark(#6F42C1, #B392F0);&quot;&gt;GCounter&lt;/span&gt;&lt;span&gt;)&lt;/span&gt;&lt;span&gt; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: light-dark(#D73A49, #F97583);&quot;&gt;        for&lt;/span&gt;&lt;span&gt; (&lt;/span&gt;&lt;span&gt;mine&lt;/span&gt;&lt;span&gt;,&lt;/span&gt;&lt;span&gt; theirs&lt;/span&gt;&lt;span&gt;)&lt;/span&gt;&lt;span style=&quot;color: light-dark(#D73A49, #F97583);&quot;&gt; in&lt;/span&gt;&lt;span style=&quot;color: light-dark(#005CC5, #79B8FF);&quot;&gt; self&lt;/span&gt;&lt;span style=&quot;color: light-dark(#D73A49, #F97583);&quot;&gt;.&lt;/span&gt;&lt;span&gt;slots&lt;/span&gt;&lt;span style=&quot;color: light-dark(#D73A49, #F97583);&quot;&gt;.&lt;/span&gt;&lt;span style=&quot;color: light-dark(#6F42C1, #B392F0);&quot;&gt;iter_mut&lt;/span&gt;&lt;span&gt;(&lt;/span&gt;&lt;span&gt;)&lt;/span&gt;&lt;span style=&quot;color: light-dark(#D73A49, #F97583);&quot;&gt;.&lt;/span&gt;&lt;span style=&quot;color: light-dark(#6F42C1, #B392F0);&quot;&gt;zip&lt;/span&gt;&lt;span&gt;(&lt;/span&gt;&lt;span style=&quot;color: light-dark(#D73A49, #F97583);&quot;&gt;&amp;amp;&lt;/span&gt;&lt;span&gt;other&lt;/span&gt;&lt;span style=&quot;color: light-dark(#D73A49, #F97583);&quot;&gt;.&lt;/span&gt;&lt;span&gt;slots&lt;/span&gt;&lt;span&gt;)&lt;/span&gt;&lt;span&gt; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: light-dark(#D73A49, #F97583);&quot;&gt;            *&lt;/span&gt;&lt;span&gt;mine&lt;/span&gt;&lt;span style=&quot;color: light-dark(#D73A49, #F97583);&quot;&gt; =&lt;/span&gt;&lt;span&gt; (&lt;/span&gt;&lt;span style=&quot;color: light-dark(#D73A49, #F97583);&quot;&gt;*&lt;/span&gt;&lt;span&gt;mine&lt;/span&gt;&lt;span&gt;)&lt;/span&gt;&lt;span style=&quot;color: light-dark(#D73A49, #F97583);&quot;&gt;.&lt;/span&gt;&lt;span style=&quot;color: light-dark(#6F42C1, #B392F0);&quot;&gt;max&lt;/span&gt;&lt;span&gt;(&lt;/span&gt;&lt;span style=&quot;color: light-dark(#D73A49, #F97583);&quot;&gt;*&lt;/span&gt;&lt;span&gt;theirs&lt;/span&gt;&lt;span&gt;)&lt;/span&gt;&lt;span&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;        }&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    }&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;}&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;코드 블록에 &lt;code&gt;linenos&lt;/code&gt;를 붙이면 줄 번호가 나옵니다.&lt;/p&gt;
+&lt;pre class=&quot;giallo&quot; style=&quot;color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);&quot; &gt;&lt;code data-lang=&quot;python&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span aria-hidden=&quot;true&quot; class=&quot;giallo-ln&quot; style=&quot;color: light-dark(#1B1F234D, #444D56);&quot;&gt;1&lt;/span&gt;&lt;span style=&quot;color: light-dark(#D73A49, #F97583);&quot;&gt;def&lt;/span&gt;&lt;span style=&quot;color: light-dark(#6F42C1, #B392F0);&quot;&gt; value&lt;/span&gt;&lt;span&gt;(&lt;/span&gt;&lt;span&gt;slots&lt;/span&gt;&lt;span&gt;:&lt;/span&gt;&lt;span&gt; list&lt;/span&gt;&lt;span&gt;[&lt;/span&gt;&lt;span style=&quot;color: light-dark(#005CC5, #79B8FF);&quot;&gt;int&lt;/span&gt;&lt;span&gt;]&lt;/span&gt;&lt;span&gt;)&lt;/span&gt;&lt;span&gt; -&amp;gt;&lt;/span&gt;&lt;span style=&quot;color: light-dark(#005CC5, #79B8FF);&quot;&gt; int&lt;/span&gt;&lt;span&gt;:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span aria-hidden=&quot;true&quot; class=&quot;giallo-ln&quot; style=&quot;color: light-dark(#1B1F234D, #444D56);&quot;&gt;2&lt;/span&gt;&lt;span style=&quot;color: light-dark(#032F62, #9ECBFF);&quot;&gt;    &amp;quot;&amp;quot;&amp;quot;&lt;/span&gt;&lt;span style=&quot;color: light-dark(#032F62, #9ECBFF);&quot;&gt;각 복제본이 센 값을 모두 더하면 전체 값이 된다.&lt;/span&gt;&lt;span style=&quot;color: light-dark(#032F62, #9ECBFF);&quot;&gt;&amp;quot;&amp;quot;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span aria-hidden=&quot;true&quot; class=&quot;giallo-ln&quot; style=&quot;color: light-dark(#1B1F234D, #444D56);&quot;&gt;3&lt;/span&gt;&lt;span style=&quot;color: light-dark(#D73A49, #F97583);&quot;&gt;    return&lt;/span&gt;&lt;span style=&quot;color: light-dark(#005CC5, #79B8FF);&quot;&gt; sum&lt;/span&gt;&lt;span&gt;(&lt;/span&gt;&lt;span&gt;slots&lt;/span&gt;&lt;span&gt;)&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&quot;alrim-sangja&quot;&gt;알림 상자&lt;a class=&quot;zola-anchor&quot; href=&quot;#alrim-sangja&quot; aria-label=&quot;alrim-sangja&quot;&gt;&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;인용문 첫 줄에 종류를 쓰면 알림 상자가 됩니다.&lt;/p&gt;
+&lt;pre class=&quot;giallo&quot; style=&quot;color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);&quot; &gt;&lt;code data-lang=&quot;toml&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;[&lt;/span&gt;&lt;span style=&quot;color: light-dark(#6F42C1, #B392F0);&quot;&gt;markdown&lt;/span&gt;&lt;span&gt;]&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;github_alerts&lt;/span&gt;&lt;span&gt; =&lt;/span&gt;&lt;span style=&quot;color: light-dark(#005CC5, #79B8FF);&quot;&gt; true&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;pre class=&quot;giallo&quot; style=&quot;color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);&quot; &gt;&lt;code data-lang=&quot;markdown&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: light-dark(#22863A, #85E89D);&quot;&gt;&amp;gt;&lt;/span&gt;&lt;span style=&quot;color: light-dark(#22863A, #85E89D);&quot;&gt; [&lt;/span&gt;&lt;span style=&quot;color: light-dark(#032F62, #DBEDFF);text-decoration: underline;&quot;&gt;!NOTE&lt;/span&gt;&lt;span style=&quot;color: light-dark(#22863A, #85E89D);&quot;&gt;]&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: light-dark(#22863A, #85E89D);&quot;&gt;&amp;gt;&lt;/span&gt;&lt;span style=&quot;color: light-dark(#22863A, #85E89D);&quot;&gt; 복제본은 서로 같아지기 전에도 응답할 수 있습니다.&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;blockquote class=&quot;markdown-alert-note&quot;&gt;
+&lt;p&gt;복제본은 서로 같아지기 전에도 응답할 수 있습니다.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;blockquote class=&quot;markdown-alert-tip&quot;&gt;
+&lt;p&gt;병합이 교환법칙을 만족하면 메시지가 도착하는 순서를 신경 쓰지 않아도 됩니다.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;blockquote class=&quot;markdown-alert-important&quot;&gt;
+&lt;p&gt;한 번 병합한 상태는 되돌릴 수 없습니다.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;blockquote class=&quot;markdown-alert-warning&quot;&gt;
+&lt;p&gt;시계를 카운터처럼 쓰면 안 됩니다. 두 복제본이 같은 시각을 읽을 수 있습니다.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;blockquote class=&quot;markdown-alert-caution&quot;&gt;
+&lt;p&gt;카운터에서 칸을 지우면 그 복제본이 센 값이 사라집니다.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id=&quot;yongeo-mogrog&quot;&gt;용어 목록&lt;a class=&quot;zola-anchor&quot; href=&quot;#yongeo-mogrog&quot; aria-label=&quot;yongeo-mogrog&quot;&gt;&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;용어를 한 줄에 쓰고, 다음 줄을 쌍점으로 시작해 뜻을 씁니다.&lt;/p&gt;
+&lt;pre class=&quot;giallo&quot; style=&quot;color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);&quot; &gt;&lt;code data-lang=&quot;toml&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;[&lt;/span&gt;&lt;span style=&quot;color: light-dark(#6F42C1, #B392F0);&quot;&gt;markdown&lt;/span&gt;&lt;span&gt;]&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;definition_list&lt;/span&gt;&lt;span&gt; =&lt;/span&gt;&lt;span style=&quot;color: light-dark(#005CC5, #79B8FF);&quot;&gt; true&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;dl&gt;
+&lt;dt&gt;복제본&lt;/dt&gt;
+&lt;dd&gt;상태의 사본. 다른 복제본을 기다리지 않고 쓰기를 받는다.&lt;/dd&gt;
+&lt;dt&gt;병합&lt;/dt&gt;
+&lt;dd&gt;두 복제본이 만났을 때 서로의 상태를 합치는 일.&lt;/dd&gt;
+&lt;/dl&gt;
+&lt;h2 id=&quot;mogca&quot;&gt;목차&lt;a class=&quot;zola-anchor&quot; href=&quot;#mogca&quot; aria-label=&quot;mogca&quot;&gt;&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;front matter의 &lt;code&gt;[extra]&lt;/code&gt;에 &lt;code&gt;toc = true&lt;/code&gt;를 쓰면 노트 맨 위에 제목 목록이 접힌 상태로 나옵니다. 모든
+노트에 목차를 넣으려면 &lt;code&gt;config.toml&lt;/code&gt;의 &lt;code&gt;[extra]&lt;/code&gt;에 &lt;code&gt;toc = true&lt;/code&gt;를 쓰세요.&lt;/p&gt;
+&lt;h3 id=&quot;jemog-ringkeu&quot;&gt;제목 링크&lt;a class=&quot;zola-anchor&quot; href=&quot;#jemog-ringkeu&quot; aria-label=&quot;jemog-ringkeu&quot;&gt;&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;&lt;code&gt;insert_anchor_links&lt;/code&gt;를 켜면 제목마다 그 위치로 가는 링크가 생깁니다. 제목에 마우스를 올리면 뒤에
+&lt;code&gt;#&lt;/code&gt;이 보입니다.&lt;/p&gt;
+&lt;pre class=&quot;giallo&quot; style=&quot;color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);&quot; &gt;&lt;code data-lang=&quot;toml&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;[&lt;/span&gt;&lt;span style=&quot;color: light-dark(#6F42C1, #B392F0);&quot;&gt;markdown&lt;/span&gt;&lt;span&gt;]&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;insert_anchor_links&lt;/span&gt;&lt;span&gt; =&lt;/span&gt;&lt;span style=&quot;color: light-dark(#032F62, #9ECBFF);&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span style=&quot;color: light-dark(#032F62, #9ECBFF);&quot;&gt;right&lt;/span&gt;&lt;span style=&quot;color: light-dark(#032F62, #9ECBFF);&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;여러 언어, 페이지 나누기, 검색은 &lt;a href=&quot;https://1eedaegon.github.io/zola-theme-void/ko/posts/site/&quot;&gt;마지막 노트&lt;/a&gt;에서 다룹니다.&lt;/p&gt;
+</content>
+        
+    </entry>
+    <entry xml:lang="ko">
+        <title>Markdown이 어떻게 보이는지</title>
+        <published>2026-11-24T00:00:00+00:00</published>
+        <updated>2026-11-24T00:00:00+00:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://1eedaegon.github.io/zola-theme-void/ko/posts/markdown/"/>
+        <id>https://1eedaegon.github.io/zola-theme-void/ko/posts/markdown/</id>
+        
+        <content type="html" xml:base="https://1eedaegon.github.io/zola-theme-void/ko/posts/markdown/">&lt;p&gt;본문은 시스템의 산세리프 글꼴로, 그 밖의 부분은 고정폭 글꼴로 표시됩니다. 문단 안에는 &lt;strong&gt;굵은
+글씨&lt;/strong&gt;, &lt;em&gt;기울인 글씨&lt;/em&gt;, &lt;code&gt;인라인 코드&lt;/code&gt;, &lt;a rel=&quot;external&quot; href=&quot;https://www.getzola.org&quot;&gt;링크&lt;/a&gt;, 각주를 쓸 수 있습니다.&lt;sup class=&quot;footnote-reference&quot;&gt;&lt;a href=&quot;#fonts&quot;&gt;1&lt;/a&gt;&lt;/sup&gt;&lt;/p&gt;
+&lt;h2 id=&quot;mogrog&quot;&gt;목록&lt;a class=&quot;zola-anchor&quot; href=&quot;#mogrog&quot; aria-label=&quot;mogrog&quot;&gt;&lt;/a&gt;&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;목록 항목&lt;/li&gt;
+&lt;li&gt;조금 긴 항목입니다. 줄이 넘어갔을 때 둘째 줄이 어디서 시작하는지 보려고 일부러 길게
+썼습니다
+&lt;ul&gt;
+&lt;li&gt;한 단계 안쪽 항목&lt;/li&gt;
+&lt;li&gt;같은 단계의 다른 항목&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;ol&gt;
+&lt;li&gt;번호가 있는 항목&lt;/li&gt;
+&lt;li&gt;두 번째 항목&lt;/li&gt;
+&lt;li&gt;세 번째 항목&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h2 id=&quot;inyong&quot;&gt;인용&lt;a class=&quot;zola-anchor&quot; href=&quot;#inyong&quot; aria-label=&quot;inyong&quot;&gt;&lt;/a&gt;&lt;/h2&gt;
+&lt;blockquote&gt;
+&lt;p&gt;중요한 것은 복제본이 갈라지느냐가 아니라, 갈라진 뒤에 언제든 다시 합칠 수 있느냐다.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id=&quot;kodeu&quot;&gt;코드&lt;a class=&quot;zola-anchor&quot; href=&quot;#kodeu&quot; aria-label=&quot;kodeu&quot;&gt;&lt;/a&gt;&lt;/h2&gt;
+&lt;pre class=&quot;giallo&quot; style=&quot;color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);&quot; &gt;&lt;code data-lang=&quot;rust&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: light-dark(#6A737D, #6A737D);&quot;&gt;///&lt;/span&gt;&lt;span style=&quot;color: light-dark(#6A737D, #6A737D);&quot;&gt; 증가만 하는 두 카운터를 합친다.&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: light-dark(#D73A49, #F97583);&quot;&gt;fn&lt;/span&gt;&lt;span style=&quot;color: light-dark(#6F42C1, #B392F0);&quot;&gt; merge&lt;/span&gt;&lt;span&gt;(&lt;/span&gt;&lt;span&gt;a&lt;/span&gt;&lt;span style=&quot;color: light-dark(#D73A49, #F97583);&quot;&gt;:&lt;/span&gt;&lt;span style=&quot;color: light-dark(#6F42C1, #B392F0);&quot;&gt; u64&lt;/span&gt;&lt;span&gt;,&lt;/span&gt;&lt;span&gt; b&lt;/span&gt;&lt;span style=&quot;color: light-dark(#D73A49, #F97583);&quot;&gt;:&lt;/span&gt;&lt;span style=&quot;color: light-dark(#6F42C1, #B392F0);&quot;&gt; u64&lt;/span&gt;&lt;span&gt;)&lt;/span&gt;&lt;span style=&quot;color: light-dark(#D73A49, #F97583);&quot;&gt; -&amp;gt;&lt;/span&gt;&lt;span style=&quot;color: light-dark(#6F42C1, #B392F0);&quot;&gt; u64&lt;/span&gt;&lt;span&gt; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    a&lt;/span&gt;&lt;span style=&quot;color: light-dark(#D73A49, #F97583);&quot;&gt;.&lt;/span&gt;&lt;span style=&quot;color: light-dark(#6F42C1, #B392F0);&quot;&gt;max&lt;/span&gt;&lt;span&gt;(&lt;/span&gt;&lt;span&gt;b&lt;/span&gt;&lt;span&gt;)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;}&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&quot;pyo&quot;&gt;표&lt;a class=&quot;zola-anchor&quot; href=&quot;#pyo&quot; aria-label=&quot;pyo&quot;&gt;&lt;/a&gt;&lt;/h2&gt;
+&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;성질&lt;/th&gt;&lt;th&gt;뜻&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;
+&lt;tr&gt;&lt;td&gt;교환법칙&lt;/td&gt;&lt;td&gt;어느 쪽을 먼저 병합해도 결과가 같다&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;결합법칙&lt;/td&gt;&lt;td&gt;어떻게 묶어서 병합해도 결과가 같다&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;멱등성&lt;/td&gt;&lt;td&gt;같은 상태를 다시 병합해도 변하지 않는다&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;&lt;/table&gt;
+&lt;h2 id=&quot;geurim&quot;&gt;그림&lt;a class=&quot;zola-anchor&quot; href=&quot;#geurim&quot; aria-label=&quot;geurim&quot;&gt;&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;그림만 있는 문단은 점 격자 위에 놓이고, 두 귀퉁이에 모서리 표시가 붙습니다.&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://1eedaegon.github.io/zola-theme-void/ko/posts/markdown/replicas.svg&quot; alt=&quot;복제본 세 개가 상태를 주고받으며 같아지는 과정&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;수식만 있는 문단도 같은 모양으로 나옵니다.&lt;/p&gt;
+&lt;p&gt;&lt;math display=&quot;block&quot;&gt;&lt;mrow&gt;&lt;mrow&gt;&lt;mspace/&gt;&lt;mi&gt;Attention&lt;/mi&gt;&lt;/mrow&gt;&lt;mo&gt;⁡&lt;/mo&gt;&lt;mrow&gt;&lt;mo stretchy=&quot;false&quot;&gt;(&lt;/mo&gt;&lt;mi&gt;Q&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mi&gt;K&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mi&gt;V&lt;/mi&gt;&lt;mo stretchy=&quot;false&quot;&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/mrow&gt;&lt;mo&gt;=&lt;/mo&gt;&lt;mrow&gt;&lt;mrow&gt;&lt;mspace/&gt;&lt;mi&gt;softmax&lt;/mi&gt;&lt;/mrow&gt;&lt;mo lspace=&quot;0.1667em&quot;&gt;⁡&lt;/mo&gt;&lt;mrow&gt;&lt;mo&gt;(&lt;/mo&gt;&lt;mfrac&gt;&lt;mrow&gt;&lt;mi&gt;Q&lt;/mi&gt;&lt;msup&gt;&lt;mi&gt;K&lt;/mi&gt;&lt;mi&gt;T&lt;/mi&gt;&lt;/msup&gt;&lt;/mrow&gt;&lt;msqrt&gt;&lt;msub&gt;&lt;mi&gt;d&lt;/mi&gt;&lt;mi&gt;k&lt;/mi&gt;&lt;/msub&gt;&lt;/msqrt&gt;&lt;/mfrac&gt;&lt;mo rspace=&quot;0.1667em&quot;&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/mrow&gt;&lt;mi&gt;V&lt;/mi&gt;&lt;/math&gt;&lt;/p&gt;
+&lt;h2 id=&quot;garojul&quot;&gt;가로줄&lt;a class=&quot;zola-anchor&quot; href=&quot;#garojul&quot; aria-label=&quot;garojul&quot;&gt;&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;가로줄은 점선으로 나옵니다.&lt;/p&gt;
+&lt;hr /&gt;
+&lt;h2 id=&quot;jemog&quot;&gt;제목&lt;a class=&quot;zola-anchor&quot; href=&quot;#jemog&quot; aria-label=&quot;jemog&quot;&gt;&lt;/a&gt;&lt;/h2&gt;
+&lt;h3 id=&quot;3dangye-jemog&quot;&gt;3단계 제목&lt;a class=&quot;zola-anchor&quot; href=&quot;#3dangye-jemog&quot; aria-label=&quot;3dangye-jemog&quot;&gt;&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;제목은 4단계까지 쓸 수 있습니다. 그보다 깊이 들어가야 한다면 노트를 둘로 나누는 편이 낫습니다.&lt;/p&gt;
+&lt;h4 id=&quot;4dangye-jemog&quot;&gt;4단계 제목&lt;a class=&quot;zola-anchor&quot; href=&quot;#4dangye-jemog&quot; aria-label=&quot;4dangye-jemog&quot;&gt;&lt;/a&gt;&lt;/h4&gt;
+&lt;div class=&quot;footnote-definition&quot; id=&quot;fonts&quot;&gt;&lt;sup class=&quot;footnote-definition-label&quot;&gt;1&lt;/sup&gt;
+&lt;p&gt;글꼴 파일은 내려받지 않습니다. 테마는 &lt;code&gt;system-ui&lt;/code&gt;와 &lt;code&gt;ui-monospace&lt;/code&gt;만 씁니다.&lt;/p&gt;
+&lt;/div&gt;
+</content>
+        
+    </entry>
+    <entry xml:lang="ko">
+        <title>노트 쓰기</title>
+        <published>2026-11-22T00:00:00+00:00</published>
+        <updated>2026-12-01T00:00:00+00:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://1eedaegon.github.io/zola-theme-void/ko/posts/writing/"/>
+        <id>https://1eedaegon.github.io/zola-theme-void/ko/posts/writing/</id>
+        
+        <content type="html" xml:base="https://1eedaegon.github.io/zola-theme-void/ko/posts/writing/">&lt;p&gt;노트는 &lt;code&gt;content/posts&lt;/code&gt;에 두는 Markdown 파일입니다. front matter에는 제목만 있어도 됩니다.&lt;/p&gt;
+&lt;pre class=&quot;giallo&quot; style=&quot;color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);&quot; &gt;&lt;code data-lang=&quot;toml&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: light-dark(#B31D28, #FDAEB7);font-style: italic;&quot;&gt;+++&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;title&lt;/span&gt;&lt;span&gt; =&lt;/span&gt;&lt;span style=&quot;color: light-dark(#032F62, #9ECBFF);&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span style=&quot;color: light-dark(#032F62, #9ECBFF);&quot;&gt;분산 메모리에 대하여&lt;/span&gt;&lt;span style=&quot;color: light-dark(#032F62, #9ECBFF);&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: light-dark(#B31D28, #FDAEB7);font-style: italic;&quot;&gt;+++&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;날짜를 쓰면 홈 목록에서 해당 연도 아래에 들어갑니다. &lt;code&gt;updated&lt;/code&gt;를 쓰면 수정한 날짜가 그 옆에
+표시됩니다. 설명은 제목 아래에 나오고, 검색엔진과 링크 미리보기에도 쓰입니다. 설명을 쓰지 않으면
+본문 앞부분이 대신 들어갑니다.&lt;/p&gt;
+&lt;pre class=&quot;giallo&quot; style=&quot;color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);&quot; &gt;&lt;code data-lang=&quot;toml&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;date&lt;/span&gt;&lt;span&gt; =&lt;/span&gt;&lt;span style=&quot;color: light-dark(#005CC5, #79B8FF);&quot;&gt; 2026-01-12&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;updated&lt;/span&gt;&lt;span&gt; =&lt;/span&gt;&lt;span style=&quot;color: light-dark(#005CC5, #79B8FF);&quot;&gt; 2026-02-03&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;description&lt;/span&gt;&lt;span&gt; =&lt;/span&gt;&lt;span style=&quot;color: light-dark(#032F62, #9ECBFF);&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span style=&quot;color: light-dark(#032F62, #9ECBFF);&quot;&gt;수렴하는 복제 상태에 관한 노트.&lt;/span&gt;&lt;span style=&quot;color: light-dark(#032F62, #9ECBFF);&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&quot;coan&quot;&gt;초안&lt;a class=&quot;zola-anchor&quot; href=&quot;#coan&quot; aria-label=&quot;coan&quot;&gt;&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;&lt;code&gt;draft = true&lt;/code&gt;를 쓴 노트는 사이트에 나오지 않습니다. 쓰는 동안에는 &lt;code&gt;zola serve --drafts&lt;/code&gt;로
+미리 볼 수 있습니다.&lt;/p&gt;
+&lt;h2 id=&quot;camgomunheon&quot;&gt;참고문헌&lt;a class=&quot;zola-anchor&quot; href=&quot;#camgomunheon&quot; aria-label=&quot;camgomunheon&quot;&gt;&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;출처는 따로 적지 않습니다. 본문에서 근거로 삼는 자리에 링크를 걸면 그것이 출처가 됩니다.&lt;/p&gt;
+&lt;pre class=&quot;giallo&quot; style=&quot;color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);&quot; &gt;&lt;code data-lang=&quot;markdown&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;교환법칙을 만족하는 병합은 상태 기반 CRDT의 성질 중 하나입니다. 이 성질들은&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;[&lt;/span&gt;&lt;span style=&quot;color: light-dark(#032F62, #DBEDFF);text-decoration: underline;&quot;&gt;종합 연구&lt;/span&gt;&lt;span&gt;]&lt;/span&gt;&lt;span&gt;(&lt;/span&gt;&lt;span style=&quot;text-decoration: underline;&quot;&gt;https://inria.hal.science/inria-00555588&lt;/span&gt;&lt;span&gt;)&lt;/span&gt;&lt;span&gt;와&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;[&lt;/span&gt;&lt;span style=&quot;color: light-dark(#032F62, #DBEDFF);text-decoration: underline;&quot;&gt;CRDT라는 이름을 처음 쓴 논문&lt;/span&gt;&lt;span&gt;]&lt;/span&gt;&lt;span&gt;(&lt;/span&gt;&lt;span style=&quot;text-decoration: underline;&quot;&gt;https://inria.hal.science/inria-00609399&lt;/span&gt;&lt;span&gt;)&lt;/span&gt;&lt;span&gt;에 정리되어 있습니다.&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;이렇게만 쓰면 테마가 링크 뒤에 번호를 붙이고, 노트 아래에 등장한 순서대로 목록을 만듭니다. 위
+예시에서는 &lt;code&gt;[1]&lt;/code&gt;, &lt;code&gt;[2]&lt;/code&gt;가 됩니다. 출처는 주소로 구분하므로 같은 주소를 뒤에서 다시 링크하면
+다시 &lt;code&gt;[1]&lt;/code&gt;이 붙습니다. 번호를 직접 쓰지 않으니, 글의 순서를 바꿔도 번호를 고칠 일이 없습니다.&lt;/p&gt;
+&lt;p&gt;목록에는 링크에 쓴 글자가 출처 이름으로 나옵니다. 그 글자가 이름으로 적당하지 않으면 링크에
+제목을 붙이세요.&lt;/p&gt;
+&lt;pre class=&quot;giallo&quot; style=&quot;color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);&quot; &gt;&lt;code data-lang=&quot;markdown&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;[종합 연구](https://inria.hal.science/inria-00555588 &amp;quot;A comprehensive study of&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;Convergent and Commutative Replicated Data Types&amp;quot;)&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;front matter의 &lt;code&gt;references&lt;/code&gt;는 필요할 때만 씁니다. 쓰임은 두 가지입니다.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;본문 링크와 주소가 같은 항목을 쓰면 그 출처의 이름이 됩니다. 긴 제목을 문장에 넣고 싶지 않을
+때 씁니다. 번호는 본문에 나온 순서 그대로입니다.&lt;/li&gt;
+&lt;li&gt;본문에 링크하지 않은 출처를 쓰면 목록 끝에 추가됩니다. 번호는 본문 링크에 붙은 번호 다음부터
+이어지고, front matter에 쓴 순서를 따릅니다. 주소가 없는 책도 쓸 수 있습니다.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;pre class=&quot;giallo&quot; style=&quot;color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);&quot; &gt;&lt;code data-lang=&quot;toml&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;[[&lt;/span&gt;&lt;span style=&quot;color: light-dark(#6F42C1, #B392F0);&quot;&gt;extra&lt;/span&gt;&lt;span&gt;.&lt;/span&gt;&lt;span style=&quot;color: light-dark(#6F42C1, #B392F0);&quot;&gt;references&lt;/span&gt;&lt;span&gt;]]&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;title&lt;/span&gt;&lt;span&gt; =&lt;/span&gt;&lt;span style=&quot;color: light-dark(#032F62, #9ECBFF);&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span style=&quot;color: light-dark(#032F62, #9ECBFF);&quot;&gt;Shapiro 외, Conflict-free Replicated Data Types (2011)&lt;/span&gt;&lt;span style=&quot;color: light-dark(#032F62, #9ECBFF);&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;url&lt;/span&gt;&lt;span&gt; =&lt;/span&gt;&lt;span style=&quot;color: light-dark(#032F62, #9ECBFF);&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span style=&quot;color: light-dark(#032F62, #9ECBFF);&quot;&gt;https://inria.hal.science/inria-00609399&lt;/span&gt;&lt;span style=&quot;color: light-dark(#032F62, #9ECBFF);&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;[[&lt;/span&gt;&lt;span style=&quot;color: light-dark(#6F42C1, #B392F0);&quot;&gt;extra&lt;/span&gt;&lt;span&gt;.&lt;/span&gt;&lt;span style=&quot;color: light-dark(#6F42C1, #B392F0);&quot;&gt;references&lt;/span&gt;&lt;span&gt;]]&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;title&lt;/span&gt;&lt;span&gt; =&lt;/span&gt;&lt;span style=&quot;color: light-dark(#032F62, #9ECBFF);&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span style=&quot;color: light-dark(#032F62, #9ECBFF);&quot;&gt;웹에 없는 책&lt;/span&gt;&lt;span style=&quot;color: light-dark(#032F62, #9ECBFF);&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;&lt;a href=&quot;https://1eedaegon.github.io/zola-theme-void/ko/posts/memory/&quot;&gt;분산 메모리에 대하여&lt;/a&gt;에서 실제로 볼 수 있습니다. 출처가 두 개이고, 그중
+하나는 두 번 인용했습니다.&lt;/p&gt;
+&lt;h2 id=&quot;naebu-ringkeuwa-oebu-ringkeu&quot;&gt;내부 링크와 외부 링크&lt;a class=&quot;zola-anchor&quot; href=&quot;#naebu-ringkeuwa-oebu-ringkeu&quot; aria-label=&quot;naebu-ringkeuwa-oebu-ringkeu&quot;&gt;&lt;/a&gt;&lt;/h2&gt;
+&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;대상&lt;/th&gt;&lt;th&gt;쓰는 법&lt;/th&gt;&lt;th&gt;결과&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;
+&lt;tr&gt;&lt;td&gt;다른 노트&lt;/td&gt;&lt;td&gt;&lt;code&gt;[글](@/posts/other.ko.md)&lt;/code&gt;&lt;/td&gt;&lt;td&gt;대상 노트가 없으면 빌드가 실패합니다. 대상 노트의 &lt;em&gt;함께 보기&lt;/em&gt; 계산에 반영됩니다&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;외부 페이지&lt;/td&gt;&lt;td&gt;&lt;code&gt;[글](https://example.org)&lt;/code&gt;&lt;/td&gt;&lt;td&gt;링크 뒤에 번호가 붙고, 노트 아래 참고문헌에 들어갑니다&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;&lt;/table&gt;
+&lt;p&gt;&lt;code&gt;@/&lt;/code&gt; 뒤에는 content 디렉터리 기준 경로를 씁니다. Zola의 내부 링크 문법이고, 이렇게 써야 Zola가
+링크가 깨졌는지 검사할 수 있습니다. 전체 주소로 링크하면 대상이 사라져도 알 수 없으니,
+사이트 안의 노트는 이 형식으로 링크하세요.&lt;/p&gt;
+&lt;h2 id=&quot;hamgge-bogi&quot;&gt;함께 보기&lt;a class=&quot;zola-anchor&quot; href=&quot;#hamgge-bogi&quot; aria-label=&quot;hamgge-bogi&quot;&gt;&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;노트 끝의 &lt;em&gt;함께 보기&lt;/em&gt;는 테마가 자동으로 만듭니다. 따로 쓸 것이 없습니다. 이 노트를 링크한 노트와
+태그가 겹치는 노트를 찾아 관련이 깊은 순서로 보여 줍니다. 순서를 정하는 방법은 다음 노트에서
+설명합니다.&lt;/p&gt;
+&lt;p&gt;꼭 넣고 싶은 노트가 있으면 &lt;code&gt;related&lt;/code&gt;에 씁니다. content 디렉터리 기준 경로로 쓰고, 여기 쓴 노트가
+맨 앞에 나옵니다. 최대 다섯 편 중 남는 자리는 테마가 채웁니다. 이 노트는 하나를 지정했습니다.&lt;/p&gt;
+&lt;pre class=&quot;giallo&quot; style=&quot;color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);&quot; &gt;&lt;code data-lang=&quot;toml&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;[&lt;/span&gt;&lt;span style=&quot;color: light-dark(#6F42C1, #B392F0);&quot;&gt;extra&lt;/span&gt;&lt;span&gt;]&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;related&lt;/span&gt;&lt;span&gt; =&lt;/span&gt;&lt;span&gt; [&lt;/span&gt;&lt;span style=&quot;color: light-dark(#032F62, #9ECBFF);&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span style=&quot;color: light-dark(#032F62, #9ECBFF);&quot;&gt;posts/markdown/index.ko.md&lt;/span&gt;&lt;span style=&quot;color: light-dark(#032F62, #9ECBFF);&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span&gt;]&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;노트를 묶는 방법은 &lt;a href=&quot;https://1eedaegon.github.io/zola-theme-void/ko/posts/structure/&quot;&gt;다음 노트&lt;/a&gt;에서 다룹니다.&lt;/p&gt;
+</content>
+        
+    </entry>
+    <entry xml:lang="ko">
+        <title>코드 블록 옵션</title>
+        <published>2026-10-15T00:00:00+00:00</published>
+        <updated>2026-10-15T00:00:00+00:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://1eedaegon.github.io/zola-theme-void/ko/posts/zola-code/"/>
+        <id>https://1eedaegon.github.io/zola-theme-void/ko/posts/zola-code/</id>
+        
+        <content type="html" xml:base="https://1eedaegon.github.io/zola-theme-void/ko/posts/zola-code/">&lt;p&gt;코드 블록은 백틱 세 개 뒤에 언어 이름을 씁니다. Zola는 그 뒤에 쉼표로 이어 쓴 옵션도 읽습니다.&lt;/p&gt;
+&lt;p&gt;코드에 색이 입혀지려면 사이트 설정이 필요합니다. &lt;code&gt;config.toml&lt;/code&gt;에 &lt;code&gt;[markdown.highlighting]&lt;/code&gt;이
+없으면 아래 블록은 모두 단색으로 나옵니다. 켜는 방법은
+&lt;a href=&quot;https://1eedaegon.github.io/zola-theme-void/ko/posts/blocks/&quot;&gt;코드, 알림 상자, 목차&lt;/a&gt;에 있습니다.&lt;/p&gt;
+&lt;h2 id=&quot;jul-beonho&quot;&gt;줄 번호&lt;a class=&quot;zola-anchor&quot; href=&quot;#jul-beonho&quot; aria-label=&quot;jul-beonho&quot;&gt;&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;&lt;code&gt;linenos&lt;/code&gt;를 쓰면 줄 번호가 붙습니다. 코드의 일부만 가져왔을 때는 &lt;code&gt;linenostart&lt;/code&gt;로 시작 번호를
+정합니다.&lt;/p&gt;
+&lt;pre class=&quot;giallo&quot; style=&quot;color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);&quot; &gt;&lt;code data-lang=&quot;markdown&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;```&lt;/span&gt;&lt;span&gt;rust&lt;/span&gt;&lt;span&gt;,linenos,linenostart=20&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;pre class=&quot;giallo&quot; style=&quot;color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);&quot; &gt;&lt;code data-lang=&quot;rust&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span aria-hidden=&quot;true&quot; class=&quot;giallo-ln&quot; style=&quot;color: light-dark(#1B1F234D, #444D56);&quot;&gt;20&lt;/span&gt;&lt;span style=&quot;color: light-dark(#D73A49, #F97583);&quot;&gt;impl&lt;/span&gt;&lt;span style=&quot;color: light-dark(#6F42C1, #B392F0);&quot;&gt; GCounter&lt;/span&gt;&lt;span&gt; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span aria-hidden=&quot;true&quot; class=&quot;giallo-ln&quot; style=&quot;color: light-dark(#1B1F234D, #444D56);&quot;&gt;21&lt;/span&gt;&lt;span style=&quot;color: light-dark(#D73A49, #F97583);&quot;&gt;    fn&lt;/span&gt;&lt;span style=&quot;color: light-dark(#6F42C1, #B392F0);&quot;&gt; merge&lt;/span&gt;&lt;span&gt;(&lt;/span&gt;&lt;span style=&quot;color: light-dark(#D73A49, #F97583);&quot;&gt;&amp;amp;&lt;/span&gt;&lt;span style=&quot;color: light-dark(#D73A49, #F97583);&quot;&gt;mut&lt;/span&gt;&lt;span style=&quot;color: light-dark(#005CC5, #79B8FF);&quot;&gt; self&lt;/span&gt;&lt;span&gt;,&lt;/span&gt;&lt;span&gt; other&lt;/span&gt;&lt;span style=&quot;color: light-dark(#D73A49, #F97583);&quot;&gt;:&lt;/span&gt;&lt;span style=&quot;color: light-dark(#D73A49, #F97583);&quot;&gt; &amp;amp;&lt;/span&gt;&lt;span style=&quot;color: light-dark(#6F42C1, #B392F0);&quot;&gt;GCounter&lt;/span&gt;&lt;span&gt;)&lt;/span&gt;&lt;span&gt; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span aria-hidden=&quot;true&quot; class=&quot;giallo-ln&quot; style=&quot;color: light-dark(#1B1F234D, #444D56);&quot;&gt;22&lt;/span&gt;&lt;span style=&quot;color: light-dark(#D73A49, #F97583);&quot;&gt;        for&lt;/span&gt;&lt;span&gt; (&lt;/span&gt;&lt;span&gt;mine&lt;/span&gt;&lt;span&gt;,&lt;/span&gt;&lt;span&gt; theirs&lt;/span&gt;&lt;span&gt;)&lt;/span&gt;&lt;span style=&quot;color: light-dark(#D73A49, #F97583);&quot;&gt; in&lt;/span&gt;&lt;span style=&quot;color: light-dark(#005CC5, #79B8FF);&quot;&gt; self&lt;/span&gt;&lt;span style=&quot;color: light-dark(#D73A49, #F97583);&quot;&gt;.&lt;/span&gt;&lt;span&gt;slots&lt;/span&gt;&lt;span style=&quot;color: light-dark(#D73A49, #F97583);&quot;&gt;.&lt;/span&gt;&lt;span style=&quot;color: light-dark(#6F42C1, #B392F0);&quot;&gt;iter_mut&lt;/span&gt;&lt;span&gt;(&lt;/span&gt;&lt;span&gt;)&lt;/span&gt;&lt;span style=&quot;color: light-dark(#D73A49, #F97583);&quot;&gt;.&lt;/span&gt;&lt;span style=&quot;color: light-dark(#6F42C1, #B392F0);&quot;&gt;zip&lt;/span&gt;&lt;span&gt;(&lt;/span&gt;&lt;span style=&quot;color: light-dark(#D73A49, #F97583);&quot;&gt;&amp;amp;&lt;/span&gt;&lt;span&gt;other&lt;/span&gt;&lt;span style=&quot;color: light-dark(#D73A49, #F97583);&quot;&gt;.&lt;/span&gt;&lt;span&gt;slots&lt;/span&gt;&lt;span&gt;)&lt;/span&gt;&lt;span&gt; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span aria-hidden=&quot;true&quot; class=&quot;giallo-ln&quot; style=&quot;color: light-dark(#1B1F234D, #444D56);&quot;&gt;23&lt;/span&gt;&lt;span style=&quot;color: light-dark(#D73A49, #F97583);&quot;&gt;            *&lt;/span&gt;&lt;span&gt;mine&lt;/span&gt;&lt;span style=&quot;color: light-dark(#D73A49, #F97583);&quot;&gt; =&lt;/span&gt;&lt;span&gt; (&lt;/span&gt;&lt;span style=&quot;color: light-dark(#D73A49, #F97583);&quot;&gt;*&lt;/span&gt;&lt;span&gt;mine&lt;/span&gt;&lt;span&gt;)&lt;/span&gt;&lt;span style=&quot;color: light-dark(#D73A49, #F97583);&quot;&gt;.&lt;/span&gt;&lt;span style=&quot;color: light-dark(#6F42C1, #B392F0);&quot;&gt;max&lt;/span&gt;&lt;span&gt;(&lt;/span&gt;&lt;span style=&quot;color: light-dark(#D73A49, #F97583);&quot;&gt;*&lt;/span&gt;&lt;span&gt;theirs&lt;/span&gt;&lt;span&gt;)&lt;/span&gt;&lt;span&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span aria-hidden=&quot;true&quot; class=&quot;giallo-ln&quot; style=&quot;color: light-dark(#1B1F234D, #444D56);&quot;&gt;24&lt;/span&gt;&lt;span&gt;        }&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span aria-hidden=&quot;true&quot; class=&quot;giallo-ln&quot; style=&quot;color: light-dark(#1B1F234D, #444D56);&quot;&gt;25&lt;/span&gt;&lt;span&gt;    }&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span aria-hidden=&quot;true&quot; class=&quot;giallo-ln&quot; style=&quot;color: light-dark(#1B1F234D, #444D56);&quot;&gt;26&lt;/span&gt;&lt;span&gt;}&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&quot;jul-gangjo&quot;&gt;줄 강조&lt;a class=&quot;zola-anchor&quot; href=&quot;#jul-gangjo&quot; aria-label=&quot;jul-gangjo&quot;&gt;&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;&lt;code&gt;hl_lines&lt;/code&gt;로 특정 줄을 강조합니다. 줄 하나나 범위를 쓰고, 여러 개면 공백으로 구분합니다. 줄 수는
+&lt;code&gt;linenostart&lt;/code&gt;와 상관없이 블록의 첫 줄을 1로 셉니다.&lt;/p&gt;
+&lt;pre class=&quot;giallo&quot; style=&quot;color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);&quot; &gt;&lt;code data-lang=&quot;markdown&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;```&lt;/span&gt;&lt;span&gt;rust&lt;/span&gt;&lt;span&gt;,hl_lines=3-5&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;pre class=&quot;giallo&quot; style=&quot;color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);&quot; &gt;&lt;code data-lang=&quot;rust&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: light-dark(#D73A49, #F97583);&quot;&gt;impl&lt;/span&gt;&lt;span style=&quot;color: light-dark(#6F42C1, #B392F0);&quot;&gt; GCounter&lt;/span&gt;&lt;span&gt; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: light-dark(#D73A49, #F97583);&quot;&gt;    fn&lt;/span&gt;&lt;span style=&quot;color: light-dark(#6F42C1, #B392F0);&quot;&gt; merge&lt;/span&gt;&lt;span&gt;(&lt;/span&gt;&lt;span style=&quot;color: light-dark(#D73A49, #F97583);&quot;&gt;&amp;amp;&lt;/span&gt;&lt;span style=&quot;color: light-dark(#D73A49, #F97583);&quot;&gt;mut&lt;/span&gt;&lt;span style=&quot;color: light-dark(#005CC5, #79B8FF);&quot;&gt; self&lt;/span&gt;&lt;span&gt;,&lt;/span&gt;&lt;span&gt; other&lt;/span&gt;&lt;span style=&quot;color: light-dark(#D73A49, #F97583);&quot;&gt;:&lt;/span&gt;&lt;span style=&quot;color: light-dark(#D73A49, #F97583);&quot;&gt; &amp;amp;&lt;/span&gt;&lt;span style=&quot;color: light-dark(#6F42C1, #B392F0);&quot;&gt;GCounter&lt;/span&gt;&lt;span&gt;)&lt;/span&gt;&lt;span&gt; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot; style=&quot;background-color: light-dark(#F6F8FA, #2B3036);&quot;&gt;&lt;span style=&quot;color: light-dark(#D73A49, #F97583);&quot;&gt;        for&lt;/span&gt;&lt;span&gt; (&lt;/span&gt;&lt;span&gt;mine&lt;/span&gt;&lt;span&gt;,&lt;/span&gt;&lt;span&gt; theirs&lt;/span&gt;&lt;span&gt;)&lt;/span&gt;&lt;span style=&quot;color: light-dark(#D73A49, #F97583);&quot;&gt; in&lt;/span&gt;&lt;span style=&quot;color: light-dark(#005CC5, #79B8FF);&quot;&gt; self&lt;/span&gt;&lt;span style=&quot;color: light-dark(#D73A49, #F97583);&quot;&gt;.&lt;/span&gt;&lt;span&gt;slots&lt;/span&gt;&lt;span style=&quot;color: light-dark(#D73A49, #F97583);&quot;&gt;.&lt;/span&gt;&lt;span style=&quot;color: light-dark(#6F42C1, #B392F0);&quot;&gt;iter_mut&lt;/span&gt;&lt;span&gt;(&lt;/span&gt;&lt;span&gt;)&lt;/span&gt;&lt;span style=&quot;color: light-dark(#D73A49, #F97583);&quot;&gt;.&lt;/span&gt;&lt;span style=&quot;color: light-dark(#6F42C1, #B392F0);&quot;&gt;zip&lt;/span&gt;&lt;span&gt;(&lt;/span&gt;&lt;span style=&quot;color: light-dark(#D73A49, #F97583);&quot;&gt;&amp;amp;&lt;/span&gt;&lt;span&gt;other&lt;/span&gt;&lt;span style=&quot;color: light-dark(#D73A49, #F97583);&quot;&gt;.&lt;/span&gt;&lt;span&gt;slots&lt;/span&gt;&lt;span&gt;)&lt;/span&gt;&lt;span&gt; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot; style=&quot;background-color: light-dark(#F6F8FA, #2B3036);&quot;&gt;&lt;span style=&quot;color: light-dark(#D73A49, #F97583);&quot;&gt;            *&lt;/span&gt;&lt;span&gt;mine&lt;/span&gt;&lt;span style=&quot;color: light-dark(#D73A49, #F97583);&quot;&gt; =&lt;/span&gt;&lt;span&gt; (&lt;/span&gt;&lt;span style=&quot;color: light-dark(#D73A49, #F97583);&quot;&gt;*&lt;/span&gt;&lt;span&gt;mine&lt;/span&gt;&lt;span&gt;)&lt;/span&gt;&lt;span style=&quot;color: light-dark(#D73A49, #F97583);&quot;&gt;.&lt;/span&gt;&lt;span style=&quot;color: light-dark(#6F42C1, #B392F0);&quot;&gt;max&lt;/span&gt;&lt;span&gt;(&lt;/span&gt;&lt;span style=&quot;color: light-dark(#D73A49, #F97583);&quot;&gt;*&lt;/span&gt;&lt;span&gt;theirs&lt;/span&gt;&lt;span&gt;)&lt;/span&gt;&lt;span&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot; style=&quot;background-color: light-dark(#F6F8FA, #2B3036);&quot;&gt;&lt;span&gt;        }&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    }&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;}&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&quot;jul-sumgigi&quot;&gt;줄 숨기기&lt;a class=&quot;zola-anchor&quot; href=&quot;#jul-sumgigi&quot; aria-label=&quot;jul-sumgigi&quot;&gt;&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;&lt;code&gt;hide_lines&lt;/code&gt;에 쓴 줄은 화면에 나오지 않습니다. 원본에는 코드가 온전히 남아 있으므로, 그대로
+컴파일하거나 테스트할 수 있습니다.&lt;/p&gt;
+&lt;pre class=&quot;giallo&quot; style=&quot;color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);&quot; &gt;&lt;code data-lang=&quot;markdown&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;```&lt;/span&gt;&lt;span&gt;rust&lt;/span&gt;&lt;span&gt;,hide_lines=1-2&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;pre class=&quot;giallo&quot; style=&quot;color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);&quot; &gt;&lt;code data-lang=&quot;rust&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: light-dark(#D73A49, #F97583);&quot;&gt;fn&lt;/span&gt;&lt;span style=&quot;color: light-dark(#6F42C1, #B392F0);&quot;&gt; merge&lt;/span&gt;&lt;span&gt;(&lt;/span&gt;&lt;span&gt;a&lt;/span&gt;&lt;span style=&quot;color: light-dark(#D73A49, #F97583);&quot;&gt;:&lt;/span&gt;&lt;span style=&quot;color: light-dark(#6F42C1, #B392F0);&quot;&gt; u64&lt;/span&gt;&lt;span&gt;,&lt;/span&gt;&lt;span&gt; b&lt;/span&gt;&lt;span style=&quot;color: light-dark(#D73A49, #F97583);&quot;&gt;:&lt;/span&gt;&lt;span style=&quot;color: light-dark(#6F42C1, #B392F0);&quot;&gt; u64&lt;/span&gt;&lt;span&gt;)&lt;/span&gt;&lt;span style=&quot;color: light-dark(#D73A49, #F97583);&quot;&gt; -&amp;gt;&lt;/span&gt;&lt;span style=&quot;color: light-dark(#6F42C1, #B392F0);&quot;&gt; u64&lt;/span&gt;&lt;span&gt; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: light-dark(#6F42C1, #B392F0);&quot;&gt;    max&lt;/span&gt;&lt;span&gt;(&lt;/span&gt;&lt;span&gt;a&lt;/span&gt;&lt;span&gt;,&lt;/span&gt;&lt;span&gt; b&lt;/span&gt;&lt;span&gt;)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;}&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&quot;pail-ireum&quot;&gt;파일 이름&lt;a class=&quot;zola-anchor&quot; href=&quot;#pail-ireum&quot; aria-label=&quot;pail-ireum&quot;&gt;&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;언어 뒤에 쓴 그 밖의 값은 &lt;code&gt;data-&lt;/code&gt; 속성으로 블록에 남습니다. void는 &lt;code&gt;name&lt;/code&gt;을 코드 위에 표시합니다.&lt;/p&gt;
+&lt;pre class=&quot;giallo&quot; style=&quot;color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);&quot; &gt;&lt;code data-lang=&quot;markdown&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;```&lt;/span&gt;&lt;span&gt;rust&lt;/span&gt;&lt;span&gt;,name=counter.rs&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;pre class=&quot;giallo&quot; style=&quot;color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);&quot; &gt;&lt;code data-lang=&quot;rust&quot; data-name=&quot;counter.rs&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: light-dark(#D73A49, #F97583);&quot;&gt;struct&lt;/span&gt;&lt;span style=&quot;color: light-dark(#6F42C1, #B392F0);&quot;&gt; GCounter&lt;/span&gt;&lt;span&gt; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    slots&lt;/span&gt;&lt;span style=&quot;color: light-dark(#D73A49, #F97583);&quot;&gt;:&lt;/span&gt;&lt;span style=&quot;color: light-dark(#6F42C1, #B392F0);&quot;&gt; Vec&lt;/span&gt;&lt;span&gt;&amp;lt;&lt;/span&gt;&lt;span style=&quot;color: light-dark(#6F42C1, #B392F0);&quot;&gt;u64&lt;/span&gt;&lt;span&gt;&amp;gt;&lt;/span&gt;&lt;span&gt;,&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;}&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;노트에는 글과 코드 말고도 넣을 수 있는 것이 있습니다. &lt;a href=&quot;https://1eedaegon.github.io/zola-theme-void/ko/posts/zola-templates/&quot;&gt;다음 노트&lt;/a&gt;에서는
+본문 안에서 값을 계산해 넣는 방법을 다룹니다.&lt;/p&gt;
+</content>
+        
+    </entry>
+</feed>

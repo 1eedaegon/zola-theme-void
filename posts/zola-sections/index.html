@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <script>try{var scheme=localStorage.getItem("scheme");if(scheme)document.documentElement.dataset.scheme=scheme}catch(e){}</script>
+  <title>Sections put pages in order · void</title>
+  <meta name="description" content="What the _index.md of a folder decides: the order of its pages, and how they are listed.">
+  <meta name="author" content="1eedaegon">
+  <link rel="canonical" href="https://1eedaegon.github.io/zola-theme-void/posts/zola-sections/">
+  <link rel="alternate" hreflang="en" href="https://1eedaegon.github.io/zola-theme-void/posts/zola-sections/">
+  <link rel="alternate" hreflang="x-default" href="https://1eedaegon.github.io/zola-theme-void/posts/zola-sections/">
+  <link rel="alternate" hreflang="ko" href="https://1eedaegon.github.io/zola-theme-void/ko/posts/zola-sections/">
+  <meta property="og:site_name" content="void">
+  <meta property="og:title" content="Sections put pages in order">
+  <meta property="og:description" content="What the _index.md of a folder decides: the order of its pages, and how they are listed.">
+  <meta property="og:url" content="https://1eedaegon.github.io/zola-theme-void/posts/zola-sections/">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en">
+  <meta property="og:image" content="https://1eedaegon.github.io/zola-theme-void/void-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" type="application/atom+xml" title="void" href="https://1eedaegon.github.io/zola-theme-void/atom.xml">
+  <link rel="stylesheet" href="https://1eedaegon.github.io/zola-theme-void/void.css?h=ae64888e36986617e80d">
+<meta property="article:published_time" content="2026-10-13">
+<meta property="article:tag" content="zola">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Sections put pages in order",
+  "description": "What the _index.md of a folder decides: the order of its pages, and how they are listed.",
+  "url": "https://1eedaegon.github.io/zola-theme-void/posts/zola-sections/",
+  "mainEntityOfPage": "https://1eedaegon.github.io/zola-theme-void/posts/zola-sections/",
+  "inLanguage": "en",
+  "datePublished": "2026-10-13",
+  "dateModified": "2026-10-13",
+  "wordCount": 281,
+  "keywords": ["zola"]
+,
+  "image": "https://1eedaegon.github.io/zola-theme-void/void-card.png",
+  "author": [{"@type": "Person", "name": "1eedaegon", "url": "https://github.com/1eedaegon"}],
+  "position": 2,
+  "isPartOf": [
+    {"@type": "CreativeWorkSeries", "name": "using Zola", "url": "https://1eedaegon.github.io/zola-theme-void/series/using-zola/"},
+    {"@type": "Blog", "name": "void", "url": "https://1eedaegon.github.io/zola-theme-void/"}
+  ]
+}
+</script><script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "void", "item": "https://1eedaegon.github.io/zola-theme-void/"},
+    {"@type": "ListItem", "position": 2, "name": "notes", "item": "https://1eedaegon.github.io/zola-theme-void/posts/"},
+    {"@type": "ListItem", "position": 3, "name": "Sections put pages in order", "item": "https://1eedaegon.github.io/zola-theme-void/posts/zola-sections/"}
+  ]
+}
+</script>
+
+
+</head>
+<body>
+  <header>
+    <a class="home" href="https://1eedaegon.github.io/zola-theme-void/" aria-label="void"></a>
+    <nav aria-label="Main">
+      <a href="https://1eedaegon.github.io/zola-theme-void/series/">series</a>
+      <a href="https://1eedaegon.github.io/zola-theme-void/tags/">tags</a>
+      <a href="https://1eedaegon.github.io/zola-theme-void/search/">search</a>
+      <a href="https://1eedaegon.github.io/zola-theme-void/about/">about</a>
+      <a href="https://1eedaegon.github.io/zola-theme-void/ko/posts/zola-sections/" hreflang="ko" lang="ko">ko</a>
+      <button class="scheme" type="button" aria-label="Switch between dark and light" hidden></button>
+    </nav>
+  </header>
+  <main>
+<article>
+  <a class="eyebrow" href="https://1eedaegon.github.io/zola-theme-void/series/using-zola/">using Zola
+    <span class="steps" aria-hidden="true"><i></i><i class="on"></i><i></i><i></i><i></i><i></i></span>
+  </a>
+  <h1>Sections put pages in order</h1>
+  <p class="lede">What the _index.md of a folder decides: the order of its pages, and how they are listed.</p>
+  <time datetime="2026-10-13">2026.10.13</time>
+  <small>· 2 min</small>
+  <div class="tags">
+    <a href="https://1eedaegon.github.io/zola-theme-void/tags/zola/">#zola</a>
+  </div>
+  <div class="prose"><p>A folder of <code>content</code> is a section, and the file <code>_index.md</code> in it speaks for the section. It
+has a front matter like a page, and it can have a text. Without that file the folder still
+holds pages, but nothing lists them.</p>
+<pre class="giallo" style="color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" ><code data-lang="toml"><span class="giallo-l"><span style="color: light-dark(#B31D28, #FDAEB7);font-style: italic;">+++</span></span>
+<span class="giallo-l"><span>title</span><span> =</span><span style="color: light-dark(#032F62, #9ECBFF);"> &quot;</span><span style="color: light-dark(#032F62, #9ECBFF);">notes</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span></span>
+<span class="giallo-l"><span>sort_by</span><span> =</span><span style="color: light-dark(#032F62, #9ECBFF);"> &quot;</span><span style="color: light-dark(#032F62, #9ECBFF);">date</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span></span>
+<span class="giallo-l"><span>paginate_by</span><span> =</span><span style="color: light-dark(#005CC5, #79B8FF);"> 6</span></span>
+<span class="giallo-l"><span style="color: light-dark(#B31D28, #FDAEB7);font-style: italic;">+++</span></span></code></pre>
+<p>That is the <code>_index.md</code> of the notes of this site.</p>
+<h2 id="order">Order<a class="zola-anchor" href="#order" aria-label="order"></a></h2>
+<p><code>sort_by</code> says how the pages of the section are ordered.</p>
+<table><thead><tr><th>value</th><th>order</th></tr></thead><tbody>
+<tr><td><code>date</code></td><td>newest first</td></tr>
+<tr><td><code>update_date</code></td><td>the same, counting the <code>updated</code> of a page</td></tr>
+<tr><td><code>title</code></td><td>by title, numbers and accents sorted as a reader expects</td></tr>
+<tr><td><code>weight</code></td><td>by the <code>weight</code> of each page, lightest first</td></tr>
+<tr><td><code>slug</code></td><td>by the address</td></tr>
+<tr><td><code>none</code></td><td>no order, the default</td></tr>
+</tbody></table>
+<blockquote class="markdown-alert-warning">
+<p>A page that lacks what its section sorts by is left out of the site. With <code>sort_by = "date"</code>,
+a page without a date is not published, and Zola says so when it builds.</p>
+</blockquote>
+<p><code>weight</code> is the order to use when no date makes sense, as in a manual.</p>
+<pre class="giallo" style="color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" ><code data-lang="toml"><span class="giallo-l"><span style="color: light-dark(#B31D28, #FDAEB7);font-style: italic;">+++</span></span>
+<span class="giallo-l"><span>title</span><span> =</span><span style="color: light-dark(#032F62, #9ECBFF);"> &quot;</span><span style="color: light-dark(#032F62, #9ECBFF);">Installation</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span></span>
+<span class="giallo-l"><span>weight</span><span> =</span><span style="color: light-dark(#005CC5, #79B8FF);"> 10</span></span>
+<span class="giallo-l"><span style="color: light-dark(#B31D28, #FDAEB7);font-style: italic;">+++</span></span></code></pre><h2 id="cut-in-pages">Cut in pages<a class="zola-anchor" href="#cut-in-pages" aria-label="cut-in-pages"></a></h2>
+<p><code>paginate_by</code> cuts the list of a section in pages of that many. Zola writes the first at the
+address of the section and the others under <code>page/2/</code>, <code>page/3/</code>. <code>paginate_reversed = true</code>
+turns the order around.</p>
+<h2 id="a-section-inside-a-section">A section inside a section<a class="zola-anchor" href="#a-section-inside-a-section" aria-label="a-section-inside-a-section"></a></h2>
+<p>Sections nest, and each lists its own pages only. <code>transparent = true</code> hands the pages of a
+section to its parent, which is how notes filed by year still make one list.</p>
+<pre class="giallo" style="color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" ><code data-lang="plain"><span class="giallo-l"><span>content/posts/</span></span>
+<span class="giallo-l"><span>├── _index.md             sort_by = &quot;date&quot;</span></span>
+<span class="giallo-l"><span>├── 2025/</span></span>
+<span class="giallo-l"><span>│   ├── _index.md         transparent = true</span></span>
+<span class="giallo-l"><span>│   └── a-note.md</span></span>
+<span class="giallo-l"><span>└── 2026/</span></span>
+<span class="giallo-l"><span>    ├── _index.md         transparent = true</span></span>
+<span class="giallo-l"><span>    └── another-note.md</span></span></code></pre><h2 id="a-section-with-no-page-of-its-own">A section with no page of its own<a class="zola-anchor" href="#a-section-with-no-page-of-its-own" aria-label="a-section-with-no-page-of-its-own"></a></h2>
+<p>Some folders only group pages. <code>render = false</code> writes no page for the section, and
+<code>redirect_to</code> sends whoever lands on it somewhere else.</p>
+<pre class="giallo" style="color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" ><code data-lang="toml"><span class="giallo-l"><span style="color: light-dark(#B31D28, #FDAEB7);font-style: italic;">+++</span></span>
+<span class="giallo-l"><span>redirect_to</span><span> =</span><span style="color: light-dark(#032F62, #9ECBFF);"> &quot;</span><span style="color: light-dark(#032F62, #9ECBFF);">docs/install</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#B31D28, #FDAEB7);font-style: italic;">+++</span></span></code></pre>
+<p>Pages point to each other more often than their folders tell:
+<a href="https://1eedaegon.github.io/zola-theme-void/posts/zola-links/">the next note</a> is about links.</p>
+</div>
+  
+  <section class="meta-block">
+    <h2 class="label">using Zola</h2>
+    <ol class="sequence">
+      <li>
+        <a href="https://1eedaegon.github.io/zola-theme-void/posts/zola-files/">Files become pages</a>
+      </li>
+      <li>
+        <span aria-current="page">Sections put pages in order</span>
+      </li>
+      <li>
+        <a href="https://1eedaegon.github.io/zola-theme-void/posts/zola-links/">Links that are checked</a>
+      </li>
+      <li>
+        <a href="https://1eedaegon.github.io/zola-theme-void/posts/zola-code/">Code, line by line</a>
+      </li>
+      <li>
+        <a href="https://1eedaegon.github.io/zola-theme-void/posts/zola-templates/">A note is a template</a>
+      </li>
+      <li>
+        <a href="https://1eedaegon.github.io/zola-theme-void/posts/zola-publish/">From a folder to a site</a>
+      </li>
+    </ol>
+    <div class="pager">
+      <a href="https://1eedaegon.github.io/zola-theme-void/posts/zola-files/" rel="prev">← previous</a>
+      <a href="https://1eedaegon.github.io/zola-theme-void/posts/zola-links/" rel="next">next →</a>
+    </div>
+  </section>
+
+  
+
+</article>
+
+  </main>
+  <footer>
+    <a href="https://1eedaegon.github.io/zola-theme-void/atom.xml">rss</a>
+  </footer>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const button = document.querySelector(".scheme");
+      const system = () => (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+      button.hidden = false;
+      button.addEventListener("click", () => {
+        const picked = (root.dataset.scheme || system()) === "dark" ? "light" : "dark";
+        // Picking what the system asks for anyway goes back to following it
+        const follows = picked === system();
+        if (follows) delete root.dataset.scheme;
+        else root.dataset.scheme = picked;
+        try {
+          if (follows) localStorage.removeItem("scheme");
+          else localStorage.setItem("scheme", picked);
+        } catch (e) {}
+      });
+    })();
+  </script>
+</body>
+</html>

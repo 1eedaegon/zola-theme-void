@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <script>try{var scheme=localStorage.getItem("scheme");if(scheme)document.documentElement.dataset.scheme=scheme}catch(e){}</script>
+  <title>코드 블록 옵션 · void</title>
+  <meta name="description" content="코드 블록의 언어 이름 뒤에 쓸 수 있는 것들. 줄 번호, 줄 강조, 줄 숨기기, 파일 이름.">
+  <meta name="author" content="1eedaegon">
+  <link rel="canonical" href="https://1eedaegon.github.io/zola-theme-void/ko/posts/zola-code/">
+  <link rel="alternate" hreflang="en" href="https://1eedaegon.github.io/zola-theme-void/posts/zola-code/">
+  <link rel="alternate" hreflang="x-default" href="https://1eedaegon.github.io/zola-theme-void/posts/zola-code/">
+  <link rel="alternate" hreflang="ko" href="https://1eedaegon.github.io/zola-theme-void/ko/posts/zola-code/">
+  <meta property="og:site_name" content="void">
+  <meta property="og:title" content="코드 블록 옵션">
+  <meta property="og:description" content="코드 블록의 언어 이름 뒤에 쓸 수 있는 것들. 줄 번호, 줄 강조, 줄 숨기기, 파일 이름.">
+  <meta property="og:url" content="https://1eedaegon.github.io/zola-theme-void/ko/posts/zola-code/">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="ko">
+  <meta property="og:image" content="https://1eedaegon.github.io/zola-theme-void/void-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" type="application/atom+xml" title="void" href="https://1eedaegon.github.io/zola-theme-void/ko/atom.xml">
+  <link rel="stylesheet" href="https://1eedaegon.github.io/zola-theme-void/void.css?h=ae64888e36986617e80d">
+<meta property="article:published_time" content="2026-10-15">
+<meta property="article:tag" content="zola">
+<meta property="article:tag" content="markdown">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "코드 블록 옵션",
+  "description": "코드 블록의 언어 이름 뒤에 쓸 수 있는 것들. 줄 번호, 줄 강조, 줄 숨기기, 파일 이름.",
+  "url": "https://1eedaegon.github.io/zola-theme-void/ko/posts/zola-code/",
+  "mainEntityOfPage": "https://1eedaegon.github.io/zola-theme-void/ko/posts/zola-code/",
+  "inLanguage": "ko",
+  "datePublished": "2026-10-15",
+  "dateModified": "2026-10-15",
+  "wordCount": 152,
+  "keywords": ["zola","markdown"]
+,
+  "image": "https://1eedaegon.github.io/zola-theme-void/void-card.png",
+  "author": [{"@type": "Person", "name": "1eedaegon", "url": "https://github.com/1eedaegon"}],
+  "position": 4,
+  "isPartOf": [
+    {"@type": "CreativeWorkSeries", "name": "Zola 쓰기", "url": "https://1eedaegon.github.io/zola-theme-void/ko/series/zola-sseugi/"},
+    {"@type": "Blog", "name": "void", "url": "https://1eedaegon.github.io/zola-theme-void/ko/"}
+  ]
+}
+</script><script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "void", "item": "https://1eedaegon.github.io/zola-theme-void/ko/"},
+    {"@type": "ListItem", "position": 2, "name": "노트", "item": "https://1eedaegon.github.io/zola-theme-void/ko/posts/"},
+    {"@type": "ListItem", "position": 3, "name": "코드 블록 옵션", "item": "https://1eedaegon.github.io/zola-theme-void/ko/posts/zola-code/"}
+  ]
+}
+</script>
+
+
+</head>
+<body>
+  <header>
+    <a class="home" href="https://1eedaegon.github.io/zola-theme-void/ko/" aria-label="void"></a>
+    <nav aria-label="Main">
+      <a href="https://1eedaegon.github.io/zola-theme-void/ko/series/">시리즈</a>
+      <a href="https://1eedaegon.github.io/zola-theme-void/ko/tags/">태그</a>
+      <a href="https://1eedaegon.github.io/zola-theme-void/ko/search/">검색</a>
+      <a href="https://1eedaegon.github.io/zola-theme-void/ko/about/">소개</a>
+      <a href="https://1eedaegon.github.io/zola-theme-void/posts/zola-code/" hreflang="en" lang="en">en</a>
+      <button class="scheme" type="button" aria-label="어두운 화면과 밝은 화면 바꾸기" hidden></button>
+    </nav>
+  </header>
+  <main>
+<article>
+  <a class="eyebrow" href="https://1eedaegon.github.io/zola-theme-void/ko/series/zola-sseugi/">Zola 쓰기
+    <span class="steps" aria-hidden="true"><i></i><i></i><i></i><i class="on"></i><i></i><i></i></span>
+  </a>
+  <h1>코드 블록 옵션</h1>
+  <p class="lede">코드 블록의 언어 이름 뒤에 쓸 수 있는 것들. 줄 번호, 줄 강조, 줄 숨기기, 파일 이름.</p>
+  <time datetime="2026-10-15">2026.10.15</time>
+  <small>· 1 분</small>
+  <div class="tags">
+    <a href="https://1eedaegon.github.io/zola-theme-void/ko/tags/zola/">#zola</a>
+    <a href="https://1eedaegon.github.io/zola-theme-void/ko/tags/markdown/">#markdown</a>
+  </div>
+  <div class="prose"><p>코드 블록은 백틱 세 개 뒤에 언어 이름을 씁니다. Zola는 그 뒤에 쉼표로 이어 쓴 옵션도 읽습니다.</p>
+<p>코드에 색이 입혀지려면 사이트 설정이 필요합니다. <code>config.toml</code>에 <code>[markdown.highlighting]</code>이
+없으면 아래 블록은 모두 단색으로 나옵니다. 켜는 방법은
+<a href="https://1eedaegon.github.io/zola-theme-void/ko/posts/blocks/">코드, 알림 상자, 목차</a>에 있습니다.</p>
+<h2 id="jul-beonho">줄 번호<a class="zola-anchor" href="#jul-beonho" aria-label="jul-beonho"></a></h2>
+<p><code>linenos</code>를 쓰면 줄 번호가 붙습니다. 코드의 일부만 가져왔을 때는 <code>linenostart</code>로 시작 번호를
+정합니다.</p>
+<pre class="giallo" style="color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" ><code data-lang="markdown"><span class="giallo-l"><span>```</span><span>rust</span><span>,linenos,linenostart=20</span></span></code></pre><pre class="giallo" style="color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" ><code data-lang="rust"><span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: light-dark(#1B1F234D, #444D56);">20</span><span style="color: light-dark(#D73A49, #F97583);">impl</span><span style="color: light-dark(#6F42C1, #B392F0);"> GCounter</span><span> {</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: light-dark(#1B1F234D, #444D56);">21</span><span style="color: light-dark(#D73A49, #F97583);">    fn</span><span style="color: light-dark(#6F42C1, #B392F0);"> merge</span><span>(</span><span style="color: light-dark(#D73A49, #F97583);">&amp;</span><span style="color: light-dark(#D73A49, #F97583);">mut</span><span style="color: light-dark(#005CC5, #79B8FF);"> self</span><span>,</span><span> other</span><span style="color: light-dark(#D73A49, #F97583);">:</span><span style="color: light-dark(#D73A49, #F97583);"> &amp;</span><span style="color: light-dark(#6F42C1, #B392F0);">GCounter</span><span>)</span><span> {</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: light-dark(#1B1F234D, #444D56);">22</span><span style="color: light-dark(#D73A49, #F97583);">        for</span><span> (</span><span>mine</span><span>,</span><span> theirs</span><span>)</span><span style="color: light-dark(#D73A49, #F97583);"> in</span><span style="color: light-dark(#005CC5, #79B8FF);"> self</span><span style="color: light-dark(#D73A49, #F97583);">.</span><span>slots</span><span style="color: light-dark(#D73A49, #F97583);">.</span><span style="color: light-dark(#6F42C1, #B392F0);">iter_mut</span><span>(</span><span>)</span><span style="color: light-dark(#D73A49, #F97583);">.</span><span style="color: light-dark(#6F42C1, #B392F0);">zip</span><span>(</span><span style="color: light-dark(#D73A49, #F97583);">&amp;</span><span>other</span><span style="color: light-dark(#D73A49, #F97583);">.</span><span>slots</span><span>)</span><span> {</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: light-dark(#1B1F234D, #444D56);">23</span><span style="color: light-dark(#D73A49, #F97583);">            *</span><span>mine</span><span style="color: light-dark(#D73A49, #F97583);"> =</span><span> (</span><span style="color: light-dark(#D73A49, #F97583);">*</span><span>mine</span><span>)</span><span style="color: light-dark(#D73A49, #F97583);">.</span><span style="color: light-dark(#6F42C1, #B392F0);">max</span><span>(</span><span style="color: light-dark(#D73A49, #F97583);">*</span><span>theirs</span><span>)</span><span>;</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: light-dark(#1B1F234D, #444D56);">24</span><span>        }</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: light-dark(#1B1F234D, #444D56);">25</span><span>    }</span></span>
+<span class="giallo-l"><span aria-hidden="true" class="giallo-ln" style="color: light-dark(#1B1F234D, #444D56);">26</span><span>}</span></span></code></pre><h2 id="jul-gangjo">줄 강조<a class="zola-anchor" href="#jul-gangjo" aria-label="jul-gangjo"></a></h2>
+<p><code>hl_lines</code>로 특정 줄을 강조합니다. 줄 하나나 범위를 쓰고, 여러 개면 공백으로 구분합니다. 줄 수는
+<code>linenostart</code>와 상관없이 블록의 첫 줄을 1로 셉니다.</p>
+<pre class="giallo" style="color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" ><code data-lang="markdown"><span class="giallo-l"><span>```</span><span>rust</span><span>,hl_lines=3-5</span></span></code></pre><pre class="giallo" style="color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" ><code data-lang="rust"><span class="giallo-l"><span style="color: light-dark(#D73A49, #F97583);">impl</span><span style="color: light-dark(#6F42C1, #B392F0);"> GCounter</span><span> {</span></span>
+<span class="giallo-l"><span style="color: light-dark(#D73A49, #F97583);">    fn</span><span style="color: light-dark(#6F42C1, #B392F0);"> merge</span><span>(</span><span style="color: light-dark(#D73A49, #F97583);">&amp;</span><span style="color: light-dark(#D73A49, #F97583);">mut</span><span style="color: light-dark(#005CC5, #79B8FF);"> self</span><span>,</span><span> other</span><span style="color: light-dark(#D73A49, #F97583);">:</span><span style="color: light-dark(#D73A49, #F97583);"> &amp;</span><span style="color: light-dark(#6F42C1, #B392F0);">GCounter</span><span>)</span><span> {</span></span>
+<span class="giallo-l" style="background-color: light-dark(#F6F8FA, #2B3036);"><span style="color: light-dark(#D73A49, #F97583);">        for</span><span> (</span><span>mine</span><span>,</span><span> theirs</span><span>)</span><span style="color: light-dark(#D73A49, #F97583);"> in</span><span style="color: light-dark(#005CC5, #79B8FF);"> self</span><span style="color: light-dark(#D73A49, #F97583);">.</span><span>slots</span><span style="color: light-dark(#D73A49, #F97583);">.</span><span style="color: light-dark(#6F42C1, #B392F0);">iter_mut</span><span>(</span><span>)</span><span style="color: light-dark(#D73A49, #F97583);">.</span><span style="color: light-dark(#6F42C1, #B392F0);">zip</span><span>(</span><span style="color: light-dark(#D73A49, #F97583);">&amp;</span><span>other</span><span style="color: light-dark(#D73A49, #F97583);">.</span><span>slots</span><span>)</span><span> {</span></span>
+<span class="giallo-l" style="background-color: light-dark(#F6F8FA, #2B3036);"><span style="color: light-dark(#D73A49, #F97583);">            *</span><span>mine</span><span style="color: light-dark(#D73A49, #F97583);"> =</span><span> (</span><span style="color: light-dark(#D73A49, #F97583);">*</span><span>mine</span><span>)</span><span style="color: light-dark(#D73A49, #F97583);">.</span><span style="color: light-dark(#6F42C1, #B392F0);">max</span><span>(</span><span style="color: light-dark(#D73A49, #F97583);">*</span><span>theirs</span><span>)</span><span>;</span></span>
+<span class="giallo-l" style="background-color: light-dark(#F6F8FA, #2B3036);"><span>        }</span></span>
+<span class="giallo-l"><span>    }</span></span>
+<span class="giallo-l"><span>}</span></span></code></pre><h2 id="jul-sumgigi">줄 숨기기<a class="zola-anchor" href="#jul-sumgigi" aria-label="jul-sumgigi"></a></h2>
+<p><code>hide_lines</code>에 쓴 줄은 화면에 나오지 않습니다. 원본에는 코드가 온전히 남아 있으므로, 그대로
+컴파일하거나 테스트할 수 있습니다.</p>
+<pre class="giallo" style="color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" ><code data-lang="markdown"><span class="giallo-l"><span>```</span><span>rust</span><span>,hide_lines=1-2</span></span></code></pre><pre class="giallo" style="color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" ><code data-lang="rust"><span class="giallo-l"><span style="color: light-dark(#D73A49, #F97583);">fn</span><span style="color: light-dark(#6F42C1, #B392F0);"> merge</span><span>(</span><span>a</span><span style="color: light-dark(#D73A49, #F97583);">:</span><span style="color: light-dark(#6F42C1, #B392F0);"> u64</span><span>,</span><span> b</span><span style="color: light-dark(#D73A49, #F97583);">:</span><span style="color: light-dark(#6F42C1, #B392F0);"> u64</span><span>)</span><span style="color: light-dark(#D73A49, #F97583);"> -&gt;</span><span style="color: light-dark(#6F42C1, #B392F0);"> u64</span><span> {</span></span>
+<span class="giallo-l"><span style="color: light-dark(#6F42C1, #B392F0);">    max</span><span>(</span><span>a</span><span>,</span><span> b</span><span>)</span></span>
+<span class="giallo-l"><span>}</span></span></code></pre><h2 id="pail-ireum">파일 이름<a class="zola-anchor" href="#pail-ireum" aria-label="pail-ireum"></a></h2>
+<p>언어 뒤에 쓴 그 밖의 값은 <code>data-</code> 속성으로 블록에 남습니다. void는 <code>name</code>을 코드 위에 표시합니다.</p>
+<pre class="giallo" style="color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" ><code data-lang="markdown"><span class="giallo-l"><span>```</span><span>rust</span><span>,name=counter.rs</span></span></code></pre><pre class="giallo" style="color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" ><code data-lang="rust" data-name="counter.rs"><span class="giallo-l"><span style="color: light-dark(#D73A49, #F97583);">struct</span><span style="color: light-dark(#6F42C1, #B392F0);"> GCounter</span><span> {</span></span>
+<span class="giallo-l"><span>    slots</span><span style="color: light-dark(#D73A49, #F97583);">:</span><span style="color: light-dark(#6F42C1, #B392F0);"> Vec</span><span>&lt;</span><span style="color: light-dark(#6F42C1, #B392F0);">u64</span><span>&gt;</span><span>,</span></span>
+<span class="giallo-l"><span>}</span></span></code></pre>
+<p>노트에는 글과 코드 말고도 넣을 수 있는 것이 있습니다. <a href="https://1eedaegon.github.io/zola-theme-void/ko/posts/zola-templates/">다음 노트</a>에서는
+본문 안에서 값을 계산해 넣는 방법을 다룹니다.</p>
+</div>
+  
+  <section class="meta-block">
+    <h2 class="label">Zola 쓰기</h2>
+    <ol class="sequence">
+      <li>
+        <a href="https://1eedaegon.github.io/zola-theme-void/ko/posts/zola-files/">파일이 곧 페이지</a>
+      </li>
+      <li>
+        <a href="https://1eedaegon.github.io/zola-theme-void/ko/posts/zola-sections/">섹션: 페이지를 정렬하고 나열하기</a>
+      </li>
+      <li>
+        <a href="https://1eedaegon.github.io/zola-theme-void/ko/posts/zola-links/">깨지면 알려 주는 링크</a>
+      </li>
+      <li>
+        <span aria-current="page">코드 블록 옵션</span>
+      </li>
+      <li>
+        <a href="https://1eedaegon.github.io/zola-theme-void/ko/posts/zola-templates/">본문에서 템플릿 쓰기</a>
+      </li>
+      <li>
+        <a href="https://1eedaegon.github.io/zola-theme-void/ko/posts/zola-publish/">빌드하고 올리기</a>
+      </li>
+    </ol>
+    <div class="pager">
+      <a href="https://1eedaegon.github.io/zola-theme-void/ko/posts/zola-links/" rel="prev">← 이전</a>
+      <a href="https://1eedaegon.github.io/zola-theme-void/ko/posts/zola-templates/" rel="next">다음 →</a>
+    </div>
+  </section>
+
+  
+<section class="meta-block">
+  <h2 class="label">함께 보기</h2>
+  <ol class="nearby">
+    <li><a href="https://1eedaegon.github.io/zola-theme-void/ko/posts/blocks/">코드, 알림 상자, 목차</a></li>
+    <li><a href="https://1eedaegon.github.io/zola-theme-void/ko/posts/markdown/">Markdown이 어떻게 보이는지</a></li>
+    <li><a href="https://1eedaegon.github.io/zola-theme-void/ko/posts/writing/">노트 쓰기</a></li>
+  </ol>
+</section>
+
+</article>
+
+  </main>
+  <footer>
+    <a href="https://1eedaegon.github.io/zola-theme-void/ko/atom.xml">rss</a>
+  </footer>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const button = document.querySelector(".scheme");
+      const system = () => (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+      button.hidden = false;
+      button.addEventListener("click", () => {
+        const picked = (root.dataset.scheme || system()) === "dark" ? "light" : "dark";
+        // Picking what the system asks for anyway goes back to following it
+        const follows = picked === system();
+        if (follows) delete root.dataset.scheme;
+        else root.dataset.scheme = picked;
+        try {
+          if (follows) localStorage.removeItem("scheme");
+          else localStorage.setItem("scheme", picked);
+        } catch (e) {}
+      });
+    })();
+  </script>
+</body>
+</html>

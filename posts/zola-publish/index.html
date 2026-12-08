@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <script>try{var scheme=localStorage.getItem("scheme");if(scheme)document.documentElement.dataset.scheme=scheme}catch(e){}</script>
+  <title>From a folder to a site · void</title>
+  <meta name="description" content="The four commands of Zola, what a build writes, and what a host needs.">
+  <meta name="author" content="1eedaegon">
+  <link rel="canonical" href="https://1eedaegon.github.io/zola-theme-void/posts/zola-publish/">
+  <link rel="alternate" hreflang="en" href="https://1eedaegon.github.io/zola-theme-void/posts/zola-publish/">
+  <link rel="alternate" hreflang="x-default" href="https://1eedaegon.github.io/zola-theme-void/posts/zola-publish/">
+  <link rel="alternate" hreflang="ko" href="https://1eedaegon.github.io/zola-theme-void/ko/posts/zola-publish/">
+  <meta property="og:site_name" content="void">
+  <meta property="og:title" content="From a folder to a site">
+  <meta property="og:description" content="The four commands of Zola, what a build writes, and what a host needs.">
+  <meta property="og:url" content="https://1eedaegon.github.io/zola-theme-void/posts/zola-publish/">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en">
+  <meta property="og:image" content="https://1eedaegon.github.io/zola-theme-void/void-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" type="application/atom+xml" title="void" href="https://1eedaegon.github.io/zola-theme-void/atom.xml">
+  <link rel="stylesheet" href="https://1eedaegon.github.io/zola-theme-void/void.css?h=ae64888e36986617e80d">
+<meta property="article:published_time" content="2026-10-17">
+<meta property="article:tag" content="zola">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "From a folder to a site",
+  "description": "The four commands of Zola, what a build writes, and what a host needs.",
+  "url": "https://1eedaegon.github.io/zola-theme-void/posts/zola-publish/",
+  "mainEntityOfPage": "https://1eedaegon.github.io/zola-theme-void/posts/zola-publish/",
+  "inLanguage": "en",
+  "datePublished": "2026-10-17",
+  "dateModified": "2026-10-17",
+  "wordCount": 310,
+  "keywords": ["zola"]
+,
+  "image": "https://1eedaegon.github.io/zola-theme-void/void-card.png",
+  "author": [{"@type": "Person", "name": "1eedaegon", "url": "https://github.com/1eedaegon"}],
+  "citation": [
+    {"@type": "CreativeWork", "name": "The script", "url": "https://github.com/1eedaegon/zola-theme-void/blob/main/scripts/deploy-demo.sh"}
+  ],
+  "position": 6,
+  "isPartOf": [
+    {"@type": "CreativeWorkSeries", "name": "using Zola", "url": "https://1eedaegon.github.io/zola-theme-void/series/using-zola/"},
+    {"@type": "Blog", "name": "void", "url": "https://1eedaegon.github.io/zola-theme-void/"}
+  ]
+}
+</script><script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "void", "item": "https://1eedaegon.github.io/zola-theme-void/"},
+    {"@type": "ListItem", "position": 2, "name": "notes", "item": "https://1eedaegon.github.io/zola-theme-void/posts/"},
+    {"@type": "ListItem", "position": 3, "name": "From a folder to a site", "item": "https://1eedaegon.github.io/zola-theme-void/posts/zola-publish/"}
+  ]
+}
+</script>
+
+
+</head>
+<body>
+  <header>
+    <a class="home" href="https://1eedaegon.github.io/zola-theme-void/" aria-label="void"></a>
+    <nav aria-label="Main">
+      <a href="https://1eedaegon.github.io/zola-theme-void/series/">series</a>
+      <a href="https://1eedaegon.github.io/zola-theme-void/tags/">tags</a>
+      <a href="https://1eedaegon.github.io/zola-theme-void/search/">search</a>
+      <a href="https://1eedaegon.github.io/zola-theme-void/about/">about</a>
+      <a href="https://1eedaegon.github.io/zola-theme-void/ko/posts/zola-publish/" hreflang="ko" lang="ko">ko</a>
+      <button class="scheme" type="button" aria-label="Switch between dark and light" hidden></button>
+    </nav>
+  </header>
+  <main>
+<article>
+  <a class="eyebrow" href="https://1eedaegon.github.io/zola-theme-void/series/using-zola/">using Zola
+    <span class="steps" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i class="on"></i></span>
+  </a>
+  <h1>From a folder to a site</h1>
+  <p class="lede">The four commands of Zola, what a build writes, and what a host needs.</p>
+  <time datetime="2026-10-17">2026.10.17</time>
+  <small>· 2 min</small>
+  <div class="tags">
+    <a href="https://1eedaegon.github.io/zola-theme-void/tags/zola/">#zola</a>
+  </div>
+  <div class="prose"><p>Zola is one program with four commands.</p>
+<table><thead><tr><th>command</th><th>what it does</th></tr></thead><tbody>
+<tr><td><code>zola init</code></td><td>asks a few questions and creates the folders of a new site</td></tr>
+<tr><td><code>zola serve</code></td><td>builds the site, serves it on this machine and rebuilds when a file changes</td></tr>
+<tr><td><code>zola build</code></td><td>writes the site in <code>public</code></td></tr>
+<tr><td><code>zola check</code></td><td>builds without writing, and fetches the links that leave the site</td></tr>
+</tbody></table>
+<h2 id="while-writing">While writing<a class="zola-anchor" href="#while-writing" aria-label="while-writing"></a></h2>
+<pre class="giallo" style="color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" ><code data-lang="shellscript"><span class="giallo-l"><span style="color: light-dark(#6F42C1, #B392F0);">zola</span><span style="color: light-dark(#032F62, #9ECBFF);"> serve</span></span>
+<span class="giallo-l"><span style="color: light-dark(#6F42C1, #B392F0);">zola</span><span style="color: light-dark(#032F62, #9ECBFF);"> serve</span><span style="color: light-dark(#005CC5, #79B8FF);"> -</span><span style="color: light-dark(#005CC5, #79B8FF);">-drafts</span><span style="color: light-dark(#005CC5, #79B8FF);"> -</span><span style="color: light-dark(#005CC5, #79B8FF);">-open</span></span></code></pre>
+<p>The site is at <code>http://127.0.0.1:1111</code>. Every address in it points to this machine, whatever
+<code>base_url</code> says, and the page reloads when a file is saved. A mistake in a template or a broken
+link shows in the terminal, and the last good page stays up.</p>
+<h2 id="the-build">The build<a class="zola-anchor" href="#the-build" aria-label="the-build"></a></h2>
+<pre class="giallo" style="color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" ><code data-lang="shellscript"><span class="giallo-l"><span style="color: light-dark(#6F42C1, #B392F0);">zola</span><span style="color: light-dark(#032F62, #9ECBFF);"> build</span></span></code></pre>
+<p><code>public</code> then holds everything the site is. For the site you are reading:</p>
+<pre class="giallo" style="color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" ><code data-lang="plain"><span class="giallo-l"><span>public/</span></span>
+<span class="giallo-l"><span>├── index.html              the homepage</span></span>
+<span class="giallo-l"><span>├── posts/…                 a folder for each note, with its files</span></span>
+<span class="giallo-l"><span>├── tags/… series/…         the taxonomies</span></span>
+<span class="giallo-l"><span>├── ko/…                    the same, in Korean</span></span>
+<span class="giallo-l"><span>├── 404.html</span></span>
+<span class="giallo-l"><span>├── atom.xml                the feed</span></span>
+<span class="giallo-l"><span>├── sitemap.xml</span></span>
+<span class="giallo-l"><span>├── robots.txt</span></span>
+<span class="giallo-l"><span>├── search_index.en.json    the index of the search page</span></span>
+<span class="giallo-l"><span>├── processed_images/…      the pictures that were resized</span></span>
+<span class="giallo-l"><span>└── void.css                the files of `static`, as they are</span></span></code></pre>
+<p>Some of these are written only when asked for, and some unless told not to.</p>
+<table><thead><tr><th>file</th><th>setting</th></tr></thead><tbody>
+<tr><td><code>atom.xml</code></td><td><code>generate_feeds = true</code>. <code>feed_limit</code> keeps the feed to the latest notes</td></tr>
+<tr><td><code>search_index.en.json</code></td><td><code>build_search_index = true</code></td></tr>
+<tr><td><code>sitemap.xml</code></td><td>written unless <code>generate_sitemap = false</code></td></tr>
+<tr><td><code>robots.txt</code></td><td>written unless <code>generate_robots_txt = false</code></td></tr>
+</tbody></table>
+<p>Every address in the build starts with <code>base_url</code>. To build the same site for another address,
+a preview for instance, give it on the command line.</p>
+<pre class="giallo" style="color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" ><code data-lang="shellscript"><span class="giallo-l"><span style="color: light-dark(#6F42C1, #B392F0);">zola</span><span style="color: light-dark(#032F62, #9ECBFF);"> build</span><span style="color: light-dark(#005CC5, #79B8FF);"> -</span><span style="color: light-dark(#005CC5, #79B8FF);">-base-url</span><span style="color: light-dark(#032F62, #9ECBFF);"> https://preview.example.org</span></span>
+<span class="giallo-l"><span style="color: light-dark(#6F42C1, #B392F0);">zola</span><span style="color: light-dark(#032F62, #9ECBFF);"> build</span><span style="color: light-dark(#005CC5, #79B8FF);"> -</span><span style="color: light-dark(#005CC5, #79B8FF);">-output-dir</span><span style="color: light-dark(#032F62, #9ECBFF);"> /var/www/site</span><span style="color: light-dark(#005CC5, #79B8FF);"> -</span><span style="color: light-dark(#005CC5, #79B8FF);">-force</span></span>
+<span class="giallo-l"><span style="color: light-dark(#6F42C1, #B392F0);">zola</span><span style="color: light-dark(#032F62, #9ECBFF);"> build</span><span style="color: light-dark(#005CC5, #79B8FF);"> -</span><span style="color: light-dark(#005CC5, #79B8FF);">-minify</span></span></code></pre><h2 id="a-host">A host<a class="zola-anchor" href="#a-host" aria-label="a-host"></a></h2>
+<p><code>public</code> is plain files. Any host of static files will do, and nothing has to run on it. What
+remains is to copy the folder there.</p>
+<p>The site you are reading is built on a laptop and pushed to a branch that GitHub Pages serves.
+<a rel="external" href="https://github.com/1eedaegon/zola-theme-void/blob/main/scripts/deploy-demo.sh">The script</a><a class="cite" href="#ref-1" aria-label="Source 1">[1]</a>
+is thirty lines: build, commit <code>public</code>, push.</p>
+<p>Building on the host works as well. It needs Zola there, at a version you choose, and it means
+the site you checked on your machine is not exactly the one that gets published.</p>
+<p>This was the last note on Zola. For the theme itself, start at
+<a href="https://1eedaegon.github.io/zola-theme-void/posts/install/">Install void</a>.</p>
+</div>
+  
+  <section class="meta-block references">
+    <h2 class="label">references</h2>
+    <ol>
+      <li id="ref-1"><a href="https://github.com/1eedaegon/zola-theme-void/blob/main/scripts/deploy-demo.sh">[1] The script ↗</a></li>
+    </ol>
+  </section>
+  <section class="meta-block">
+    <h2 class="label">using Zola</h2>
+    <ol class="sequence">
+      <li>
+        <a href="https://1eedaegon.github.io/zola-theme-void/posts/zola-files/">Files become pages</a>
+      </li>
+      <li>
+        <a href="https://1eedaegon.github.io/zola-theme-void/posts/zola-sections/">Sections put pages in order</a>
+      </li>
+      <li>
+        <a href="https://1eedaegon.github.io/zola-theme-void/posts/zola-links/">Links that are checked</a>
+      </li>
+      <li>
+        <a href="https://1eedaegon.github.io/zola-theme-void/posts/zola-code/">Code, line by line</a>
+      </li>
+      <li>
+        <a href="https://1eedaegon.github.io/zola-theme-void/posts/zola-templates/">A note is a template</a>
+      </li>
+      <li>
+        <span aria-current="page">From a folder to a site</span>
+      </li>
+    </ol>
+    <div class="pager">
+      <a href="https://1eedaegon.github.io/zola-theme-void/posts/zola-templates/" rel="prev">← previous</a>
+    </div>
+  </section>
+
+  
+
+</article>
+
+  </main>
+  <footer>
+    <a href="https://1eedaegon.github.io/zola-theme-void/atom.xml">rss</a>
+  </footer>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const button = document.querySelector(".scheme");
+      const system = () => (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+      button.hidden = false;
+      button.addEventListener("click", () => {
+        const picked = (root.dataset.scheme || system()) === "dark" ? "light" : "dark";
+        // Picking what the system asks for anyway goes back to following it
+        const follows = picked === system();
+        if (follows) delete root.dataset.scheme;
+        else root.dataset.scheme = picked;
+        try {
+          if (follows) localStorage.removeItem("scheme");
+          else localStorage.setItem("scheme", picked);
+        } catch (e) {}
+      });
+    })();
+  </script>
+</body>
+</html>

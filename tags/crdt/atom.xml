@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <title>void - crdt</title>
+    <subtitle>A Zola theme for notes, drawn with dots.</subtitle>
+    <link rel="self" type="application/atom+xml" href="https://1eedaegon.github.io/zola-theme-void/tags/crdt/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://1eedaegon.github.io/zola-theme-void"/>
+    <generator uri="https://www.getzola.org/">Zola</generator>
+    <updated>2026-01-12T00:00:00+00:00</updated>
+    <id>https://1eedaegon.github.io/zola-theme-void/tags/crdt/atom.xml</id>
+    <entry xml:lang="en">
+        <title>On distributed memory</title>
+        <published>2026-01-12T00:00:00+00:00</published>
+        <updated>2026-01-12T00:00:00+00:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://1eedaegon.github.io/zola-theme-void/posts/memory/"/>
+        <id>https://1eedaegon.github.io/zola-theme-void/posts/memory/</id>
+        
+        <content type="html" xml:base="https://1eedaegon.github.io/zola-theme-void/posts/memory/">&lt;p&gt;A distributed memory system does not necessarily require a single authoritative representation
+of its state.&lt;/p&gt;
+&lt;p&gt;Each replica evolves independently. As discussed in
+&lt;a href=&quot;https://1eedaegon.github.io/zola-theme-void/posts/convergence/&quot;&gt;The nature of convergence&lt;/a&gt;, a commutative merge is one property of a
+state-based CRDT, as the
+&lt;a rel=&quot;external&quot; title=&quot;A comprehensive study of Convergent and Commutative Replicated Data Types&quot; href=&quot;https://inria.hal.science/inria-00555588&quot;&gt;comprehensive study&lt;/a&gt;
+of them and the &lt;a rel=&quot;external&quot; href=&quot;https://inria.hal.science/inria-00609399&quot;&gt;paper that named them&lt;/a&gt; show.&lt;/p&gt;
+&lt;p&gt;&lt;math display=&quot;block&quot;&gt;&lt;mrow&gt;&lt;msub&gt;&lt;mi&gt;s&lt;/mi&gt;&lt;mn&gt;1&lt;/mn&gt;&lt;/msub&gt;&lt;mo&gt;⊔&lt;/mo&gt;&lt;msub&gt;&lt;mi&gt;s&lt;/mi&gt;&lt;mn&gt;2&lt;/mn&gt;&lt;/msub&gt;&lt;mo&gt;=&lt;/mo&gt;&lt;msub&gt;&lt;mi&gt;s&lt;/mi&gt;&lt;mn&gt;2&lt;/mn&gt;&lt;/msub&gt;&lt;mo&gt;⊔&lt;/mo&gt;&lt;msub&gt;&lt;mi&gt;s&lt;/mi&gt;&lt;mn&gt;1&lt;/mn&gt;&lt;/msub&gt;&lt;/mrow&gt;&lt;/math&gt;&lt;/p&gt;
+&lt;p&gt;Associativity and idempotence are also required for a join-semilattice merge: the state
+&lt;math&gt;&lt;msub&gt;&lt;mi&gt;s&lt;/mi&gt;&lt;mn&gt;1&lt;/mn&gt;&lt;/msub&gt;&lt;/math&gt; absorbs anything it has already seen, which the
+&lt;a rel=&quot;external&quot; href=&quot;https://inria.hal.science/inria-00555588&quot;&gt;same study&lt;/a&gt; proves.&lt;sup class=&quot;footnote-reference&quot;&gt;&lt;a href=&quot;#order&quot;&gt;1&lt;/a&gt;&lt;/sup&gt;&lt;/p&gt;
+&lt;div class=&quot;footnote-definition&quot; id=&quot;order&quot;&gt;&lt;sup class=&quot;footnote-definition-label&quot;&gt;1&lt;/sup&gt;
+&lt;p&gt;Which is why the order of delivery does not have to be controlled.&lt;/p&gt;
+&lt;/div&gt;
+</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>The nature of convergence</title>
+        <published>2025-11-18T00:00:00+00:00</published>
+        <updated>2025-11-18T00:00:00+00:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://1eedaegon.github.io/zola-theme-void/posts/convergence/"/>
+        <id>https://1eedaegon.github.io/zola-theme-void/posts/convergence/</id>
+        
+        <content type="html" xml:base="https://1eedaegon.github.io/zola-theme-void/posts/convergence/">&lt;p&gt;Replicas that accept writes &lt;a href=&quot;https://1eedaegon.github.io/zola-theme-void/posts/locality/&quot;&gt;on their own&lt;/a&gt; diverge. They converge again if
+merging their states does not depend on the order in which the states arrive.&lt;/p&gt;
+&lt;p&gt;Three properties of the merge are enough:&lt;/p&gt;
+&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;property&lt;/th&gt;&lt;th&gt;meaning&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;
+&lt;tr&gt;&lt;td&gt;commutative&lt;/td&gt;&lt;td&gt;the order of two merges does not matter&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;associative&lt;/td&gt;&lt;td&gt;the grouping of merges does not matter&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;idempotent&lt;/td&gt;&lt;td&gt;merging the same state twice changes nothing&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;&lt;/table&gt;
+&lt;p&gt;A merge with these properties is the join of a semilattice. A counter that only grows is the
+smallest useful example:&lt;/p&gt;
+&lt;pre class=&quot;giallo&quot; style=&quot;color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);&quot; &gt;&lt;code data-lang=&quot;rust&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: light-dark(#D73A49, #F97583);&quot;&gt;fn&lt;/span&gt;&lt;span style=&quot;color: light-dark(#6F42C1, #B392F0);&quot;&gt; merge&lt;/span&gt;&lt;span&gt;(&lt;/span&gt;&lt;span&gt;a&lt;/span&gt;&lt;span style=&quot;color: light-dark(#D73A49, #F97583);&quot;&gt;:&lt;/span&gt;&lt;span style=&quot;color: light-dark(#6F42C1, #B392F0);&quot;&gt; u64&lt;/span&gt;&lt;span&gt;,&lt;/span&gt;&lt;span&gt; b&lt;/span&gt;&lt;span style=&quot;color: light-dark(#D73A49, #F97583);&quot;&gt;:&lt;/span&gt;&lt;span style=&quot;color: light-dark(#6F42C1, #B392F0);&quot;&gt; u64&lt;/span&gt;&lt;span&gt;)&lt;/span&gt;&lt;span style=&quot;color: light-dark(#D73A49, #F97583);&quot;&gt; -&amp;gt;&lt;/span&gt;&lt;span style=&quot;color: light-dark(#6F42C1, #B392F0);&quot;&gt; u64&lt;/span&gt;&lt;span&gt; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    a&lt;/span&gt;&lt;span style=&quot;color: light-dark(#D73A49, #F97583);&quot;&gt;.&lt;/span&gt;&lt;span style=&quot;color: light-dark(#6F42C1, #B392F0);&quot;&gt;max&lt;/span&gt;&lt;span&gt;(&lt;/span&gt;&lt;span&gt;b&lt;/span&gt;&lt;span&gt;)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;}&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;&lt;a href=&quot;https://1eedaegon.github.io/zola-theme-void/posts/memory/&quot;&gt;On distributed memory&lt;/a&gt; builds on this.&lt;/p&gt;
+</content>
+        
+    </entry>
+</feed>

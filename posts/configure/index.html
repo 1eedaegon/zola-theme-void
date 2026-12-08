@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <script>try{var scheme=localStorage.getItem("scheme");if(scheme)document.documentElement.dataset.scheme=scheme}catch(e){}</script>
+  <title>Configure the theme · void</title>
+  <meta name="description" content="The header, the homepage and the colours.">
+  <meta name="author" content="1eedaegon">
+  <link rel="canonical" href="https://1eedaegon.github.io/zola-theme-void/posts/configure/">
+  <link rel="alternate" hreflang="en" href="https://1eedaegon.github.io/zola-theme-void/posts/configure/">
+  <link rel="alternate" hreflang="x-default" href="https://1eedaegon.github.io/zola-theme-void/posts/configure/">
+  <link rel="alternate" hreflang="ko" href="https://1eedaegon.github.io/zola-theme-void/ko/posts/configure/">
+  <meta property="og:site_name" content="void">
+  <meta property="og:title" content="Configure the theme">
+  <meta property="og:description" content="The header, the homepage and the colours.">
+  <meta property="og:url" content="https://1eedaegon.github.io/zola-theme-void/posts/configure/">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en">
+  <meta property="og:image" content="https://1eedaegon.github.io/zola-theme-void/void-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" type="application/atom+xml" title="void" href="https://1eedaegon.github.io/zola-theme-void/atom.xml">
+  <link rel="stylesheet" href="https://1eedaegon.github.io/zola-theme-void/void.css?h=ae64888e36986617e80d">
+<meta property="article:published_time" content="2026-11-26">
+<meta property="article:tag" content="guide">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Configure the theme",
+  "description": "The header, the homepage and the colours.",
+  "url": "https://1eedaegon.github.io/zola-theme-void/posts/configure/",
+  "mainEntityOfPage": "https://1eedaegon.github.io/zola-theme-void/posts/configure/",
+  "inLanguage": "en",
+  "datePublished": "2026-11-26",
+  "dateModified": "2026-11-26",
+  "wordCount": 351,
+  "keywords": ["guide"]
+,
+  "image": "https://1eedaegon.github.io/zola-theme-void/void-card.png",
+  "author": [{"@type": "Person", "name": "1eedaegon", "url": "https://github.com/1eedaegon"}],
+  "position": 6,
+  "isPartOf": [
+    {"@type": "CreativeWorkSeries", "name": "using void", "url": "https://1eedaegon.github.io/zola-theme-void/series/using-void/"},
+    {"@type": "Blog", "name": "void", "url": "https://1eedaegon.github.io/zola-theme-void/"}
+  ]
+}
+</script><script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "void", "item": "https://1eedaegon.github.io/zola-theme-void/"},
+    {"@type": "ListItem", "position": 2, "name": "notes", "item": "https://1eedaegon.github.io/zola-theme-void/posts/"},
+    {"@type": "ListItem", "position": 3, "name": "Configure the theme", "item": "https://1eedaegon.github.io/zola-theme-void/posts/configure/"}
+  ]
+}
+</script>
+
+
+</head>
+<body>
+  <header>
+    <a class="home" href="https://1eedaegon.github.io/zola-theme-void/" aria-label="void"></a>
+    <nav aria-label="Main">
+      <a href="https://1eedaegon.github.io/zola-theme-void/series/">series</a>
+      <a href="https://1eedaegon.github.io/zola-theme-void/tags/">tags</a>
+      <a href="https://1eedaegon.github.io/zola-theme-void/search/">search</a>
+      <a href="https://1eedaegon.github.io/zola-theme-void/about/">about</a>
+      <a href="https://1eedaegon.github.io/zola-theme-void/ko/posts/configure/" hreflang="ko" lang="ko">ko</a>
+      <button class="scheme" type="button" aria-label="Switch between dark and light" hidden></button>
+    </nav>
+  </header>
+  <main>
+<article>
+  <a class="eyebrow" href="https://1eedaegon.github.io/zola-theme-void/series/using-void/">using void
+    <span class="steps" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i></i><i></i></span>
+  </a>
+  <h1>Configure the theme</h1>
+  <p class="lede">The header, the homepage and the colours.</p>
+  <time datetime="2026-11-26">2026.11.26</time>
+  <small>· 2 min</small>
+  <div class="tags">
+    <a href="https://1eedaegon.github.io/zola-theme-void/tags/guide/">#guide</a>
+  </div>
+  <div class="prose"><p>The settings of the theme go in the <code>[extra]</code> section of your <code>config.toml</code>. These are their
+defaults.</p>
+<pre class="giallo" style="color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" ><code data-lang="toml"><span class="giallo-l"><span>[</span><span style="color: light-dark(#6F42C1, #B392F0);">extra</span><span>]</span></span>
+<span class="giallo-l"><span>posts_section</span><span> =</span><span style="color: light-dark(#032F62, #9ECBFF);"> &quot;</span><span style="color: light-dark(#032F62, #9ECBFF);">posts/_index.md</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span></span>
+<span class="giallo-l"><span>nav</span><span> =</span><span> [</span></span>
+<span class="giallo-l"><span>    {</span><span> name</span><span> =</span><span style="color: light-dark(#032F62, #9ECBFF);"> &quot;</span><span style="color: light-dark(#032F62, #9ECBFF);">series</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span><span>,</span><span> url</span><span> =</span><span style="color: light-dark(#032F62, #9ECBFF);"> &quot;</span><span style="color: light-dark(#032F62, #9ECBFF);">series</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span><span> }</span><span>,</span></span>
+<span class="giallo-l"><span>    {</span><span> name</span><span> =</span><span style="color: light-dark(#032F62, #9ECBFF);"> &quot;</span><span style="color: light-dark(#032F62, #9ECBFF);">tags</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span><span>,</span><span> url</span><span> =</span><span style="color: light-dark(#032F62, #9ECBFF);"> &quot;</span><span style="color: light-dark(#032F62, #9ECBFF);">tags</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span><span> }</span><span>,</span></span>
+<span class="giallo-l"><span>    {</span><span> name</span><span> =</span><span style="color: light-dark(#032F62, #9ECBFF);"> &quot;</span><span style="color: light-dark(#032F62, #9ECBFF);">about</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span><span>,</span><span> url</span><span> =</span><span style="color: light-dark(#032F62, #9ECBFF);"> &quot;</span><span style="color: light-dark(#032F62, #9ECBFF);">about</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span><span> }</span><span>,</span></span>
+<span class="giallo-l"><span>]</span></span>
+<span class="giallo-l"><span>eyebrow</span><span> =</span><span style="color: light-dark(#032F62, #9ECBFF);"> &quot;</span><span style="color: light-dark(#032F62, #9ECBFF);">notes</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span></span>
+<span class="giallo-l"><span>author</span><span> =</span><span style="color: light-dark(#032F62, #9ECBFF);"> &quot;</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span></span>
+<span class="giallo-l"><span>image</span><span> =</span><span style="color: light-dark(#032F62, #9ECBFF);"> &quot;</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span></span>
+<span class="giallo-l"><span>search_page</span><span> =</span><span style="color: light-dark(#032F62, #9ECBFF);"> &quot;</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span></span>
+<span class="giallo-l"><span>home_limit</span><span> =</span><span style="color: light-dark(#005CC5, #79B8FF);"> 0</span></span>
+<span class="giallo-l"><span>toc</span><span> =</span><span style="color: light-dark(#005CC5, #79B8FF);"> false</span></span></code></pre><table><thead><tr><th>setting</th><th>use</th></tr></thead><tbody>
+<tr><td><code>posts_section</code></td><td>the section listed on the homepage</td></tr>
+<tr><td><code>nav</code></td><td>the links of the header: a path of the site, or a full URL. A link takes its name in another language under the code of that language, as in <code>ko = "태그"</code></td></tr>
+<tr><td><code>eyebrow</code></td><td>the small label above the title of the homepage</td></tr>
+<tr><td><code>author</code></td><td>the author of the notes that do not set <code>authors</code>. Left empty on a site served at <code>name.github.io</code>, it is <code>name</code></td></tr>
+<tr><td><code>author_url</code></td><td>where the author can be found. Left empty on such a site, it is <code>https://github.com/name</code></td></tr>
+<tr><td><code>image</code></td><td>the picture of link previews: a file of the site, or a full URL. Left empty, it is a card of the theme</td></tr>
+<tr><td><code>google_site_verification</code>, <code>naver_site_verification</code></td><td>the codes the two search engines give to prove the site is yours</td></tr>
+<tr><td><code>search_page</code></td><td>the page that searches, as <code>"search.md"</code>: with it, the homepage asks for words above its list</td></tr>
+<tr><td><code>home_limit</code></td><td>how many notes the homepage lists before it sends to the section for the rest: <code>0</code> lists them all</td></tr>
+<tr><td><code>toc</code></td><td>whether every note opens with the list of its headings</td></tr>
+</tbody></table>
+<p>The title and the description of the homepage are the <code>title</code> and the <code>description</code> of the site.
+A note shows its own picture in previews when its front matter sets <code>image</code> under <code>[extra]</code>.</p>
+<h2 id="colours">Colours<a class="zola-anchor" href="#colours" aria-label="colours"></a></h2>
+<p>Colours and sizes are custom properties, declared once at the top of <code>void.css</code>. The page is dark
+or light as the system of the reader asks, and the disc at the end of the header switches to the
+other one and remembers it. The colours below are the dark ones, and the light ones follow them
+in the file.</p>
+<pre class="giallo" style="color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" ><code data-lang="css"><span class="giallo-l"><span style="color: light-dark(#6F42C1, #B392F0);">:</span><span style="color: light-dark(#6F42C1, #B392F0);">root</span><span> {</span></span>
+<span class="giallo-l"><span style="color: light-dark(#E36209, #FFAB70);">  --bg</span><span>:</span><span style="color: light-dark(#005CC5, #79B8FF);"> #</span><span style="color: light-dark(#005CC5, #79B8FF);">111</span><span>;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#E36209, #FFAB70);">  --fg</span><span>:</span><span style="color: light-dark(#005CC5, #79B8FF);"> #</span><span style="color: light-dark(#005CC5, #79B8FF);">d7d7d7</span><span>;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#E36209, #FFAB70);">  --ink</span><span>:</span><span style="color: light-dark(#005CC5, #79B8FF);"> #</span><span style="color: light-dark(#005CC5, #79B8FF);">f5f5f5</span><span>;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#E36209, #FFAB70);">  --muted</span><span>:</span><span style="color: light-dark(#005CC5, #79B8FF);"> #</span><span style="color: light-dark(#005CC5, #79B8FF);">a8a8a8</span><span>;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#E36209, #FFAB70);">  --accent</span><span>:</span><span style="color: light-dark(#005CC5, #79B8FF);"> #</span><span style="color: light-dark(#005CC5, #79B8FF);">b5cfbd</span><span>;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#E36209, #FFAB70);">  --width</span><span>:</span><span style="color: light-dark(#005CC5, #79B8FF);"> 640</span><span style="color: light-dark(#D73A49, #F97583);">px</span><span>;</span></span>
+<span class="giallo-l"><span>}</span></span></code></pre>
+<p>To change them, copy <code>themes/void/static/void.css</code> to <code>static/void.css</code> in your site and edit the
+copy: Zola serves yours instead of the one of the theme.</p>
+<p>How the dots themselves are drawn is told in <a href="https://1eedaegon.github.io/zola-theme-void/posts/dots/">Two gradients</a>. What Zola itself
+can be asked for, from coloured code to a second language, is in the two notes that follow.</p>
+</div>
+  
+  <section class="meta-block">
+    <h2 class="label">using void</h2>
+    <ol class="sequence">
+      <li>
+        <a href="https://1eedaegon.github.io/zola-theme-void/posts/install/">Install void</a>
+      </li>
+      <li>
+        <a href="https://1eedaegon.github.io/zola-theme-void/posts/writing/">Write a note</a>
+      </li>
+      <li>
+        <a href="https://1eedaegon.github.io/zola-theme-void/posts/structure/">Series, tags and nearby notes</a>
+      </li>
+      <li>
+        <a href="https://1eedaegon.github.io/zola-theme-void/posts/markdown/">What Markdown looks like</a>
+      </li>
+      <li>
+        <a href="https://1eedaegon.github.io/zola-theme-void/posts/math/">Math</a>
+      </li>
+      <li>
+        <span aria-current="page">Configure the theme</span>
+      </li>
+      <li>
+        <a href="https://1eedaegon.github.io/zola-theme-void/posts/blocks/">Code, alerts and contents</a>
+      </li>
+      <li>
+        <a href="https://1eedaegon.github.io/zola-theme-void/posts/site/">Languages, pages and search</a>
+      </li>
+    </ol>
+    <div class="pager">
+      <a href="https://1eedaegon.github.io/zola-theme-void/posts/math/" rel="prev">← previous</a>
+      <a href="https://1eedaegon.github.io/zola-theme-void/posts/blocks/" rel="next">next →</a>
+    </div>
+  </section>
+
+  
+<section class="meta-block">
+  <h2 class="label">see also</h2>
+  <ol class="nearby">
+    <li><a href="https://1eedaegon.github.io/zola-theme-void/posts/dots/">Two gradients</a></li>
+  </ol>
+</section>
+
+</article>
+
+  </main>
+  <footer>
+    <a href="https://1eedaegon.github.io/zola-theme-void/atom.xml">rss</a>
+  </footer>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const button = document.querySelector(".scheme");
+      const system = () => (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+      button.hidden = false;
+      button.addEventListener("click", () => {
+        const picked = (root.dataset.scheme || system()) === "dark" ? "light" : "dark";
+        // Picking what the system asks for anyway goes back to following it
+        const follows = picked === system();
+        if (follows) delete root.dataset.scheme;
+        else root.dataset.scheme = picked;
+        try {
+          if (follows) localStorage.removeItem("scheme");
+          else localStorage.setItem("scheme", picked);
+        } catch (e) {}
+      });
+    })();
+  </script>
+</body>
+</html>

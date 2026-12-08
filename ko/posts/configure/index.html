@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <script>try{var scheme=localStorage.getItem("scheme");if(scheme)document.documentElement.dataset.scheme=scheme}catch(e){}</script>
+  <title>테마 설정하기 · void</title>
+  <meta name="description" content="헤더와 홈, 색을 바꾸는 방법.">
+  <meta name="author" content="1eedaegon">
+  <link rel="canonical" href="https://1eedaegon.github.io/zola-theme-void/ko/posts/configure/">
+  <link rel="alternate" hreflang="en" href="https://1eedaegon.github.io/zola-theme-void/posts/configure/">
+  <link rel="alternate" hreflang="x-default" href="https://1eedaegon.github.io/zola-theme-void/posts/configure/">
+  <link rel="alternate" hreflang="ko" href="https://1eedaegon.github.io/zola-theme-void/ko/posts/configure/">
+  <meta property="og:site_name" content="void">
+  <meta property="og:title" content="테마 설정하기">
+  <meta property="og:description" content="헤더와 홈, 색을 바꾸는 방법.">
+  <meta property="og:url" content="https://1eedaegon.github.io/zola-theme-void/ko/posts/configure/">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="ko">
+  <meta property="og:image" content="https://1eedaegon.github.io/zola-theme-void/void-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" type="application/atom+xml" title="void" href="https://1eedaegon.github.io/zola-theme-void/ko/atom.xml">
+  <link rel="stylesheet" href="https://1eedaegon.github.io/zola-theme-void/void.css?h=ae64888e36986617e80d">
+<meta property="article:published_time" content="2026-11-26">
+<meta property="article:tag" content="안내">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "테마 설정하기",
+  "description": "헤더와 홈, 색을 바꾸는 방법.",
+  "url": "https://1eedaegon.github.io/zola-theme-void/ko/posts/configure/",
+  "mainEntityOfPage": "https://1eedaegon.github.io/zola-theme-void/ko/posts/configure/",
+  "inLanguage": "ko",
+  "datePublished": "2026-11-26",
+  "dateModified": "2026-11-26",
+  "wordCount": 235,
+  "keywords": ["안내"]
+,
+  "image": "https://1eedaegon.github.io/zola-theme-void/void-card.png",
+  "author": [{"@type": "Person", "name": "1eedaegon", "url": "https://github.com/1eedaegon"}],
+  "position": 5,
+  "isPartOf": [
+    {"@type": "CreativeWorkSeries", "name": "void 쓰기", "url": "https://1eedaegon.github.io/zola-theme-void/ko/series/void-sseugi/"},
+    {"@type": "Blog", "name": "void", "url": "https://1eedaegon.github.io/zola-theme-void/ko/"}
+  ]
+}
+</script><script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "void", "item": "https://1eedaegon.github.io/zola-theme-void/ko/"},
+    {"@type": "ListItem", "position": 2, "name": "노트", "item": "https://1eedaegon.github.io/zola-theme-void/ko/posts/"},
+    {"@type": "ListItem", "position": 3, "name": "테마 설정하기", "item": "https://1eedaegon.github.io/zola-theme-void/ko/posts/configure/"}
+  ]
+}
+</script>
+
+
+</head>
+<body>
+  <header>
+    <a class="home" href="https://1eedaegon.github.io/zola-theme-void/ko/" aria-label="void"></a>
+    <nav aria-label="Main">
+      <a href="https://1eedaegon.github.io/zola-theme-void/ko/series/">시리즈</a>
+      <a href="https://1eedaegon.github.io/zola-theme-void/ko/tags/">태그</a>
+      <a href="https://1eedaegon.github.io/zola-theme-void/ko/search/">검색</a>
+      <a href="https://1eedaegon.github.io/zola-theme-void/ko/about/">소개</a>
+      <a href="https://1eedaegon.github.io/zola-theme-void/posts/configure/" hreflang="en" lang="en">en</a>
+      <button class="scheme" type="button" aria-label="어두운 화면과 밝은 화면 바꾸기" hidden></button>
+    </nav>
+  </header>
+  <main>
+<article>
+  <a class="eyebrow" href="https://1eedaegon.github.io/zola-theme-void/ko/series/void-sseugi/">void 쓰기
+    <span class="steps" aria-hidden="true"><i></i><i></i><i></i><i></i><i class="on"></i><i></i><i></i></span>
+  </a>
+  <h1>테마 설정하기</h1>
+  <p class="lede">헤더와 홈, 색을 바꾸는 방법.</p>
+  <time datetime="2026-11-26">2026.11.26</time>
+  <small>· 2 분</small>
+  <div class="tags">
+    <a href="https://1eedaegon.github.io/zola-theme-void/ko/tags/annae/">#안내</a>
+  </div>
+  <div class="prose"><p>테마 설정은 <code>config.toml</code>의 <code>[extra]</code>에 씁니다. 기본값은 다음과 같습니다.</p>
+<pre class="giallo" style="color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" ><code data-lang="toml"><span class="giallo-l"><span>[</span><span style="color: light-dark(#6F42C1, #B392F0);">extra</span><span>]</span></span>
+<span class="giallo-l"><span>posts_section</span><span> =</span><span style="color: light-dark(#032F62, #9ECBFF);"> &quot;</span><span style="color: light-dark(#032F62, #9ECBFF);">posts/_index.md</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span></span>
+<span class="giallo-l"><span>nav</span><span> =</span><span> [</span></span>
+<span class="giallo-l"><span>    {</span><span> name</span><span> =</span><span style="color: light-dark(#032F62, #9ECBFF);"> &quot;</span><span style="color: light-dark(#032F62, #9ECBFF);">series</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span><span>,</span><span> url</span><span> =</span><span style="color: light-dark(#032F62, #9ECBFF);"> &quot;</span><span style="color: light-dark(#032F62, #9ECBFF);">series</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span><span> }</span><span>,</span></span>
+<span class="giallo-l"><span>    {</span><span> name</span><span> =</span><span style="color: light-dark(#032F62, #9ECBFF);"> &quot;</span><span style="color: light-dark(#032F62, #9ECBFF);">tags</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span><span>,</span><span> url</span><span> =</span><span style="color: light-dark(#032F62, #9ECBFF);"> &quot;</span><span style="color: light-dark(#032F62, #9ECBFF);">tags</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span><span> }</span><span>,</span></span>
+<span class="giallo-l"><span>    {</span><span> name</span><span> =</span><span style="color: light-dark(#032F62, #9ECBFF);"> &quot;</span><span style="color: light-dark(#032F62, #9ECBFF);">about</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span><span>,</span><span> url</span><span> =</span><span style="color: light-dark(#032F62, #9ECBFF);"> &quot;</span><span style="color: light-dark(#032F62, #9ECBFF);">about</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span><span> }</span><span>,</span></span>
+<span class="giallo-l"><span>]</span></span>
+<span class="giallo-l"><span>eyebrow</span><span> =</span><span style="color: light-dark(#032F62, #9ECBFF);"> &quot;</span><span style="color: light-dark(#032F62, #9ECBFF);">notes</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span></span>
+<span class="giallo-l"><span>author</span><span> =</span><span style="color: light-dark(#032F62, #9ECBFF);"> &quot;</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span></span>
+<span class="giallo-l"><span>image</span><span> =</span><span style="color: light-dark(#032F62, #9ECBFF);"> &quot;</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span></span>
+<span class="giallo-l"><span>search_page</span><span> =</span><span style="color: light-dark(#032F62, #9ECBFF);"> &quot;</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span></span>
+<span class="giallo-l"><span>home_limit</span><span> =</span><span style="color: light-dark(#005CC5, #79B8FF);"> 0</span></span>
+<span class="giallo-l"><span>toc</span><span> =</span><span style="color: light-dark(#005CC5, #79B8FF);"> false</span></span></code></pre><table><thead><tr><th>설정</th><th>설명</th></tr></thead><tbody>
+<tr><td><code>posts_section</code></td><td>홈에 보여 줄 섹션</td></tr>
+<tr><td><code>nav</code></td><td>헤더 링크. <code>url</code>에는 사이트 안의 경로나 전체 주소를 씁니다. 다른 언어에서 쓸 이름은 언어 코드로 추가합니다: <code>ko = "태그"</code></td></tr>
+<tr><td><code>eyebrow</code></td><td>홈 제목 위의 작은 글자</td></tr>
+<tr><td><code>author</code></td><td><code>authors</code>를 쓰지 않은 노트의 저자. 비워 두면 <code>name.github.io</code> 사이트에서는 <code>name</code>이 됩니다</td></tr>
+<tr><td><code>author_url</code></td><td>저자의 프로필 주소. 비워 두면 그런 사이트에서는 <code>https://github.com/name</code>이 됩니다</td></tr>
+<tr><td><code>image</code></td><td>링크 미리보기에 쓸 그림. 사이트의 파일이나 전체 주소. 비워 두면 테마의 기본 그림을 씁니다</td></tr>
+<tr><td><code>google_site_verification</code>, <code>naver_site_verification</code></td><td>두 검색엔진이 사이트 소유를 확인하려고 주는 코드</td></tr>
+<tr><td><code>search_page</code></td><td>검색 페이지의 경로(<code>"search.md"</code>). 쓰면 홈의 목록 위에 검색창이 생깁니다</td></tr>
+<tr><td><code>home_limit</code></td><td>홈에 보여 줄 노트 수. 나머지는 섹션 페이지로 가는 링크로 대신합니다. <code>0</code>이면 전부 보여 줍니다</td></tr>
+<tr><td><code>toc</code></td><td>모든 노트에 목차를 넣을지 여부</td></tr>
+</tbody></table>
+<p>홈의 제목과 설명은 사이트의 <code>title</code>과 <code>description</code>을 그대로 씁니다. 노트의 front matter에서
+<code>[extra]</code>에 <code>image</code>를 쓰면 그 노트만 다른 미리보기 그림을 씁니다.</p>
+<h2 id="saeg">색<a class="zola-anchor" href="#saeg" aria-label="saeg"></a></h2>
+<p>색과 크기는 <code>void.css</code> 맨 위에 사용자 정의 속성으로 모아 두었습니다. 화면은 읽는 사람의 시스템
+설정에 따라 어둡게 또는 밝게 나옵니다. 헤더 끝의 원을 누르면 반대로 바뀌고, 그 선택은 다음에
+방문해도 유지됩니다. 아래는 어두운 화면의 색이고, 밝은 화면의 색은 파일에서 바로 뒤에 나옵니다.</p>
+<pre class="giallo" style="color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" ><code data-lang="css"><span class="giallo-l"><span style="color: light-dark(#6F42C1, #B392F0);">:</span><span style="color: light-dark(#6F42C1, #B392F0);">root</span><span> {</span></span>
+<span class="giallo-l"><span style="color: light-dark(#E36209, #FFAB70);">  --bg</span><span>:</span><span style="color: light-dark(#005CC5, #79B8FF);"> #</span><span style="color: light-dark(#005CC5, #79B8FF);">111</span><span>;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#E36209, #FFAB70);">  --fg</span><span>:</span><span style="color: light-dark(#005CC5, #79B8FF);"> #</span><span style="color: light-dark(#005CC5, #79B8FF);">d7d7d7</span><span>;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#E36209, #FFAB70);">  --ink</span><span>:</span><span style="color: light-dark(#005CC5, #79B8FF);"> #</span><span style="color: light-dark(#005CC5, #79B8FF);">f5f5f5</span><span>;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#E36209, #FFAB70);">  --muted</span><span>:</span><span style="color: light-dark(#005CC5, #79B8FF);"> #</span><span style="color: light-dark(#005CC5, #79B8FF);">a8a8a8</span><span>;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#E36209, #FFAB70);">  --accent</span><span>:</span><span style="color: light-dark(#005CC5, #79B8FF);"> #</span><span style="color: light-dark(#005CC5, #79B8FF);">b5cfbd</span><span>;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#E36209, #FFAB70);">  --width</span><span>:</span><span style="color: light-dark(#005CC5, #79B8FF);"> 640</span><span style="color: light-dark(#D73A49, #F97583);">px</span><span>;</span></span>
+<span class="giallo-l"><span>}</span></span></code></pre>
+<p>색을 바꾸려면 <code>themes/void/static/void.css</code>를 사이트의 <code>static/void.css</code>로 복사해서 고치세요.
+같은 이름의 파일이 사이트에 있으면 Zola는 테마의 파일 대신 그것을 씁니다.</p>
+<p>코드에 색을 입히거나 두 번째 언어를 추가하는 것처럼 Zola 쪽에서 켜는 기능은 다음 두 노트에서
+다룹니다.</p>
+</div>
+  
+  <section class="meta-block">
+    <h2 class="label">void 쓰기</h2>
+    <ol class="sequence">
+      <li>
+        <a href="https://1eedaegon.github.io/zola-theme-void/ko/posts/install/">void 설치하기</a>
+      </li>
+      <li>
+        <a href="https://1eedaegon.github.io/zola-theme-void/ko/posts/writing/">노트 쓰기</a>
+      </li>
+      <li>
+        <a href="https://1eedaegon.github.io/zola-theme-void/ko/posts/structure/">시리즈, 태그, 함께 보기</a>
+      </li>
+      <li>
+        <a href="https://1eedaegon.github.io/zola-theme-void/ko/posts/markdown/">Markdown이 어떻게 보이는지</a>
+      </li>
+      <li>
+        <span aria-current="page">테마 설정하기</span>
+      </li>
+      <li>
+        <a href="https://1eedaegon.github.io/zola-theme-void/ko/posts/blocks/">코드, 알림 상자, 목차</a>
+      </li>
+      <li>
+        <a href="https://1eedaegon.github.io/zola-theme-void/ko/posts/site/">여러 언어, 페이지 나누기, 검색</a>
+      </li>
+    </ol>
+    <div class="pager">
+      <a href="https://1eedaegon.github.io/zola-theme-void/ko/posts/markdown/" rel="prev">← 이전</a>
+      <a href="https://1eedaegon.github.io/zola-theme-void/ko/posts/blocks/" rel="next">다음 →</a>
+    </div>
+  </section>
+
+  
+
+</article>
+
+  </main>
+  <footer>
+    <a href="https://1eedaegon.github.io/zola-theme-void/ko/atom.xml">rss</a>
+  </footer>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const button = document.querySelector(".scheme");
+      const system = () => (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+      button.hidden = false;
+      button.addEventListener("click", () => {
+        const picked = (root.dataset.scheme || system()) === "dark" ? "light" : "dark";
+        // Picking what the system asks for anyway goes back to following it
+        const follows = picked === system();
+        if (follows) delete root.dataset.scheme;
+        else root.dataset.scheme = picked;
+        try {
+          if (follows) localStorage.removeItem("scheme");
+          else localStorage.setItem("scheme", picked);
+        } catch (e) {}
+      });
+    })();
+  </script>
+</body>
+</html>

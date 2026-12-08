@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <script>try{var scheme=localStorage.getItem("scheme");if(scheme)document.documentElement.dataset.scheme=scheme}catch(e){}</script>
+  <title>파일이 곧 페이지 · void</title>
+  <meta name="description" content="Zola가 폴더의 파일을 사이트의 주소로 바꾸는 규칙.">
+  <meta name="author" content="1eedaegon">
+  <link rel="canonical" href="https://1eedaegon.github.io/zola-theme-void/ko/posts/zola-files/">
+  <link rel="alternate" hreflang="en" href="https://1eedaegon.github.io/zola-theme-void/posts/zola-files/">
+  <link rel="alternate" hreflang="x-default" href="https://1eedaegon.github.io/zola-theme-void/posts/zola-files/">
+  <link rel="alternate" hreflang="ko" href="https://1eedaegon.github.io/zola-theme-void/ko/posts/zola-files/">
+  <meta property="og:site_name" content="void">
+  <meta property="og:title" content="파일이 곧 페이지">
+  <meta property="og:description" content="Zola가 폴더의 파일을 사이트의 주소로 바꾸는 규칙.">
+  <meta property="og:url" content="https://1eedaegon.github.io/zola-theme-void/ko/posts/zola-files/">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="ko">
+  <meta property="og:image" content="https://1eedaegon.github.io/zola-theme-void/void-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" type="application/atom+xml" title="void" href="https://1eedaegon.github.io/zola-theme-void/ko/atom.xml">
+  <link rel="stylesheet" href="https://1eedaegon.github.io/zola-theme-void/void.css?h=ae64888e36986617e80d">
+<meta property="article:published_time" content="2026-10-12">
+<meta property="article:tag" content="zola">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "파일이 곧 페이지",
+  "description": "Zola가 폴더의 파일을 사이트의 주소로 바꾸는 규칙.",
+  "url": "https://1eedaegon.github.io/zola-theme-void/ko/posts/zola-files/",
+  "mainEntityOfPage": "https://1eedaegon.github.io/zola-theme-void/ko/posts/zola-files/",
+  "inLanguage": "ko",
+  "datePublished": "2026-10-12",
+  "dateModified": "2026-10-12",
+  "wordCount": 229,
+  "keywords": ["zola"]
+,
+  "image": "https://1eedaegon.github.io/zola-theme-void/void-card.png",
+  "author": [{"@type": "Person", "name": "1eedaegon", "url": "https://github.com/1eedaegon"}],
+  "position": 1,
+  "isPartOf": [
+    {"@type": "CreativeWorkSeries", "name": "Zola 쓰기", "url": "https://1eedaegon.github.io/zola-theme-void/ko/series/zola-sseugi/"},
+    {"@type": "Blog", "name": "void", "url": "https://1eedaegon.github.io/zola-theme-void/ko/"}
+  ]
+}
+</script><script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "void", "item": "https://1eedaegon.github.io/zola-theme-void/ko/"},
+    {"@type": "ListItem", "position": 2, "name": "노트", "item": "https://1eedaegon.github.io/zola-theme-void/ko/posts/"},
+    {"@type": "ListItem", "position": 3, "name": "파일이 곧 페이지", "item": "https://1eedaegon.github.io/zola-theme-void/ko/posts/zola-files/"}
+  ]
+}
+</script>
+
+
+</head>
+<body>
+  <header>
+    <a class="home" href="https://1eedaegon.github.io/zola-theme-void/ko/" aria-label="void"></a>
+    <nav aria-label="Main">
+      <a href="https://1eedaegon.github.io/zola-theme-void/ko/series/">시리즈</a>
+      <a href="https://1eedaegon.github.io/zola-theme-void/ko/tags/">태그</a>
+      <a href="https://1eedaegon.github.io/zola-theme-void/ko/search/">검색</a>
+      <a href="https://1eedaegon.github.io/zola-theme-void/ko/about/">소개</a>
+      <a href="https://1eedaegon.github.io/zola-theme-void/posts/zola-files/" hreflang="en" lang="en">en</a>
+      <button class="scheme" type="button" aria-label="어두운 화면과 밝은 화면 바꾸기" hidden></button>
+    </nav>
+  </header>
+  <main>
+<article>
+  <a class="eyebrow" href="https://1eedaegon.github.io/zola-theme-void/ko/series/zola-sseugi/">Zola 쓰기
+    <span class="steps" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></span>
+  </a>
+  <h1>파일이 곧 페이지</h1>
+  <p class="lede">Zola가 폴더의 파일을 사이트의 주소로 바꾸는 규칙.</p>
+  <time datetime="2026-10-12">2026.10.12</time>
+  <small>· 2 분</small>
+  <div class="tags">
+    <a href="https://1eedaegon.github.io/zola-theme-void/ko/tags/zola/">#zola</a>
+  </div>
+  <div class="prose"><p>Zola에는 데이터베이스도, 주소를 등록하는 설정도 없습니다. <code>content</code> 폴더가 곧 사이트입니다.
+Markdown 파일 하나가 페이지 하나이고, 폴더 안에서의 위치가 그대로 주소가 됩니다.</p>
+<pre class="giallo" style="color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" ><code data-lang="plain"><span class="giallo-l"><span>content/</span></span>
+<span class="giallo-l"><span>├── about.md                  /about/</span></span>
+<span class="giallo-l"><span>└── posts/</span></span>
+<span class="giallo-l"><span>    ├── _index.md             /posts/</span></span>
+<span class="giallo-l"><span>    ├── writing.md            /posts/writing/</span></span>
+<span class="giallo-l"><span>    └── markdown/</span></span>
+<span class="giallo-l"><span>        ├── index.md          /posts/markdown/</span></span>
+<span class="giallo-l"><span>        └── replicas.svg      /posts/markdown/replicas.svg</span></span></code></pre><h2 id="paileul-hamgge-duneun-peiji">파일을 함께 두는 페이지<a class="zola-anchor" href="#paileul-hamgge-duneun-peiji" aria-label="paileul-hamgge-duneun-peiji"></a></h2>
+<p>페이지를 폴더로 만들 수도 있습니다. 폴더 안의 Markdown 파일 이름을 <code>index.md</code>로 하면, 같은
+폴더에 있는 다른 파일이 페이지 옆에 함께 올라갑니다. 본문에서는 파일 이름만 쓰면 됩니다.</p>
+<pre class="giallo" style="color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" ><code data-lang="markdown"><span class="giallo-l"><span>![</span><span style="color: light-dark(#032F62, #DBEDFF);text-decoration: underline;">복제본 세 개가 상태를 주고받는 모습</span><span>]</span><span>(</span><span style="text-decoration: underline;">replicas.svg</span><span>)</span></span></code></pre>
+<p><a href="https://1eedaegon.github.io/zola-theme-void/ko/posts/markdown/">Markdown이 어떻게 보이는지</a>가 이렇게 만든 페이지입니다. 그 노트의
+그림은 같은 폴더에 있는 파일입니다.</p>
+<h2 id="pail-ireume-sseun-naljja">파일 이름에 쓴 날짜<a class="zola-anchor" href="#pail-ireume-sseun-naljja" aria-label="pail-ireume-sseun-naljja"></a></h2>
+<p>파일 이름이 날짜로 시작하면 그 날짜가 페이지의 날짜가 되고, 주소에서는 날짜가 빠집니다. 이 노트의
+파일 이름은 <code>2026-10-12-zola-files.ko.md</code>입니다. front matter에 <code>date</code>를 쓰지 않았는데도 10월
+12일로 표시되고, 주소는 <code>/zola-files/</code>로 끝납니다.</p>
+<h2 id="juso-baggugi">주소 바꾸기<a class="zola-anchor" href="#juso-baggugi" aria-label="juso-baggugi"></a></h2>
+<p>front matter의 두 항목으로 페이지가 올라갈 주소를 바꿀 수 있습니다.</p>
+<dl>
+<dt><code>slug</code></dt>
+<dd>파일 이름 부분만 바꿉니다. 위쪽 폴더 경로는 그대로 붙습니다.</dd>
+<dt><code>path</code></dt>
+<dd>폴더 경로까지 포함해서 주소 전체를 바꿉니다.</dd>
+</dl>
+<pre class="giallo" style="color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" ><code data-lang="toml"><span class="giallo-l"><span>slug</span><span> =</span><span style="color: light-dark(#032F62, #9ECBFF);"> &quot;</span><span style="color: light-dark(#032F62, #9ECBFF);">files</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span><span style="color: light-dark(#6A737D, #6A737D);">                 #</span><span style="color: light-dark(#6A737D, #6A737D);"> /posts/files/</span></span>
+<span class="giallo-l"><span>path</span><span> =</span><span style="color: light-dark(#032F62, #9ECBFF);"> &quot;</span><span style="color: light-dark(#032F62, #9ECBFF);">guides/zola/files</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span><span style="color: light-dark(#6A737D, #6A737D);">     #</span><span style="color: light-dark(#6A737D, #6A737D);"> /guides/zola/files/</span></span></code></pre><h2 id="aliases">주소를 옮긴 페이지<a class="zola-anchor" href="#aliases" aria-label="aliases"></a></h2>
+<p>페이지 주소를 바꾸더라도 예전 주소로 들어오는 사람이 있습니다. <code>aliases</code>에 예전 주소를 적어 두면,
+Zola가 그 주소마다 새 주소로 보내 주는 작은 페이지를 만들어 둡니다.</p>
+<pre class="giallo" style="color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" ><code data-lang="toml"><span class="giallo-l"><span>aliases</span><span> =</span><span> [</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span><span style="color: light-dark(#032F62, #9ECBFF);">ko/posts/files-become-pages</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span><span>]</span></span></code></pre>
+<p>이 노트에 실제로 이렇게 적혀 있어서, 이 사이트의 <code>/ko/posts/files-become-pages/</code>로 들어가면
+여기로 옵니다.</p>
+<h2 id="ajig-gonggaehaji-anheul-geul">아직 공개하지 않을 글<a class="zola-anchor" href="#ajig-gonggaehaji-anheul-geul" aria-label="ajig-gonggaehaji-anheul-geul"></a></h2>
+<p><code>draft = true</code>를 쓰면 페이지가 사이트에서 빠집니다. 공개하기 전에 확인하고 싶을 때는
+<code>zola serve --drafts</code>나 <code>zola build --drafts</code>로 초안까지 포함해서 볼 수 있습니다.</p>
+<p>폴더는 파일을 담는 것 말고도 하는 일이 있습니다. <a href="https://1eedaegon.github.io/zola-theme-void/ko/posts/zola-sections/">다음 노트</a>에서
+섹션을 다룹니다.</p>
+</div>
+  
+  <section class="meta-block">
+    <h2 class="label">Zola 쓰기</h2>
+    <ol class="sequence">
+      <li>
+        <span aria-current="page">파일이 곧 페이지</span>
+      </li>
+      <li>
+        <a href="https://1eedaegon.github.io/zola-theme-void/ko/posts/zola-sections/">섹션: 페이지를 정렬하고 나열하기</a>
+      </li>
+      <li>
+        <a href="https://1eedaegon.github.io/zola-theme-void/ko/posts/zola-links/">깨지면 알려 주는 링크</a>
+      </li>
+      <li>
+        <a href="https://1eedaegon.github.io/zola-theme-void/ko/posts/zola-code/">코드 블록 옵션</a>
+      </li>
+      <li>
+        <a href="https://1eedaegon.github.io/zola-theme-void/ko/posts/zola-templates/">본문에서 템플릿 쓰기</a>
+      </li>
+      <li>
+        <a href="https://1eedaegon.github.io/zola-theme-void/ko/posts/zola-publish/">빌드하고 올리기</a>
+      </li>
+    </ol>
+    <div class="pager">
+      <span></span>
+      <a href="https://1eedaegon.github.io/zola-theme-void/ko/posts/zola-sections/" rel="next">다음 →</a>
+    </div>
+  </section>
+
+  
+
+</article>
+
+  </main>
+  <footer>
+    <a href="https://1eedaegon.github.io/zola-theme-void/ko/atom.xml">rss</a>
+  </footer>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const button = document.querySelector(".scheme");
+      const system = () => (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+      button.hidden = false;
+      button.addEventListener("click", () => {
+        const picked = (root.dataset.scheme || system()) === "dark" ? "light" : "dark";
+        // Picking what the system asks for anyway goes back to following it
+        const follows = picked === system();
+        if (follows) delete root.dataset.scheme;
+        else root.dataset.scheme = picked;
+        try {
+          if (follows) localStorage.removeItem("scheme");
+          else localStorage.setItem("scheme", picked);
+        } catch (e) {}
+      });
+    })();
+  </script>
+</body>
+</html>

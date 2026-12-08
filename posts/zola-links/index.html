@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <script>try{var scheme=localStorage.getItem("scheme");if(scheme)document.documentElement.dataset.scheme=scheme}catch(e){}</script>
+  <title>Links that are checked · void</title>
+  <meta name="description" content="Links between pages, links to a heading, and how Zola finds the broken ones.">
+  <meta name="author" content="1eedaegon">
+  <link rel="canonical" href="https://1eedaegon.github.io/zola-theme-void/posts/zola-links/">
+  <link rel="alternate" hreflang="en" href="https://1eedaegon.github.io/zola-theme-void/posts/zola-links/">
+  <link rel="alternate" hreflang="x-default" href="https://1eedaegon.github.io/zola-theme-void/posts/zola-links/">
+  <link rel="alternate" hreflang="ko" href="https://1eedaegon.github.io/zola-theme-void/ko/posts/zola-links/">
+  <meta property="og:site_name" content="void">
+  <meta property="og:title" content="Links that are checked">
+  <meta property="og:description" content="Links between pages, links to a heading, and how Zola finds the broken ones.">
+  <meta property="og:url" content="https://1eedaegon.github.io/zola-theme-void/posts/zola-links/">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en">
+  <meta property="og:image" content="https://1eedaegon.github.io/zola-theme-void/void-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" type="application/atom+xml" title="void" href="https://1eedaegon.github.io/zola-theme-void/atom.xml">
+  <link rel="stylesheet" href="https://1eedaegon.github.io/zola-theme-void/void.css?h=ae64888e36986617e80d">
+<meta property="article:published_time" content="2026-10-14">
+<meta property="article:tag" content="zola">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Links that are checked",
+  "description": "Links between pages, links to a heading, and how Zola finds the broken ones.",
+  "url": "https://1eedaegon.github.io/zola-theme-void/posts/zola-links/",
+  "mainEntityOfPage": "https://1eedaegon.github.io/zola-theme-void/posts/zola-links/",
+  "inLanguage": "en",
+  "datePublished": "2026-10-14",
+  "dateModified": "2026-10-14",
+  "wordCount": 278,
+  "keywords": ["zola"]
+,
+  "image": "https://1eedaegon.github.io/zola-theme-void/void-card.png",
+  "author": [{"@type": "Person", "name": "1eedaegon", "url": "https://github.com/1eedaegon"}],
+  "position": 3,
+  "isPartOf": [
+    {"@type": "CreativeWorkSeries", "name": "using Zola", "url": "https://1eedaegon.github.io/zola-theme-void/series/using-zola/"},
+    {"@type": "Blog", "name": "void", "url": "https://1eedaegon.github.io/zola-theme-void/"}
+  ]
+}
+</script><script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "void", "item": "https://1eedaegon.github.io/zola-theme-void/"},
+    {"@type": "ListItem", "position": 2, "name": "notes", "item": "https://1eedaegon.github.io/zola-theme-void/posts/"},
+    {"@type": "ListItem", "position": 3, "name": "Links that are checked", "item": "https://1eedaegon.github.io/zola-theme-void/posts/zola-links/"}
+  ]
+}
+</script>
+
+
+</head>
+<body>
+  <header>
+    <a class="home" href="https://1eedaegon.github.io/zola-theme-void/" aria-label="void"></a>
+    <nav aria-label="Main">
+      <a href="https://1eedaegon.github.io/zola-theme-void/series/">series</a>
+      <a href="https://1eedaegon.github.io/zola-theme-void/tags/">tags</a>
+      <a href="https://1eedaegon.github.io/zola-theme-void/search/">search</a>
+      <a href="https://1eedaegon.github.io/zola-theme-void/about/">about</a>
+      <a href="https://1eedaegon.github.io/zola-theme-void/ko/posts/zola-links/" hreflang="ko" lang="ko">ko</a>
+      <button class="scheme" type="button" aria-label="Switch between dark and light" hidden></button>
+    </nav>
+  </header>
+  <main>
+<article>
+  <a class="eyebrow" href="https://1eedaegon.github.io/zola-theme-void/series/using-zola/">using Zola
+    <span class="steps" aria-hidden="true"><i></i><i></i><i class="on"></i><i></i><i></i><i></i></span>
+  </a>
+  <h1>Links that are checked</h1>
+  <p class="lede">Links between pages, links to a heading, and how Zola finds the broken ones.</p>
+  <time datetime="2026-10-14">2026.10.14</time>
+  <small>· 2 min</small>
+  <div class="tags">
+    <a href="https://1eedaegon.github.io/zola-theme-void/tags/zola/">#zola</a>
+  </div>
+  <div class="prose"><p>A link written as an address breaks the day the address changes, and nobody is told. Zola has a
+form of link it can follow at build time.</p>
+<h2 id="to-a-page">To a page<a class="zola-anchor" href="#to-a-page" aria-label="to-a-page"></a></h2>
+<p>Start the link with <code>@/</code> and give the path of the file from the <code>content</code> folder.</p>
+<pre class="giallo" style="color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" ><code data-lang="markdown"><span class="giallo-l"><span>[</span><span style="color: light-dark(#032F62, #DBEDFF);text-decoration: underline;">Files become pages</span><span>]</span><span>(</span><span style="text-decoration: underline;">@/posts/2026-10-12-zola-files.md</span><span>)</span></span></code></pre>
+<p>It becomes <a href="https://1eedaegon.github.io/zola-theme-void/posts/zola-files/">Files become pages</a>, at the address the page has
+today. Rename the file without fixing the link, and the build stops and names the link.</p>
+<h2 id="to-a-heading">To a heading<a class="zola-anchor" href="#to-a-heading" aria-label="to-a-heading"></a></h2>
+<p>Each heading gets an id made from its text: this one is <code>to-a-heading</code>. Two headings with the
+same text in one page get <code>example</code> and <code>example-1</code>.</p>
+<p>Add the id after <code>#</code> to link to a heading. Zola checks that the heading exists.</p>
+<pre class="giallo" style="color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" ><code data-lang="markdown"><span class="giallo-l"><span>[</span><span style="color: light-dark(#032F62, #DBEDFF);text-decoration: underline;">what an alias is</span><span>]</span><span>(</span><span style="text-decoration: underline;">@/posts/2026-10-12-zola-files.md#aliases</span><span>)</span></span></code></pre>
+<p>That is a link to <a href="https://1eedaegon.github.io/zola-theme-void/posts/zola-files/#aliases">what an alias is</a>.</p>
+<p>The id of that heading is not made from its text, which is "A page that moved". It was given by
+hand, so that the text can change without breaking the links.</p>
+<pre class="giallo" style="color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" ><code data-lang="markdown"><span class="giallo-l"><span style="color: light-dark(#005CC5, #79B8FF);font-weight: bold;">##</span><span style="color: light-dark(#005CC5, #79B8FF);font-weight: bold;"> A page that moved {#aliases}</span></span></code></pre><h2 id="checking">Checking<a class="zola-anchor" href="#checking" aria-label="checking"></a></h2>
+<p><code>zola build</code> fails on a broken link to a page or a heading of the site. Links that leave the
+site are checked by another command, because it has to fetch each of them.</p>
+<pre class="giallo" style="color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" ><code data-lang="shellscript"><span class="giallo-l"><span style="color: light-dark(#6F42C1, #B392F0);">zola</span><span style="color: light-dark(#032F62, #9ECBFF);"> check</span></span>
+<span class="giallo-l"><span style="color: light-dark(#6F42C1, #B392F0);">zola</span><span style="color: light-dark(#032F62, #9ECBFF);"> check</span><span style="color: light-dark(#005CC5, #79B8FF);"> -</span><span style="color: light-dark(#005CC5, #79B8FF);">-skip-external-links</span></span></code></pre>
+<p>Sites that refuse robots or answer slowly can be passed over.</p>
+<pre class="giallo" style="color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" ><code data-lang="toml"><span class="giallo-l"><span>[</span><span style="color: light-dark(#6F42C1, #B392F0);">link_checker</span><span>]</span></span>
+<span class="giallo-l"><span>skip_prefixes</span><span> =</span><span> [</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span><span style="color: light-dark(#032F62, #9ECBFF);">https://www.linkedin.com/</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span><span>]</span></span>
+<span class="giallo-l"><span>skip_anchor_prefixes</span><span> =</span><span> [</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span><span style="color: light-dark(#032F62, #9ECBFF);">https://github.com/</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span><span>]</span></span>
+<span class="giallo-l"><span>external_level</span><span> =</span><span style="color: light-dark(#032F62, #9ECBFF);"> &quot;</span><span style="color: light-dark(#032F62, #9ECBFF);">warn</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span></span></code></pre><h2 id="links-that-leave">Links that leave<a class="zola-anchor" href="#links-that-leave" aria-label="links-that-leave"></a></h2>
+<p>Three settings of <code>[markdown]</code> decide how links to other sites are written.</p>
+<table><thead><tr><th>setting</th><th>effect</th></tr></thead><tbody>
+<tr><td><code>external_links_target_blank</code></td><td>they open in a new tab</td></tr>
+<tr><td><code>external_links_no_follow</code></td><td>search engines are told not to follow them</td></tr>
+<tr><td><code>external_links_no_referrer</code></td><td>the other site is not told where the reader comes from</td></tr>
+</tbody></table>
+<p>Code deserves a note of its own: <a href="https://1eedaegon.github.io/zola-theme-void/posts/zola-code/">it comes next</a>.</p>
+</div>
+  
+  <section class="meta-block">
+    <h2 class="label">using Zola</h2>
+    <ol class="sequence">
+      <li>
+        <a href="https://1eedaegon.github.io/zola-theme-void/posts/zola-files/">Files become pages</a>
+      </li>
+      <li>
+        <a href="https://1eedaegon.github.io/zola-theme-void/posts/zola-sections/">Sections put pages in order</a>
+      </li>
+      <li>
+        <span aria-current="page">Links that are checked</span>
+      </li>
+      <li>
+        <a href="https://1eedaegon.github.io/zola-theme-void/posts/zola-code/">Code, line by line</a>
+      </li>
+      <li>
+        <a href="https://1eedaegon.github.io/zola-theme-void/posts/zola-templates/">A note is a template</a>
+      </li>
+      <li>
+        <a href="https://1eedaegon.github.io/zola-theme-void/posts/zola-publish/">From a folder to a site</a>
+      </li>
+    </ol>
+    <div class="pager">
+      <a href="https://1eedaegon.github.io/zola-theme-void/posts/zola-sections/" rel="prev">← previous</a>
+      <a href="https://1eedaegon.github.io/zola-theme-void/posts/zola-code/" rel="next">next →</a>
+    </div>
+  </section>
+
+  
+
+</article>
+
+  </main>
+  <footer>
+    <a href="https://1eedaegon.github.io/zola-theme-void/atom.xml">rss</a>
+  </footer>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const button = document.querySelector(".scheme");
+      const system = () => (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+      button.hidden = false;
+      button.addEventListener("click", () => {
+        const picked = (root.dataset.scheme || system()) === "dark" ? "light" : "dark";
+        // Picking what the system asks for anyway goes back to following it
+        const follows = picked === system();
+        if (follows) delete root.dataset.scheme;
+        else root.dataset.scheme = picked;
+        try {
+          if (follows) localStorage.removeItem("scheme");
+          else localStorage.setItem("scheme", picked);
+        } catch (e) {}
+      });
+    })();
+  </script>
+</body>
+</html>

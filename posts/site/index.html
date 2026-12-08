@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <script>try{var scheme=localStorage.getItem("scheme");if(scheme)document.documentElement.dataset.scheme=scheme}catch(e){}</script>
+  <title>Languages, pages and search · void</title>
+  <meta name="description" content="A second language, lists cut in pages, a feed for each tag and a page that searches.">
+  <meta name="author" content="1eedaegon">
+  <link rel="canonical" href="https://1eedaegon.github.io/zola-theme-void/posts/site/">
+  <link rel="alternate" hreflang="en" href="https://1eedaegon.github.io/zola-theme-void/posts/site/">
+  <link rel="alternate" hreflang="x-default" href="https://1eedaegon.github.io/zola-theme-void/posts/site/">
+  <link rel="alternate" hreflang="ko" href="https://1eedaegon.github.io/zola-theme-void/ko/posts/site/">
+  <meta property="og:site_name" content="void">
+  <meta property="og:title" content="Languages, pages and search">
+  <meta property="og:description" content="A second language, lists cut in pages, a feed for each tag and a page that searches.">
+  <meta property="og:url" content="https://1eedaegon.github.io/zola-theme-void/posts/site/">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en">
+  <meta property="og:image" content="https://1eedaegon.github.io/zola-theme-void/void-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" type="application/atom+xml" title="void" href="https://1eedaegon.github.io/zola-theme-void/atom.xml">
+  <link rel="stylesheet" href="https://1eedaegon.github.io/zola-theme-void/void.css?h=ae64888e36986617e80d">
+<meta property="article:published_time" content="2026-11-29">
+<meta property="article:tag" content="guide">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Languages, pages and search",
+  "description": "A second language, lists cut in pages, a feed for each tag and a page that searches.",
+  "url": "https://1eedaegon.github.io/zola-theme-void/posts/site/",
+  "mainEntityOfPage": "https://1eedaegon.github.io/zola-theme-void/posts/site/",
+  "inLanguage": "en",
+  "datePublished": "2026-11-29",
+  "dateModified": "2026-11-29",
+  "wordCount": 559,
+  "keywords": ["guide"]
+,
+  "image": "https://1eedaegon.github.io/zola-theme-void/void-card.png",
+  "author": [{"@type": "Person", "name": "1eedaegon", "url": "https://github.com/1eedaegon"}],
+  "position": 8,
+  "isPartOf": [
+    {"@type": "CreativeWorkSeries", "name": "using void", "url": "https://1eedaegon.github.io/zola-theme-void/series/using-void/"},
+    {"@type": "Blog", "name": "void", "url": "https://1eedaegon.github.io/zola-theme-void/"}
+  ]
+}
+</script><script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "void", "item": "https://1eedaegon.github.io/zola-theme-void/"},
+    {"@type": "ListItem", "position": 2, "name": "notes", "item": "https://1eedaegon.github.io/zola-theme-void/posts/"},
+    {"@type": "ListItem", "position": 3, "name": "Languages, pages and search", "item": "https://1eedaegon.github.io/zola-theme-void/posts/site/"}
+  ]
+}
+</script>
+
+
+</head>
+<body>
+  <header>
+    <a class="home" href="https://1eedaegon.github.io/zola-theme-void/" aria-label="void"></a>
+    <nav aria-label="Main">
+      <a href="https://1eedaegon.github.io/zola-theme-void/series/">series</a>
+      <a href="https://1eedaegon.github.io/zola-theme-void/tags/">tags</a>
+      <a href="https://1eedaegon.github.io/zola-theme-void/search/">search</a>
+      <a href="https://1eedaegon.github.io/zola-theme-void/about/">about</a>
+      <a href="https://1eedaegon.github.io/zola-theme-void/ko/posts/site/" hreflang="ko" lang="ko">ko</a>
+      <button class="scheme" type="button" aria-label="Switch between dark and light" hidden></button>
+    </nav>
+  </header>
+  <main>
+<article>
+  <a class="eyebrow" href="https://1eedaegon.github.io/zola-theme-void/series/using-void/">using void
+    <span class="steps" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i></span>
+  </a>
+  <h1>Languages, pages and search</h1>
+  <p class="lede">A second language, lists cut in pages, a feed for each tag and a page that searches.</p>
+  <time datetime="2026-11-29">2026.11.29</time>
+  <small>· 3 min</small>
+  <div class="tags">
+    <a href="https://1eedaegon.github.io/zola-theme-void/tags/guide/">#guide</a>
+  </div>
+  <div class="prose"><p>A site grows in three directions: more languages, more notes, more to look for. Each is a
+feature of Zola that the theme follows.</p>
+<h2 id="a-second-language">A second language<a class="zola-anchor" href="#a-second-language" aria-label="a-second-language"></a></h2>
+<p>The theme is written in English, and it also speaks Korean. This site has both: the <code>ko</code> of the
+header leads to <a href="https://1eedaegon.github.io/zola-theme-void/ko/posts/site/">this note in Korean</a>.</p>
+<p>Declare the language in <code>config.toml</code>, with its taxonomies. They keep the names <code>tags</code> and
+<code>series</code>.</p>
+<pre class="giallo" style="color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" ><code data-lang="toml"><span class="giallo-l"><span>default_language</span><span> =</span><span style="color: light-dark(#032F62, #9ECBFF);"> &quot;</span><span style="color: light-dark(#032F62, #9ECBFF);">en</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>[</span><span style="color: light-dark(#6F42C1, #B392F0);">languages</span><span>.</span><span style="color: light-dark(#6F42C1, #B392F0);">ko</span><span>]</span></span>
+<span class="giallo-l"><span>title</span><span> =</span><span style="color: light-dark(#032F62, #9ECBFF);"> &quot;</span><span style="color: light-dark(#032F62, #9ECBFF);">void</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span></span>
+<span class="giallo-l"><span>description</span><span> =</span><span style="color: light-dark(#032F62, #9ECBFF);"> &quot;</span><span style="color: light-dark(#032F62, #9ECBFF);">점으로 그린 노트용 Zola 테마.</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span></span>
+<span class="giallo-l"><span>generate_feeds</span><span> =</span><span style="color: light-dark(#005CC5, #79B8FF);"> true</span></span>
+<span class="giallo-l"><span>taxonomies</span><span> =</span><span> [</span></span>
+<span class="giallo-l"><span>    {</span><span> name</span><span> =</span><span style="color: light-dark(#032F62, #9ECBFF);"> &quot;</span><span style="color: light-dark(#032F62, #9ECBFF);">tags</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span><span> }</span><span>,</span></span>
+<span class="giallo-l"><span>    {</span><span> name</span><span> =</span><span style="color: light-dark(#032F62, #9ECBFF);"> &quot;</span><span style="color: light-dark(#032F62, #9ECBFF);">series</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span><span> }</span><span>,</span></span>
+<span class="giallo-l"><span>]</span></span></code></pre>
+<p>A note in that language is a file beside the original, with the code before the extension.
+The section of the notes needs its own file too.</p>
+<pre class="giallo" style="color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" ><code data-lang="plain"><span class="giallo-l"><span>content/posts/_index.md        content/posts/_index.ko.md</span></span>
+<span class="giallo-l"><span>content/posts/writing.md       content/posts/writing.ko.md</span></span></code></pre>
+<p>The theme does the rest. The words it prints are in the language of the page, the header links
+each page to its translations, and search engines are told which page is which. A link of the
+header takes its name in a language under the code of that language:</p>
+<pre class="giallo" style="color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" ><code data-lang="toml"><span class="giallo-l"><span>nav</span><span> =</span><span> [</span></span>
+<span class="giallo-l"><span>    {</span><span> name</span><span> =</span><span style="color: light-dark(#032F62, #9ECBFF);"> &quot;</span><span style="color: light-dark(#032F62, #9ECBFF);">tags</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span><span>,</span><span> url</span><span> =</span><span style="color: light-dark(#032F62, #9ECBFF);"> &quot;</span><span style="color: light-dark(#032F62, #9ECBFF);">tags</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span><span>,</span><span> ko</span><span> =</span><span style="color: light-dark(#032F62, #9ECBFF);"> &quot;</span><span style="color: light-dark(#032F62, #9ECBFF);">태그</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span><span> }</span><span>,</span></span>
+<span class="giallo-l"><span>]</span></span></code></pre>
+<p>A language the theme does not know reads its English words.</p>
+<h2 id="lists-cut-in-pages">Lists cut in pages<a class="zola-anchor" href="#lists-cut-in-pages" aria-label="lists-cut-in-pages"></a></h2>
+<p>By default every list is whole. To cut the list of a section, give its <code>_index.md</code> a size:</p>
+<pre class="giallo" style="color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" ><code data-lang="toml"><span class="giallo-l"><span style="color: light-dark(#B31D28, #FDAEB7);font-style: italic;">+++</span></span>
+<span class="giallo-l"><span>title</span><span> =</span><span style="color: light-dark(#032F62, #9ECBFF);"> &quot;</span><span style="color: light-dark(#032F62, #9ECBFF);">notes</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span></span>
+<span class="giallo-l"><span>sort_by</span><span> =</span><span style="color: light-dark(#032F62, #9ECBFF);"> &quot;</span><span style="color: light-dark(#032F62, #9ECBFF);">date</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span></span>
+<span class="giallo-l"><span>paginate_by</span><span> =</span><span style="color: light-dark(#005CC5, #79B8FF);"> 6</span></span>
+<span class="giallo-l"><span style="color: light-dark(#B31D28, #FDAEB7);font-style: italic;">+++</span></span></code></pre>
+<p>The lists of a taxonomy are cut where the taxonomy is declared. On this site, a tag lists five
+notes at a time, and the tag <code>guide</code> has more than that.</p>
+<pre class="giallo" style="color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" ><code data-lang="toml"><span class="giallo-l"><span>taxonomies</span><span> =</span><span> [</span></span>
+<span class="giallo-l"><span>    {</span><span> name</span><span> =</span><span style="color: light-dark(#032F62, #9ECBFF);"> &quot;</span><span style="color: light-dark(#032F62, #9ECBFF);">tags</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span><span>,</span><span> paginate_by</span><span> =</span><span style="color: light-dark(#005CC5, #79B8FF);"> 5</span><span> }</span><span>,</span></span>
+<span class="giallo-l"><span>]</span></span></code></pre>
+<p>The homepage lists another section than its own, so Zola cannot cut it. <code>home_limit</code>, in the
+<code>[extra]</code> of <code>config.toml</code>, keeps it to the latest notes and adds a link to the section, where
+the rest is. The homepage of this site does that.</p>
+<h2 id="a-feed-for-each-tag">A feed for each tag<a class="zola-anchor" href="#a-feed-for-each-tag" aria-label="a-feed-for-each-tag"></a></h2>
+<p><code>feed = true</code> on a taxonomy gives each of its terms a feed, linked at the bottom of its page.</p>
+<pre class="giallo" style="color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" ><code data-lang="toml"><span class="giallo-l"><span>taxonomies</span><span> =</span><span> [</span></span>
+<span class="giallo-l"><span>    {</span><span> name</span><span> =</span><span style="color: light-dark(#032F62, #9ECBFF);"> &quot;</span><span style="color: light-dark(#032F62, #9ECBFF);">tags</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span><span>,</span><span> feed</span><span> =</span><span style="color: light-dark(#005CC5, #79B8FF);"> true</span><span> }</span><span>,</span></span>
+<span class="giallo-l"><span>]</span></span></code></pre><h2 id="search">Search<a class="zola-anchor" href="#search" aria-label="search"></a></h2>
+<p>Zola writes an index of the notes, and the page that reads it is a template of the theme.</p>
+<pre class="giallo" style="color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" ><code data-lang="toml"><span class="giallo-l"><span>build_search_index</span><span> =</span><span style="color: light-dark(#005CC5, #79B8FF);"> true</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>[</span><span style="color: light-dark(#6F42C1, #B392F0);">search</span><span>]</span></span>
+<span class="giallo-l"><span>index_format</span><span> =</span><span style="color: light-dark(#032F62, #9ECBFF);"> &quot;</span><span style="color: light-dark(#032F62, #9ECBFF);">fuse_json</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span></span></code></pre>
+<p>Create the page, as <code>content/search.md</code>, and link it from the header.</p>
+<pre class="giallo" style="color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" ><code data-lang="toml"><span class="giallo-l"><span style="color: light-dark(#B31D28, #FDAEB7);font-style: italic;">+++</span></span>
+<span class="giallo-l"><span>title</span><span> =</span><span style="color: light-dark(#032F62, #9ECBFF);"> &quot;</span><span style="color: light-dark(#032F62, #9ECBFF);">search</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span></span>
+<span class="giallo-l"><span>template</span><span> =</span><span style="color: light-dark(#032F62, #9ECBFF);"> &quot;</span><span style="color: light-dark(#032F62, #9ECBFF);">search.html</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#B31D28, #FDAEB7);font-style: italic;">+++</span></span></code></pre>
+<p>With <code>search_page = "search.md"</code> in the <code>[extra]</code> of <code>config.toml</code>, the homepage also asks for
+words, above its list, and hands them to that page.</p>
+<p>A note is found when it holds every word you type, anywhere in a word. That is what finds a
+Korean noun under its particle. <a href="https://1eedaegon.github.io/zola-theme-void/search/">Try it</a>.</p>
+<p>Once the index exists, the page of a tag and the page of a series get a field too. It looks in
+the notes of that tag or series only, on whichever page of the list it is. The lists of all the
+tags and of all the series have a field that narrows the list as you type.</p>
+<h3 id="keeping-search-light">Keeping search light<a class="zola-anchor" href="#keeping-search-light" aria-label="keeping-search-light"></a></h3>
+<p>The index holds the text of every note. On this site that is nineteen notes in 9 kB once
+compressed, about half a kilobyte for a short note. It is fetched once, when the reader first
+comes to a search field, and not at all by the pages that have none. Typing then searches what
+is already there: no request is made, and no service is paid.</p>
+<p>When the notes become many or long, cut the index rather than the search. Zola can keep the
+beginning of each note only, and the description beside it.</p>
+<pre class="giallo" style="color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" ><code data-lang="toml"><span class="giallo-l"><span>[</span><span style="color: light-dark(#6F42C1, #B392F0);">search</span><span>]</span></span>
+<span class="giallo-l"><span>index_format</span><span> =</span><span style="color: light-dark(#032F62, #9ECBFF);"> &quot;</span><span style="color: light-dark(#032F62, #9ECBFF);">fuse_json</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span></span>
+<span class="giallo-l"><span>include_description</span><span> =</span><span style="color: light-dark(#005CC5, #79B8FF);"> true</span></span>
+<span class="giallo-l"><span>truncate_content_length</span><span> =</span><span style="color: light-dark(#005CC5, #79B8FF);"> 2000</span></span></code></pre>
+<p>A word that only comes late in a long note is then no longer found. Words of the title and of
+the description always are.</p>
+<p>A second language has its own index. Set <code>build_search_index = true</code> under <code>[languages.ko]</code>, and
+create <code>content/search.ko.md</code>.</p>
+</div>
+  
+  <section class="meta-block">
+    <h2 class="label">using void</h2>
+    <ol class="sequence">
+      <li>
+        <a href="https://1eedaegon.github.io/zola-theme-void/posts/install/">Install void</a>
+      </li>
+      <li>
+        <a href="https://1eedaegon.github.io/zola-theme-void/posts/writing/">Write a note</a>
+      </li>
+      <li>
+        <a href="https://1eedaegon.github.io/zola-theme-void/posts/structure/">Series, tags and nearby notes</a>
+      </li>
+      <li>
+        <a href="https://1eedaegon.github.io/zola-theme-void/posts/markdown/">What Markdown looks like</a>
+      </li>
+      <li>
+        <a href="https://1eedaegon.github.io/zola-theme-void/posts/math/">Math</a>
+      </li>
+      <li>
+        <a href="https://1eedaegon.github.io/zola-theme-void/posts/configure/">Configure the theme</a>
+      </li>
+      <li>
+        <a href="https://1eedaegon.github.io/zola-theme-void/posts/blocks/">Code, alerts and contents</a>
+      </li>
+      <li>
+        <span aria-current="page">Languages, pages and search</span>
+      </li>
+    </ol>
+    <div class="pager">
+      <a href="https://1eedaegon.github.io/zola-theme-void/posts/blocks/" rel="prev">← previous</a>
+    </div>
+  </section>
+
+  
+
+</article>
+
+  </main>
+  <footer>
+    <a href="https://1eedaegon.github.io/zola-theme-void/atom.xml">rss</a>
+  </footer>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const button = document.querySelector(".scheme");
+      const system = () => (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+      button.hidden = false;
+      button.addEventListener("click", () => {
+        const picked = (root.dataset.scheme || system()) === "dark" ? "light" : "dark";
+        // Picking what the system asks for anyway goes back to following it
+        const follows = picked === system();
+        if (follows) delete root.dataset.scheme;
+        else root.dataset.scheme = picked;
+        try {
+          if (follows) localStorage.removeItem("scheme");
+          else localStorage.setItem("scheme", picked);
+        } catch (e) {}
+      });
+    })();
+  </script>
+</body>
+</html>
