@@ -104,6 +104,19 @@ An image or a block of MathML alone in its paragraph is drawn on a dot grid.
 <math display="block"><msup><mi>e</mi><mrow><mi>i</mi><mi>π</mi></mrow></msup><mo>+</mo><mn>1</mn><mo>=</mo><mn>0</mn></math>
 ```
 
+Math is written in one of two ways; LaTeX is not supported yet.
+
+- MathML, as above.
+- Typst, with the template syntax of Zola:
+
+```md
+Euler's identity {% <m> %}e^(i pi) + 1 = 0{% </m> %} in a sentence, and on its own:
+
+{% <m block={true}> %}e^(i pi) + 1 = 0{% </m> %}
+```
+
+The MathML of a Typst equation is read from `math/` at the root of the site, made before the build with [typml](https://github.com/1eedaegon/typml): `math/<SHA-256 of the equation>.html`, with `-block` for a block.
+
 [Rendered example](https://1eedaegon.github.io/zola-theme-void/posts/writing/) · [A note with references and math](https://github.com/1eedaegon/zola-theme-void/blob/main/content/posts/memory.md) · [Demo source](https://github.com/1eedaegon/zola-theme-void/tree/main/content)
 
 ## Configure

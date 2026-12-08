@@ -106,6 +106,19 @@ front matter의 `[[extra.references]]`는 선택 사항입니다.
 <math display="block"><msup><mi>e</mi><mrow><mi>i</mi><mi>π</mi></mrow></msup><mo>+</mo><mn>1</mn><mo>=</mo><mn>0</mn></math>
 ```
 
+수식은 두 가지로 씁니다. LaTeX은 아직 지원하지 않습니다.
+
+- MathML: 위와 같이 씁니다.
+- Typst: Zola 템플릿 문법으로 씁니다.
+
+```md
+오일러 등식 {% <m> %}e^(i pi) + 1 = 0{% </m> %}은 문장 안에, 따로 쓸 때는 이렇게 씁니다.
+
+{% <m block={true}> %}e^(i pi) + 1 = 0{% </m> %}
+```
+
+Typst 수식의 MathML은 사이트 루트의 `math/`에서 읽습니다. 빌드 전에 [typml](https://github.com/1eedaegon/typml)로 만들어 둡니다: `math/<수식의 SHA-256>.html`, 블록은 `-block`이 붙습니다.
+
 [렌더링 예시](https://1eedaegon.github.io/zola-theme-void/ko/posts/writing/) · [참고문헌과 수식이 있는 노트](https://github.com/1eedaegon/zola-theme-void/blob/main/content/posts/memory.ko.md) · [데모 원본](https://github.com/1eedaegon/zola-theme-void/tree/main/content)
 
 ## 설정
