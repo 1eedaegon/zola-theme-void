@@ -122,6 +122,7 @@ Set these in the `[extra]` section of `config.toml`.
 | `search_page` | `""` | Path of the search page, such as `"search.md"`. If set, the homepage shows a search field that submits to it |
 | `home_limit` | `0` | Number of notes on the homepage. The rest are linked through the section page. `0` lists all |
 | `toc` | `false` | `true` adds a table of contents to every note |
+| `social` | `[]` | Small icons after the feed link in the footer: `{ name, url, icon }`. `icon` is `github`, `x`, `mastodon`, `bluesky`, `youtube`, `instagram`, `threads` or `mail`; anything else shows a link icon. The links carry `rel="me"` |
 
 Colors for both schemes, the column width and the dot patterns are custom properties at the top of [`static/void.css`](https://github.com/1eedaegon/zola-theme-void/blob/main/static/void.css). To change them, copy the file to `static/void.css` in your site.
 

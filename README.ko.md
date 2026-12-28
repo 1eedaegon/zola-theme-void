@@ -124,6 +124,7 @@ front matter의 `[[extra.references]]`는 선택 사항입니다.
 | `search_page` | `""` | 검색 페이지 경로(예: `"search.md"`). 지정하면 홈에 검색창이 생기고 그 페이지로 검색어를 보냅니다 |
 | `home_limit` | `0` | 홈에 보여 줄 노트 수. 나머지는 섹션 페이지 링크로 대신합니다. `0`이면 전부 보여 줍니다 |
 | `toc` | `false` | `true`면 모든 노트에 목차를 넣습니다 |
+| `social` | `[]` | 푸터의 피드 링크 오른쪽에 붙는 작은 아이콘: `{ name, url, icon }`. `icon`은 `github`, `x`, `mastodon`, `bluesky`, `youtube`, `instagram`, `threads`, `mail` 중 하나이고, 그 밖에는 링크 아이콘이 나옵니다. 링크에는 `rel="me"`가 붙습니다 |
 
 두 화면의 색, 본문 너비, 점 무늬는 [`static/void.css`](https://github.com/1eedaegon/zola-theme-void/blob/main/static/void.css) 맨 위의 사용자 정의 속성입니다. 바꾸려면 이 파일을 사이트의 `static/void.css`로 복사해 수정하세요.
 

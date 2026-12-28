@@ -58,4 +58,11 @@ image = ""
 # The homepage shows the six latest notes, and the section lists them all, six at a time
 home_limit = 6
 search_page = "search.md"
+# Small icons after the feed link in the footer: github, x, mastodon, bluesky, youtube, instagram,
+# threads, mail, or any other name for a plain link icon
+social = [
+    { name = "GitHub", url = "https://github.com/1eedaegon/zola-theme-void" },
+    { name = "Mail", url = "mailto:hello@example.org", icon = "mail" },
+    { name = "Elsewhere", url = "https://example.org" },
+]
 toc = false

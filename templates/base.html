@@ -153,9 +153,12 @@
     {%- block content %}{% endblock content %}
   </main>
   <footer>
-    {%- if config.generate_feeds %}
-    <a href="{{ get_url(path=config.feed_filenames | first, lang=lang, trailing_slash=false) | safe }}">{{ word.feed }}</a>
-    {%- endif %}
+    <p class="links">
+      {%- if config.generate_feeds %}
+      <a href="{{ get_url(path=config.feed_filenames | first, lang=lang, trailing_slash=false) | safe }}">{{ word.feed }}</a>
+      {%- endif %}
+      {%- include "partials/social.html" %}
+    </p>
   </footer>
   <script>
     (() => {
