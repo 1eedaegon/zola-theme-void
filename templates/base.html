@@ -121,6 +121,15 @@
   {%- endfor %}
   {%- endif %}
   <link rel="stylesheet" href="{{ get_url(path="void.css", trailing_slash=false, cachebust=true) | safe }}">
+  {#- The stylesheets of math, only on the pages that hold some: MathML (math-core, typml) and
+      KaTeX's HTML (katex-rs), whose stylesheet brings its fonts #}
+  {%- set body = subject?.content or "" %}
+  {%- if body is containing(pat="<math") %}
+  <link rel="stylesheet" href="{{ get_url(path="math.css", trailing_slash=false, cachebust=true) | safe }}">
+  {%- endif %}
+  {%- if body is containing(pat='class="katex"') %}
+  <link rel="stylesheet" href="{{ get_url(path="katex/katex.min.css", trailing_slash=false, cachebust=true) | safe }}">
+  {%- endif %}
   {%- block head %}{% endblock head %}
 </head>
 <body>

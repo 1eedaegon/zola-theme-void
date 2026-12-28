@@ -1,6 +1,6 @@
 # void
 
-A Zola theme for notes. It has a dark and a light color scheme, series, tags, automatic references and related notes, search, and English and Korean interface text. Pages load no external script and no web font.
+A Zola theme for notes. It has a dark and a light color scheme, series, tags, automatic references and related notes, search, and English and Korean interface text. Pages load no external script, and no web font unless they hold KaTeX math.
 
 [Demo](https://1eedaegon.github.io/zola-theme-void/) · [Starter template](https://github.com/1eedaegon/zola-void-starter) · [Install](https://github.com/1eedaegon/zola-theme-void#install) · [Write a note](https://github.com/1eedaegon/zola-theme-void#write-a-note) · [Configure](https://github.com/1eedaegon/zola-theme-void#configure) · [Optional features](https://github.com/1eedaegon/zola-theme-void#optional-features) · [한국어](https://github.com/1eedaegon/zola-theme-void/blob/main/README.ko.md)
 
@@ -98,7 +98,7 @@ Notes of the same series are excluded because the series list already shows them
 
 ### Figures
 
-An image or a block of MathML alone in its paragraph is drawn on a dot grid.
+An image or a block of math alone in its paragraph is drawn on a dot grid. The theme styles the math that Zola, or a Zola fork, writes when the site is built: MathML (from math-core or typml) and KaTeX's HTML (from katex-rs). A page that holds some loads `math.css`, or KaTeX's stylesheet and fonts (KaTeX 0.19.1, woff2), and the other pages load neither.
 
 ```html
 <math display="block"><msup><mi>e</mi><mrow><mi>i</mi><mi>π</mi></mrow></msup><mo>+</mo><mn>1</mn><mo>=</mo><mn>0</mn></math>
@@ -204,7 +204,7 @@ Not tested: other browsers, phones, screen readers.
 
 Known limits:
 
-- Math is MathML rendered by the browser with the system math font, so its appearance varies by device.
+- MathML is drawn by the browser with the system math font, so its appearance varies by device. KaTeX's HTML looks the same everywhere, at the cost of its fonts.
 - Zola 0.23.6 does not convert LaTeX or Typst to MathML. Write MathML or generate it with another tool, as the [math note of the demo](https://1eedaegon.github.io/zola-theme-void/posts/math/) does.
 - Typst code blocks are highlighted differently by the two Zola versions. The demo leaves its one Typst block unhighlighted.
 

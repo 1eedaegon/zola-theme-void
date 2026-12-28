@@ -610,6 +610,7 @@ article > time + small {
 /* A figure or an equation on its own is laid on a field */
 
 .prose p:has(> math[display="block"]:only-child),
+.prose p:has(> .katex-display:only-child),
 .prose p:has(> img:only-child) {
   position: relative;
   margin: 2em 0;
@@ -619,7 +620,9 @@ article > time + small {
 }
 
 .prose p:has(> math[display="block"]:only-child)::before,
+.prose p:has(> .katex-display:only-child)::before,
 .prose p:has(> math[display="block"]:only-child)::after,
+.prose p:has(> .katex-display:only-child)::after,
 .prose p:has(> img:only-child)::before,
 .prose p:has(> img:only-child)::after {
   content: "";
@@ -630,6 +633,7 @@ article > time + small {
 }
 
 .prose p:has(> math[display="block"]:only-child)::before,
+.prose p:has(> .katex-display:only-child)::before,
 .prose p:has(> img:only-child)::before {
   top: 0;
   left: 0;
@@ -637,74 +641,26 @@ article > time + small {
 }
 
 .prose p:has(> math[display="block"]:only-child)::after,
+.prose p:has(> .katex-display:only-child)::after,
 .prose p:has(> img:only-child)::after {
   right: 0;
   bottom: 0;
   border-width: 0 1px 1px 0;
 }
 
-/* Math is MathML, drawn by the browser with the math font of the system */
+/* Math has stylesheets of its own, loaded only by the pages that hold some: math.css for MathML
+   (math-core, typml), katex/katex.min.css for KaTeX's HTML (katex-rs). A block of KaTeX scrolls
+   sideways like a block of MathML when it is wider than the column. */
 
-math {
+.katex {
   color: var(--ink);
-  font-size: 1.06em;
 }
 
-math[display="block"] {
+.katex-display {
   margin: 0;
   overflow-x: auto;
   overflow-y: hidden;
   padding-block: 2px;
-}
-
-/* What follows is adapted from the stylesheet of Typst's HTML export (Apache-2.0), keeping the
-   rules that are scoped by a class: they lay out the aligned and multi-line equations written
-   by Typst, and leave the MathML of other sources alone. */
-
-mtable.right-align mtd,
-mtable mtd.right-align,
-mtable.left-align mtd.right-align,
-mtable.aligned mtd:nth-child(odd) {
-  justify-items: end;
-  text-align: right;
-}
-
-mtable.cases mtd,
-mtable.left-align mtd,
-mtable mtd.left-align,
-mtable.aligned mtd:nth-child(even),
-math:is(:not([display])) > mtable.multiline-equation mtd {
-  justify-items: start;
-  text-align: left;
-}
-
-mtable.cases mtd,
-mtable.aligned mtd,
-mtable mtd.flushed,
-mtable mtd.left-flush {
-  padding-left: 0;
-}
-
-mtable.cases mtd,
-mtable.aligned mtd,
-mtable mtd.flushed,
-mtable mtd.right-flush {
-  padding-right: 0;
-}
-
-mtable.multiline-equation {
-  math-style: inherit;
-}
-
-mtable.multiline-equation mtd {
-  math-depth: inherit;
-  math-style: inherit;
-  math-shift: inherit;
-  padding: 0;
-}
-
-math > mtable.multiline-equation mtr:not(:last-child) mtd {
-  padding-bottom: 0.5em;
 }
 
 /* Small screens */
@@ -731,6 +687,8 @@ math > mtable.multiline-equation mtr:not(:last-child) mtd {
 
   .field,
   .prose p:has(> math[display="block"]:only-child),
+  .prose p:has(> .katex-display:only-child),
+.prose p:has(> .katex-display:only-child),
   .prose p:has(> img:only-child) {
     padding: 18px 12px;
   }

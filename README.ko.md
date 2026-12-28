@@ -1,6 +1,6 @@
 # void
 
-노트용 Zola 테마입니다. 다크·라이트 화면, 시리즈, 태그, 자동 참고문헌과 관련 노트, 검색을 지원하고, 화면 문구는 영어와 한국어로 제공합니다. 외부 스크립트와 웹폰트를 불러오지 않습니다.
+노트용 Zola 테마입니다. 다크·라이트 화면, 시리즈, 태그, 자동 참고문헌과 관련 노트, 검색을 지원하고, 화면 문구는 영어와 한국어로 제공합니다. 외부 스크립트를 불러오지 않고, KaTeX 수식이 있는 페이지 말고는 웹폰트도 불러오지 않습니다.
 
 기본 언어는 영어입니다. 이 문서는 [영어 README](https://github.com/1eedaegon/zola-theme-void/blob/main/README.md)와 같은 내용입니다.
 
@@ -100,7 +100,7 @@ front matter의 `[[extra.references]]`는 선택 사항입니다.
 
 ### 그림과 수식
 
-문단에 그림이나 MathML 블록만 있으면 점 격자 위에 표시됩니다.
+문단에 그림이나 수식 블록만 있으면 점 격자 위에 표시됩니다. 테마는 Zola(또는 Zola 포크)가 빌드할 때 만든 수식을 꾸밉니다. MathML(math-core, typml)과 KaTeX의 HTML(katex-rs)입니다. 수식이 있는 페이지만 `math.css`, 또는 KaTeX 스타일시트와 폰트(KaTeX 0.19.1, woff2)를 불러오고, 나머지 페이지는 둘 다 불러오지 않습니다.
 
 ```html
 <math display="block"><msup><mi>e</mi><mrow><mi>i</mi><mi>π</mi></mrow></msup><mo>+</mo><mn>1</mn><mo>=</mo><mn>0</mn></math>
@@ -236,7 +236,7 @@ nav = [
 
 알려진 제약:
 
-- 수식은 브라우저가 시스템 수식 글꼴로 MathML을 그리므로 기기에 따라 모양이 다릅니다.
+- MathML은 브라우저가 시스템 수식 글꼴로 그리므로 기기에 따라 모양이 다릅니다. KaTeX의 HTML은 어디서나 같게 보이는 대신 폰트를 받습니다.
 - Zola 0.23.6은 LaTeX이나 Typst를 MathML로 변환하지 않습니다. MathML을 직접 쓰거나 다른 도구로 만들어야 합니다.
 - Typst 코드 블록은 두 Zola 버전이 다르게 색칠합니다. 데모의 Typst 블록 하나는 색을 입히지 않았습니다.
 
