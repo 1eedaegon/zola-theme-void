@@ -1,0 +1,337 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <title>void - zola</title>
+    <subtitle>A Zola theme for notes, drawn with dots.</subtitle>
+    <link rel="self" type="application/atom+xml" href="https://1eedaegon.github.io/zola-theme-void/tags/zola/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://1eedaegon.github.io/zola-theme-void"/>
+    <generator uri="https://www.getzola.org/">Zola</generator>
+    <updated>2026-10-17T00:00:00+00:00</updated>
+    <id>https://1eedaegon.github.io/zola-theme-void/tags/zola/atom.xml</id>
+    <entry xml:lang="en">
+        <title>From a folder to a site</title>
+        <published>2026-10-17T00:00:00+00:00</published>
+        <updated>2026-10-17T00:00:00+00:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://1eedaegon.github.io/zola-theme-void/posts/zola-publish/"/>
+        <id>https://1eedaegon.github.io/zola-theme-void/posts/zola-publish/</id>
+        
+        <content type="html" xml:base="https://1eedaegon.github.io/zola-theme-void/posts/zola-publish/">&lt;p&gt;Zola is one program with four commands.&lt;/p&gt;
+&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;command&lt;/th&gt;&lt;th&gt;what it does&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;zola init&lt;/code&gt;&lt;/td&gt;&lt;td&gt;asks a few questions and creates the folders of a new site&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;zola serve&lt;/code&gt;&lt;/td&gt;&lt;td&gt;builds the site, serves it on this machine and rebuilds when a file changes&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;zola build&lt;/code&gt;&lt;/td&gt;&lt;td&gt;writes the site in &lt;code&gt;public&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;zola check&lt;/code&gt;&lt;/td&gt;&lt;td&gt;builds without writing, and fetches the links that leave the site&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;&lt;/table&gt;
+&lt;h2 id=&quot;while-writing&quot;&gt;While writing&lt;a class=&quot;zola-anchor&quot; href=&quot;#while-writing&quot; aria-label=&quot;while-writing&quot;&gt;&lt;/a&gt;&lt;/h2&gt;
+&lt;pre class=&quot;giallo&quot; style=&quot;color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: light-dark(#6F42C1, #B392F0);&quot;&gt;zola&lt;/span&gt;&lt;span style=&quot;color: light-dark(#032F62, #9ECBFF);&quot;&gt; serve&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: light-dark(#6F42C1, #B392F0);&quot;&gt;zola&lt;/span&gt;&lt;span style=&quot;color: light-dark(#032F62, #9ECBFF);&quot;&gt; serve&lt;/span&gt;&lt;span style=&quot;color: light-dark(#005CC5, #79B8FF);&quot;&gt; -&lt;/span&gt;&lt;span style=&quot;color: light-dark(#005CC5, #79B8FF);&quot;&gt;-drafts&lt;/span&gt;&lt;span style=&quot;color: light-dark(#005CC5, #79B8FF);&quot;&gt; -&lt;/span&gt;&lt;span style=&quot;color: light-dark(#005CC5, #79B8FF);&quot;&gt;-open&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;The site is at &lt;code&gt;http://127.0.0.1:1111&lt;/code&gt;. Every address in it points to this machine, whatever
+&lt;code&gt;base_url&lt;/code&gt; says, and the page reloads when a file is saved. A mistake in a template or a broken
+link shows in the terminal, and the last good page stays up.&lt;/p&gt;
+&lt;h2 id=&quot;the-build&quot;&gt;The build&lt;a class=&quot;zola-anchor&quot; href=&quot;#the-build&quot; aria-label=&quot;the-build&quot;&gt;&lt;/a&gt;&lt;/h2&gt;
+&lt;pre class=&quot;giallo&quot; style=&quot;color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: light-dark(#6F42C1, #B392F0);&quot;&gt;zola&lt;/span&gt;&lt;span style=&quot;color: light-dark(#032F62, #9ECBFF);&quot;&gt; build&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;&lt;code&gt;public&lt;/code&gt; then holds everything the site is. For the site you are reading:&lt;/p&gt;
+&lt;pre class=&quot;giallo&quot; style=&quot;color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;public/&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;├── index.html              the homepage&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;├── posts/…                 a folder for each note, with its files&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;├── tags/… series/…         the taxonomies&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;├── ko/…                    the same, in Korean&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;├── 404.html&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;├── atom.xml                the feed&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;├── sitemap.xml&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;├── robots.txt&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;├── search_index.en.json    the index of the search page&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;├── processed_images/…      the pictures that were resized&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;└── void.css                the files of `static`, as they are&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Some of these are written only when asked for, and some unless told not to.&lt;/p&gt;
+&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;file&lt;/th&gt;&lt;th&gt;setting&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;atom.xml&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;generate_feeds = true&lt;/code&gt;. &lt;code&gt;feed_limit&lt;/code&gt; keeps the feed to the latest notes&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;search_index.en.json&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;build_search_index = true&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;sitemap.xml&lt;/code&gt;&lt;/td&gt;&lt;td&gt;written unless &lt;code&gt;generate_sitemap = false&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;robots.txt&lt;/code&gt;&lt;/td&gt;&lt;td&gt;written unless &lt;code&gt;generate_robots_txt = false&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;&lt;/table&gt;
+&lt;p&gt;Every address in the build starts with &lt;code&gt;base_url&lt;/code&gt;. To build the same site for another address,
+a preview for instance, give it on the command line.&lt;/p&gt;
+&lt;pre class=&quot;giallo&quot; style=&quot;color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: light-dark(#6F42C1, #B392F0);&quot;&gt;zola&lt;/span&gt;&lt;span style=&quot;color: light-dark(#032F62, #9ECBFF);&quot;&gt; build&lt;/span&gt;&lt;span style=&quot;color: light-dark(#005CC5, #79B8FF);&quot;&gt; -&lt;/span&gt;&lt;span style=&quot;color: light-dark(#005CC5, #79B8FF);&quot;&gt;-base-url&lt;/span&gt;&lt;span style=&quot;color: light-dark(#032F62, #9ECBFF);&quot;&gt; https://preview.example.org&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: light-dark(#6F42C1, #B392F0);&quot;&gt;zola&lt;/span&gt;&lt;span style=&quot;color: light-dark(#032F62, #9ECBFF);&quot;&gt; build&lt;/span&gt;&lt;span style=&quot;color: light-dark(#005CC5, #79B8FF);&quot;&gt; -&lt;/span&gt;&lt;span style=&quot;color: light-dark(#005CC5, #79B8FF);&quot;&gt;-output-dir&lt;/span&gt;&lt;span style=&quot;color: light-dark(#032F62, #9ECBFF);&quot;&gt; /var/www/site&lt;/span&gt;&lt;span style=&quot;color: light-dark(#005CC5, #79B8FF);&quot;&gt; -&lt;/span&gt;&lt;span style=&quot;color: light-dark(#005CC5, #79B8FF);&quot;&gt;-force&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: light-dark(#6F42C1, #B392F0);&quot;&gt;zola&lt;/span&gt;&lt;span style=&quot;color: light-dark(#032F62, #9ECBFF);&quot;&gt; build&lt;/span&gt;&lt;span style=&quot;color: light-dark(#005CC5, #79B8FF);&quot;&gt; -&lt;/span&gt;&lt;span style=&quot;color: light-dark(#005CC5, #79B8FF);&quot;&gt;-minify&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&quot;a-host&quot;&gt;A host&lt;a class=&quot;zola-anchor&quot; href=&quot;#a-host&quot; aria-label=&quot;a-host&quot;&gt;&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;&lt;code&gt;public&lt;/code&gt; is plain files. Any host of static files will do, and nothing has to run on it. What
+remains is to copy the folder there.&lt;/p&gt;
+&lt;p&gt;The site you are reading is built on a laptop and pushed to a branch that GitHub Pages serves.
+&lt;a rel=&quot;external&quot; href=&quot;https://github.com/1eedaegon/zola-theme-void/blob/main/scripts/deploy-demo.sh&quot;&gt;The script&lt;/a&gt;
+is thirty lines: build, commit &lt;code&gt;public&lt;/code&gt;, push.&lt;/p&gt;
+&lt;p&gt;Building on the host works as well. It needs Zola there, at a version you choose, and it means
+the site you checked on your machine is not exactly the one that gets published.&lt;/p&gt;
+&lt;p&gt;This was the last note on Zola. For the theme itself, start at
+&lt;a href=&quot;https://1eedaegon.github.io/zola-theme-void/posts/install/&quot;&gt;Install void&lt;/a&gt;.&lt;/p&gt;
+</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>A note is a template</title>
+        <published>2026-10-16T00:00:00+00:00</published>
+        <updated>2026-10-16T00:00:00+00:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://1eedaegon.github.io/zola-theme-void/posts/zola-templates/"/>
+        <id>https://1eedaegon.github.io/zola-theme-void/posts/zola-templates/</id>
+        
+        <content type="html" xml:base="https://1eedaegon.github.io/zola-theme-void/posts/zola-templates/">&lt;p&gt;Since version 0.23, Zola runs each Markdown file through its template engine, Tera, before
+reading it as Markdown. What is between two pairs of braces is computed, and the result is put
+in the text.&lt;/p&gt;
+&lt;h2 id=&quot;reading-the-site&quot;&gt;Reading the site&lt;a class=&quot;zola-anchor&quot; href=&quot;#reading-the-site&quot; aria-label=&quot;reading-the-site&quot;&gt;&lt;/a&gt;&lt;/h2&gt;
+&lt;pre class=&quot;giallo&quot; style=&quot;color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;This site is called {{ config.title }}, and this page is written in `{{ lang }}`.&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;This site is called void, and this page is written in &lt;code&gt;en&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;The functions of Zola work too. &lt;code&gt;get_url&lt;/code&gt; gives the address of a page or of a file, in the
+language asked for.&lt;/p&gt;
+&lt;pre class=&quot;giallo&quot; style=&quot;color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;[the notes]({{ get_url(path=&amp;quot;@/posts/_index.md&amp;quot;) }})&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Here are &lt;a rel=&quot;external&quot; href=&quot;https://1eedaegon.github.io/zola-theme-void/posts/&quot;&gt;the notes&lt;/a&gt;.&lt;/p&gt;
+&lt;h2 id=&quot;loading-a-file&quot;&gt;Loading a file&lt;a class=&quot;zola-anchor&quot; href=&quot;#loading-a-file&quot; aria-label=&quot;loading-a-file&quot;&gt;&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;&lt;code&gt;load_data&lt;/code&gt; reads a TOML, JSON, YAML, CSV or BibTeX file and hands its content over. The line
+below reads the &lt;code&gt;theme.toml&lt;/code&gt; of this theme, so it cannot go out of date.&lt;/p&gt;
+&lt;pre class=&quot;giallo&quot; style=&quot;color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;{% set theme = load_data(path=&amp;quot;theme.toml&amp;quot;) %}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;void needs Zola {{ theme.min_version }} or later.&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;void needs Zola 0.23.0 or later.&lt;/p&gt;
+&lt;h2 id=&quot;resizing-a-picture&quot;&gt;Resizing a picture&lt;a class=&quot;zola-anchor&quot; href=&quot;#resizing-a-picture&quot; aria-label=&quot;resizing-a-picture&quot;&gt;&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;&lt;code&gt;resize_image&lt;/code&gt; makes a smaller copy of a picture when the site is built, and returns its address
+and its size. The original stays as it is.&lt;/p&gt;
+&lt;pre class=&quot;giallo&quot; style=&quot;color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;{% set small = resize_image(path=&amp;quot;screenshot.png&amp;quot;, width=640, op=&amp;quot;fit_width&amp;quot;) %}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;![The homepage of void]({{ small.url }})&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;&lt;img src=&quot;https://1eedaegon.github.io/zola-theme-void/processed_images/screenshot.efa041b403f9dc8b.png&quot; alt=&quot;The homepage of void&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;The picture above is 640 pixels wide, made from one of 2000.
+Zola keeps the copies in &lt;code&gt;static/processed_images&lt;/code&gt;, named after what was asked, and makes each
+of them once.&lt;/p&gt;
+&lt;h2 id=&quot;when-braces-are-only-braces&quot;&gt;When braces are only braces&lt;a class=&quot;zola-anchor&quot; href=&quot;#when-braces-are-only-braces&quot; aria-label=&quot;when-braces-are-only-braces&quot;&gt;&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;The price is that braces now mean something. A page that shows template code, or math full of
+braces, fails to build. There are two ways out.&lt;/p&gt;
+&lt;p&gt;Wrap the lines in a raw block, as every example of this note is in its source:&lt;/p&gt;
+&lt;pre class=&quot;giallo&quot; style=&quot;color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;{% raw %}{{ config.title }}{% endraw %}&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Or turn templating off for the files that do not need it, in &lt;code&gt;config.toml&lt;/code&gt;:&lt;/p&gt;
+&lt;pre class=&quot;giallo&quot; style=&quot;color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);&quot; &gt;&lt;code data-lang=&quot;toml&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;skip_content_templating&lt;/span&gt;&lt;span&gt; =&lt;/span&gt;&lt;span&gt; [&lt;/span&gt;&lt;span style=&quot;color: light-dark(#032F62, #9ECBFF);&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span style=&quot;color: light-dark(#032F62, #9ECBFF);&quot;&gt;posts/math/**/*.md&lt;/span&gt;&lt;span style=&quot;color: light-dark(#032F62, #9ECBFF);&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span&gt;]&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;blockquote class=&quot;markdown-alert-note&quot;&gt;
+&lt;p&gt;What depends on the whole site is not there yet when a page is computed. The content of
+other pages, the table of contents and the links between pages are empty at that point.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;The last note is about &lt;a href=&quot;https://1eedaegon.github.io/zola-theme-void/posts/zola-publish/&quot;&gt;getting the site out&lt;/a&gt;.&lt;/p&gt;
+</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>Code, line by line</title>
+        <published>2026-10-15T00:00:00+00:00</published>
+        <updated>2026-10-15T00:00:00+00:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://1eedaegon.github.io/zola-theme-void/posts/zola-code/"/>
+        <id>https://1eedaegon.github.io/zola-theme-void/posts/zola-code/</id>
+        
+        <content type="html" xml:base="https://1eedaegon.github.io/zola-theme-void/posts/zola-code/">&lt;p&gt;A code block names its language after the three backticks. Zola reads more than the language
+there: options follow it, separated by commas.&lt;/p&gt;
+&lt;p&gt;Colours come from the site. Without &lt;code&gt;[markdown.highlighting]&lt;/code&gt; in &lt;code&gt;config.toml&lt;/code&gt; the blocks below
+would be plain. &lt;a href=&quot;https://1eedaegon.github.io/zola-theme-void/posts/blocks/&quot;&gt;Code, alerts and contents&lt;/a&gt; shows how to turn it on.&lt;/p&gt;
+&lt;h2 id=&quot;numbered-lines&quot;&gt;Numbered lines&lt;a class=&quot;zola-anchor&quot; href=&quot;#numbered-lines&quot; aria-label=&quot;numbered-lines&quot;&gt;&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;&lt;code&gt;linenos&lt;/code&gt; numbers the lines. &lt;code&gt;linenostart&lt;/code&gt; says where the count begins, for an excerpt.&lt;/p&gt;
+&lt;pre class=&quot;giallo&quot; style=&quot;color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);&quot; &gt;&lt;code data-lang=&quot;markdown&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;```&lt;/span&gt;&lt;span&gt;rust&lt;/span&gt;&lt;span&gt;,linenos,linenostart=20&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;pre class=&quot;giallo&quot; style=&quot;color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);&quot; &gt;&lt;code data-lang=&quot;rust&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span aria-hidden=&quot;true&quot; class=&quot;giallo-ln&quot; style=&quot;color: light-dark(#1B1F234D, #444D56);&quot;&gt;20&lt;/span&gt;&lt;span style=&quot;color: light-dark(#D73A49, #F97583);&quot;&gt;impl&lt;/span&gt;&lt;span style=&quot;color: light-dark(#6F42C1, #B392F0);&quot;&gt; GCounter&lt;/span&gt;&lt;span&gt; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span aria-hidden=&quot;true&quot; class=&quot;giallo-ln&quot; style=&quot;color: light-dark(#1B1F234D, #444D56);&quot;&gt;21&lt;/span&gt;&lt;span style=&quot;color: light-dark(#D73A49, #F97583);&quot;&gt;    fn&lt;/span&gt;&lt;span style=&quot;color: light-dark(#6F42C1, #B392F0);&quot;&gt; merge&lt;/span&gt;&lt;span&gt;(&lt;/span&gt;&lt;span style=&quot;color: light-dark(#D73A49, #F97583);&quot;&gt;&amp;amp;&lt;/span&gt;&lt;span style=&quot;color: light-dark(#D73A49, #F97583);&quot;&gt;mut&lt;/span&gt;&lt;span style=&quot;color: light-dark(#005CC5, #79B8FF);&quot;&gt; self&lt;/span&gt;&lt;span&gt;,&lt;/span&gt;&lt;span&gt; other&lt;/span&gt;&lt;span style=&quot;color: light-dark(#D73A49, #F97583);&quot;&gt;:&lt;/span&gt;&lt;span style=&quot;color: light-dark(#D73A49, #F97583);&quot;&gt; &amp;amp;&lt;/span&gt;&lt;span style=&quot;color: light-dark(#6F42C1, #B392F0);&quot;&gt;GCounter&lt;/span&gt;&lt;span&gt;)&lt;/span&gt;&lt;span&gt; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span aria-hidden=&quot;true&quot; class=&quot;giallo-ln&quot; style=&quot;color: light-dark(#1B1F234D, #444D56);&quot;&gt;22&lt;/span&gt;&lt;span style=&quot;color: light-dark(#D73A49, #F97583);&quot;&gt;        for&lt;/span&gt;&lt;span&gt; (&lt;/span&gt;&lt;span&gt;mine&lt;/span&gt;&lt;span&gt;,&lt;/span&gt;&lt;span&gt; theirs&lt;/span&gt;&lt;span&gt;)&lt;/span&gt;&lt;span style=&quot;color: light-dark(#D73A49, #F97583);&quot;&gt; in&lt;/span&gt;&lt;span style=&quot;color: light-dark(#005CC5, #79B8FF);&quot;&gt; self&lt;/span&gt;&lt;span style=&quot;color: light-dark(#D73A49, #F97583);&quot;&gt;.&lt;/span&gt;&lt;span&gt;slots&lt;/span&gt;&lt;span style=&quot;color: light-dark(#D73A49, #F97583);&quot;&gt;.&lt;/span&gt;&lt;span style=&quot;color: light-dark(#6F42C1, #B392F0);&quot;&gt;iter_mut&lt;/span&gt;&lt;span&gt;(&lt;/span&gt;&lt;span&gt;)&lt;/span&gt;&lt;span style=&quot;color: light-dark(#D73A49, #F97583);&quot;&gt;.&lt;/span&gt;&lt;span style=&quot;color: light-dark(#6F42C1, #B392F0);&quot;&gt;zip&lt;/span&gt;&lt;span&gt;(&lt;/span&gt;&lt;span style=&quot;color: light-dark(#D73A49, #F97583);&quot;&gt;&amp;amp;&lt;/span&gt;&lt;span&gt;other&lt;/span&gt;&lt;span style=&quot;color: light-dark(#D73A49, #F97583);&quot;&gt;.&lt;/span&gt;&lt;span&gt;slots&lt;/span&gt;&lt;span&gt;)&lt;/span&gt;&lt;span&gt; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span aria-hidden=&quot;true&quot; class=&quot;giallo-ln&quot; style=&quot;color: light-dark(#1B1F234D, #444D56);&quot;&gt;23&lt;/span&gt;&lt;span style=&quot;color: light-dark(#D73A49, #F97583);&quot;&gt;            *&lt;/span&gt;&lt;span&gt;mine&lt;/span&gt;&lt;span style=&quot;color: light-dark(#D73A49, #F97583);&quot;&gt; =&lt;/span&gt;&lt;span&gt; (&lt;/span&gt;&lt;span style=&quot;color: light-dark(#D73A49, #F97583);&quot;&gt;*&lt;/span&gt;&lt;span&gt;mine&lt;/span&gt;&lt;span&gt;)&lt;/span&gt;&lt;span style=&quot;color: light-dark(#D73A49, #F97583);&quot;&gt;.&lt;/span&gt;&lt;span style=&quot;color: light-dark(#6F42C1, #B392F0);&quot;&gt;max&lt;/span&gt;&lt;span&gt;(&lt;/span&gt;&lt;span style=&quot;color: light-dark(#D73A49, #F97583);&quot;&gt;*&lt;/span&gt;&lt;span&gt;theirs&lt;/span&gt;&lt;span&gt;)&lt;/span&gt;&lt;span&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span aria-hidden=&quot;true&quot; class=&quot;giallo-ln&quot; style=&quot;color: light-dark(#1B1F234D, #444D56);&quot;&gt;24&lt;/span&gt;&lt;span&gt;        }&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span aria-hidden=&quot;true&quot; class=&quot;giallo-ln&quot; style=&quot;color: light-dark(#1B1F234D, #444D56);&quot;&gt;25&lt;/span&gt;&lt;span&gt;    }&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span aria-hidden=&quot;true&quot; class=&quot;giallo-ln&quot; style=&quot;color: light-dark(#1B1F234D, #444D56);&quot;&gt;26&lt;/span&gt;&lt;span&gt;}&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&quot;marked-lines&quot;&gt;Marked lines&lt;a class=&quot;zola-anchor&quot; href=&quot;#marked-lines&quot; aria-label=&quot;marked-lines&quot;&gt;&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;&lt;code&gt;hl_lines&lt;/code&gt; marks lines: single ones and ranges, separated by spaces. The lines are counted from
+the first of the block, whatever &lt;code&gt;linenostart&lt;/code&gt; says.&lt;/p&gt;
+&lt;pre class=&quot;giallo&quot; style=&quot;color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);&quot; &gt;&lt;code data-lang=&quot;markdown&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;```&lt;/span&gt;&lt;span&gt;rust&lt;/span&gt;&lt;span&gt;,hl_lines=3-5&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;pre class=&quot;giallo&quot; style=&quot;color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);&quot; &gt;&lt;code data-lang=&quot;rust&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: light-dark(#D73A49, #F97583);&quot;&gt;impl&lt;/span&gt;&lt;span style=&quot;color: light-dark(#6F42C1, #B392F0);&quot;&gt; GCounter&lt;/span&gt;&lt;span&gt; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: light-dark(#D73A49, #F97583);&quot;&gt;    fn&lt;/span&gt;&lt;span style=&quot;color: light-dark(#6F42C1, #B392F0);&quot;&gt; merge&lt;/span&gt;&lt;span&gt;(&lt;/span&gt;&lt;span style=&quot;color: light-dark(#D73A49, #F97583);&quot;&gt;&amp;amp;&lt;/span&gt;&lt;span style=&quot;color: light-dark(#D73A49, #F97583);&quot;&gt;mut&lt;/span&gt;&lt;span style=&quot;color: light-dark(#005CC5, #79B8FF);&quot;&gt; self&lt;/span&gt;&lt;span&gt;,&lt;/span&gt;&lt;span&gt; other&lt;/span&gt;&lt;span style=&quot;color: light-dark(#D73A49, #F97583);&quot;&gt;:&lt;/span&gt;&lt;span style=&quot;color: light-dark(#D73A49, #F97583);&quot;&gt; &amp;amp;&lt;/span&gt;&lt;span style=&quot;color: light-dark(#6F42C1, #B392F0);&quot;&gt;GCounter&lt;/span&gt;&lt;span&gt;)&lt;/span&gt;&lt;span&gt; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot; style=&quot;background-color: light-dark(#F6F8FA, #2B3036);&quot;&gt;&lt;span style=&quot;color: light-dark(#D73A49, #F97583);&quot;&gt;        for&lt;/span&gt;&lt;span&gt; (&lt;/span&gt;&lt;span&gt;mine&lt;/span&gt;&lt;span&gt;,&lt;/span&gt;&lt;span&gt; theirs&lt;/span&gt;&lt;span&gt;)&lt;/span&gt;&lt;span style=&quot;color: light-dark(#D73A49, #F97583);&quot;&gt; in&lt;/span&gt;&lt;span style=&quot;color: light-dark(#005CC5, #79B8FF);&quot;&gt; self&lt;/span&gt;&lt;span style=&quot;color: light-dark(#D73A49, #F97583);&quot;&gt;.&lt;/span&gt;&lt;span&gt;slots&lt;/span&gt;&lt;span style=&quot;color: light-dark(#D73A49, #F97583);&quot;&gt;.&lt;/span&gt;&lt;span style=&quot;color: light-dark(#6F42C1, #B392F0);&quot;&gt;iter_mut&lt;/span&gt;&lt;span&gt;(&lt;/span&gt;&lt;span&gt;)&lt;/span&gt;&lt;span style=&quot;color: light-dark(#D73A49, #F97583);&quot;&gt;.&lt;/span&gt;&lt;span style=&quot;color: light-dark(#6F42C1, #B392F0);&quot;&gt;zip&lt;/span&gt;&lt;span&gt;(&lt;/span&gt;&lt;span style=&quot;color: light-dark(#D73A49, #F97583);&quot;&gt;&amp;amp;&lt;/span&gt;&lt;span&gt;other&lt;/span&gt;&lt;span style=&quot;color: light-dark(#D73A49, #F97583);&quot;&gt;.&lt;/span&gt;&lt;span&gt;slots&lt;/span&gt;&lt;span&gt;)&lt;/span&gt;&lt;span&gt; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot; style=&quot;background-color: light-dark(#F6F8FA, #2B3036);&quot;&gt;&lt;span style=&quot;color: light-dark(#D73A49, #F97583);&quot;&gt;            *&lt;/span&gt;&lt;span&gt;mine&lt;/span&gt;&lt;span style=&quot;color: light-dark(#D73A49, #F97583);&quot;&gt; =&lt;/span&gt;&lt;span&gt; (&lt;/span&gt;&lt;span style=&quot;color: light-dark(#D73A49, #F97583);&quot;&gt;*&lt;/span&gt;&lt;span&gt;mine&lt;/span&gt;&lt;span&gt;)&lt;/span&gt;&lt;span style=&quot;color: light-dark(#D73A49, #F97583);&quot;&gt;.&lt;/span&gt;&lt;span style=&quot;color: light-dark(#6F42C1, #B392F0);&quot;&gt;max&lt;/span&gt;&lt;span&gt;(&lt;/span&gt;&lt;span style=&quot;color: light-dark(#D73A49, #F97583);&quot;&gt;*&lt;/span&gt;&lt;span&gt;theirs&lt;/span&gt;&lt;span&gt;)&lt;/span&gt;&lt;span&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot; style=&quot;background-color: light-dark(#F6F8FA, #2B3036);&quot;&gt;&lt;span&gt;        }&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    }&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;}&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&quot;hidden-lines&quot;&gt;Hidden lines&lt;a class=&quot;zola-anchor&quot; href=&quot;#hidden-lines&quot; aria-label=&quot;hidden-lines&quot;&gt;&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;&lt;code&gt;hide_lines&lt;/code&gt; leaves lines out of the page. The file stays whole, and can still be compiled or
+tested as it is.&lt;/p&gt;
+&lt;pre class=&quot;giallo&quot; style=&quot;color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);&quot; &gt;&lt;code data-lang=&quot;markdown&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;```&lt;/span&gt;&lt;span&gt;rust&lt;/span&gt;&lt;span&gt;,hide_lines=1-2&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;pre class=&quot;giallo&quot; style=&quot;color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);&quot; &gt;&lt;code data-lang=&quot;rust&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: light-dark(#D73A49, #F97583);&quot;&gt;fn&lt;/span&gt;&lt;span style=&quot;color: light-dark(#6F42C1, #B392F0);&quot;&gt; merge&lt;/span&gt;&lt;span&gt;(&lt;/span&gt;&lt;span&gt;a&lt;/span&gt;&lt;span style=&quot;color: light-dark(#D73A49, #F97583);&quot;&gt;:&lt;/span&gt;&lt;span style=&quot;color: light-dark(#6F42C1, #B392F0);&quot;&gt; u64&lt;/span&gt;&lt;span&gt;,&lt;/span&gt;&lt;span&gt; b&lt;/span&gt;&lt;span style=&quot;color: light-dark(#D73A49, #F97583);&quot;&gt;:&lt;/span&gt;&lt;span style=&quot;color: light-dark(#6F42C1, #B392F0);&quot;&gt; u64&lt;/span&gt;&lt;span&gt;)&lt;/span&gt;&lt;span style=&quot;color: light-dark(#D73A49, #F97583);&quot;&gt; -&amp;gt;&lt;/span&gt;&lt;span style=&quot;color: light-dark(#6F42C1, #B392F0);&quot;&gt; u64&lt;/span&gt;&lt;span&gt; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: light-dark(#6F42C1, #B392F0);&quot;&gt;    max&lt;/span&gt;&lt;span&gt;(&lt;/span&gt;&lt;span&gt;a&lt;/span&gt;&lt;span&gt;,&lt;/span&gt;&lt;span&gt; b&lt;/span&gt;&lt;span&gt;)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;}&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&quot;a-name&quot;&gt;A name&lt;a class=&quot;zola-anchor&quot; href=&quot;#a-name&quot; aria-label=&quot;a-name&quot;&gt;&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;Anything else after the language is kept on the block as a &lt;code&gt;data-&lt;/code&gt; attribute. The theme prints
+&lt;code&gt;name&lt;/code&gt; above the code.&lt;/p&gt;
+&lt;pre class=&quot;giallo&quot; style=&quot;color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);&quot; &gt;&lt;code data-lang=&quot;markdown&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;```&lt;/span&gt;&lt;span&gt;rust&lt;/span&gt;&lt;span&gt;,name=counter.rs&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;pre class=&quot;giallo&quot; style=&quot;color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);&quot; &gt;&lt;code data-lang=&quot;rust&quot; data-name=&quot;counter.rs&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: light-dark(#D73A49, #F97583);&quot;&gt;struct&lt;/span&gt;&lt;span style=&quot;color: light-dark(#6F42C1, #B392F0);&quot;&gt; GCounter&lt;/span&gt;&lt;span&gt; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    slots&lt;/span&gt;&lt;span style=&quot;color: light-dark(#D73A49, #F97583);&quot;&gt;:&lt;/span&gt;&lt;span style=&quot;color: light-dark(#6F42C1, #B392F0);&quot;&gt; Vec&lt;/span&gt;&lt;span&gt;&amp;lt;&lt;/span&gt;&lt;span style=&quot;color: light-dark(#6F42C1, #B392F0);&quot;&gt;u64&lt;/span&gt;&lt;span&gt;&amp;gt;&lt;/span&gt;&lt;span&gt;,&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;}&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;A note can hold more than text and code: &lt;a href=&quot;https://1eedaegon.github.io/zola-theme-void/posts/zola-templates/&quot;&gt;it can compute&lt;/a&gt;.&lt;/p&gt;
+</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>Links that are checked</title>
+        <published>2026-10-14T00:00:00+00:00</published>
+        <updated>2026-10-14T00:00:00+00:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://1eedaegon.github.io/zola-theme-void/posts/zola-links/"/>
+        <id>https://1eedaegon.github.io/zola-theme-void/posts/zola-links/</id>
+        
+        <content type="html" xml:base="https://1eedaegon.github.io/zola-theme-void/posts/zola-links/">&lt;p&gt;A link written as an address breaks the day the address changes, and nobody is told. Zola has a
+form of link it can follow at build time.&lt;/p&gt;
+&lt;h2 id=&quot;to-a-page&quot;&gt;To a page&lt;a class=&quot;zola-anchor&quot; href=&quot;#to-a-page&quot; aria-label=&quot;to-a-page&quot;&gt;&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;Start the link with &lt;code&gt;@/&lt;/code&gt; and give the path of the file from the &lt;code&gt;content&lt;/code&gt; folder.&lt;/p&gt;
+&lt;pre class=&quot;giallo&quot; style=&quot;color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);&quot; &gt;&lt;code data-lang=&quot;markdown&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;[&lt;/span&gt;&lt;span style=&quot;color: light-dark(#032F62, #DBEDFF);text-decoration: underline;&quot;&gt;Files become pages&lt;/span&gt;&lt;span&gt;]&lt;/span&gt;&lt;span&gt;(&lt;/span&gt;&lt;span style=&quot;text-decoration: underline;&quot;&gt;@/posts/2026-10-12-zola-files.md&lt;/span&gt;&lt;span&gt;)&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;It becomes &lt;a href=&quot;https://1eedaegon.github.io/zola-theme-void/posts/zola-files/&quot;&gt;Files become pages&lt;/a&gt;, at the address the page has
+today. Rename the file without fixing the link, and the build stops and names the link.&lt;/p&gt;
+&lt;h2 id=&quot;to-a-heading&quot;&gt;To a heading&lt;a class=&quot;zola-anchor&quot; href=&quot;#to-a-heading&quot; aria-label=&quot;to-a-heading&quot;&gt;&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;Each heading gets an id made from its text: this one is &lt;code&gt;to-a-heading&lt;/code&gt;. Two headings with the
+same text in one page get &lt;code&gt;example&lt;/code&gt; and &lt;code&gt;example-1&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;Add the id after &lt;code&gt;#&lt;/code&gt; to link to a heading. Zola checks that the heading exists.&lt;/p&gt;
+&lt;pre class=&quot;giallo&quot; style=&quot;color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);&quot; &gt;&lt;code data-lang=&quot;markdown&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;[&lt;/span&gt;&lt;span style=&quot;color: light-dark(#032F62, #DBEDFF);text-decoration: underline;&quot;&gt;what an alias is&lt;/span&gt;&lt;span&gt;]&lt;/span&gt;&lt;span&gt;(&lt;/span&gt;&lt;span style=&quot;text-decoration: underline;&quot;&gt;@/posts/2026-10-12-zola-files.md#aliases&lt;/span&gt;&lt;span&gt;)&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;That is a link to &lt;a href=&quot;https://1eedaegon.github.io/zola-theme-void/posts/zola-files/#aliases&quot;&gt;what an alias is&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;The id of that heading is not made from its text, which is &quot;A page that moved&quot;. It was given by
+hand, so that the text can change without breaking the links.&lt;/p&gt;
+&lt;pre class=&quot;giallo&quot; style=&quot;color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);&quot; &gt;&lt;code data-lang=&quot;markdown&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: light-dark(#005CC5, #79B8FF);font-weight: bold;&quot;&gt;##&lt;/span&gt;&lt;span style=&quot;color: light-dark(#005CC5, #79B8FF);font-weight: bold;&quot;&gt; A page that moved {#aliases}&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&quot;checking&quot;&gt;Checking&lt;a class=&quot;zola-anchor&quot; href=&quot;#checking&quot; aria-label=&quot;checking&quot;&gt;&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;&lt;code&gt;zola build&lt;/code&gt; fails on a broken link to a page or a heading of the site. Links that leave the
+site are checked by another command, because it has to fetch each of them.&lt;/p&gt;
+&lt;pre class=&quot;giallo&quot; style=&quot;color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: light-dark(#6F42C1, #B392F0);&quot;&gt;zola&lt;/span&gt;&lt;span style=&quot;color: light-dark(#032F62, #9ECBFF);&quot;&gt; check&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: light-dark(#6F42C1, #B392F0);&quot;&gt;zola&lt;/span&gt;&lt;span style=&quot;color: light-dark(#032F62, #9ECBFF);&quot;&gt; check&lt;/span&gt;&lt;span style=&quot;color: light-dark(#005CC5, #79B8FF);&quot;&gt; -&lt;/span&gt;&lt;span style=&quot;color: light-dark(#005CC5, #79B8FF);&quot;&gt;-skip-external-links&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Sites that refuse robots or answer slowly can be passed over.&lt;/p&gt;
+&lt;pre class=&quot;giallo&quot; style=&quot;color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);&quot; &gt;&lt;code data-lang=&quot;toml&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;[&lt;/span&gt;&lt;span style=&quot;color: light-dark(#6F42C1, #B392F0);&quot;&gt;link_checker&lt;/span&gt;&lt;span&gt;]&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;skip_prefixes&lt;/span&gt;&lt;span&gt; =&lt;/span&gt;&lt;span&gt; [&lt;/span&gt;&lt;span style=&quot;color: light-dark(#032F62, #9ECBFF);&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span style=&quot;color: light-dark(#032F62, #9ECBFF);&quot;&gt;https://www.linkedin.com/&lt;/span&gt;&lt;span style=&quot;color: light-dark(#032F62, #9ECBFF);&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span&gt;]&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;skip_anchor_prefixes&lt;/span&gt;&lt;span&gt; =&lt;/span&gt;&lt;span&gt; [&lt;/span&gt;&lt;span style=&quot;color: light-dark(#032F62, #9ECBFF);&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span style=&quot;color: light-dark(#032F62, #9ECBFF);&quot;&gt;https://github.com/&lt;/span&gt;&lt;span style=&quot;color: light-dark(#032F62, #9ECBFF);&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span&gt;]&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;external_level&lt;/span&gt;&lt;span&gt; =&lt;/span&gt;&lt;span style=&quot;color: light-dark(#032F62, #9ECBFF);&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span style=&quot;color: light-dark(#032F62, #9ECBFF);&quot;&gt;warn&lt;/span&gt;&lt;span style=&quot;color: light-dark(#032F62, #9ECBFF);&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&quot;links-that-leave&quot;&gt;Links that leave&lt;a class=&quot;zola-anchor&quot; href=&quot;#links-that-leave&quot; aria-label=&quot;links-that-leave&quot;&gt;&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;Three settings of &lt;code&gt;[markdown]&lt;/code&gt; decide how links to other sites are written.&lt;/p&gt;
+&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;setting&lt;/th&gt;&lt;th&gt;effect&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;external_links_target_blank&lt;/code&gt;&lt;/td&gt;&lt;td&gt;they open in a new tab&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;external_links_no_follow&lt;/code&gt;&lt;/td&gt;&lt;td&gt;search engines are told not to follow them&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;external_links_no_referrer&lt;/code&gt;&lt;/td&gt;&lt;td&gt;the other site is not told where the reader comes from&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;&lt;/table&gt;
+&lt;p&gt;Code deserves a note of its own: &lt;a href=&quot;https://1eedaegon.github.io/zola-theme-void/posts/zola-code/&quot;&gt;it comes next&lt;/a&gt;.&lt;/p&gt;
+</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>Sections put pages in order</title>
+        <published>2026-10-13T00:00:00+00:00</published>
+        <updated>2026-10-13T00:00:00+00:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://1eedaegon.github.io/zola-theme-void/posts/zola-sections/"/>
+        <id>https://1eedaegon.github.io/zola-theme-void/posts/zola-sections/</id>
+        
+        <content type="html" xml:base="https://1eedaegon.github.io/zola-theme-void/posts/zola-sections/">&lt;p&gt;A folder of &lt;code&gt;content&lt;/code&gt; is a section, and the file &lt;code&gt;_index.md&lt;/code&gt; in it speaks for the section. It
+has a front matter like a page, and it can have a text. Without that file the folder still
+holds pages, but nothing lists them.&lt;/p&gt;
+&lt;pre class=&quot;giallo&quot; style=&quot;color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);&quot; &gt;&lt;code data-lang=&quot;toml&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: light-dark(#B31D28, #FDAEB7);font-style: italic;&quot;&gt;+++&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;title&lt;/span&gt;&lt;span&gt; =&lt;/span&gt;&lt;span style=&quot;color: light-dark(#032F62, #9ECBFF);&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span style=&quot;color: light-dark(#032F62, #9ECBFF);&quot;&gt;notes&lt;/span&gt;&lt;span style=&quot;color: light-dark(#032F62, #9ECBFF);&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;sort_by&lt;/span&gt;&lt;span&gt; =&lt;/span&gt;&lt;span style=&quot;color: light-dark(#032F62, #9ECBFF);&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span style=&quot;color: light-dark(#032F62, #9ECBFF);&quot;&gt;date&lt;/span&gt;&lt;span style=&quot;color: light-dark(#032F62, #9ECBFF);&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;paginate_by&lt;/span&gt;&lt;span&gt; =&lt;/span&gt;&lt;span style=&quot;color: light-dark(#005CC5, #79B8FF);&quot;&gt; 6&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: light-dark(#B31D28, #FDAEB7);font-style: italic;&quot;&gt;+++&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;That is the &lt;code&gt;_index.md&lt;/code&gt; of the notes of this site.&lt;/p&gt;
+&lt;h2 id=&quot;order&quot;&gt;Order&lt;a class=&quot;zola-anchor&quot; href=&quot;#order&quot; aria-label=&quot;order&quot;&gt;&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;&lt;code&gt;sort_by&lt;/code&gt; says how the pages of the section are ordered.&lt;/p&gt;
+&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;value&lt;/th&gt;&lt;th&gt;order&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;date&lt;/code&gt;&lt;/td&gt;&lt;td&gt;newest first&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;update_date&lt;/code&gt;&lt;/td&gt;&lt;td&gt;the same, counting the &lt;code&gt;updated&lt;/code&gt; of a page&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;title&lt;/code&gt;&lt;/td&gt;&lt;td&gt;by title, numbers and accents sorted as a reader expects&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;weight&lt;/code&gt;&lt;/td&gt;&lt;td&gt;by the &lt;code&gt;weight&lt;/code&gt; of each page, lightest first&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;slug&lt;/code&gt;&lt;/td&gt;&lt;td&gt;by the address&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;none&lt;/code&gt;&lt;/td&gt;&lt;td&gt;no order, the default&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;&lt;/table&gt;
+&lt;blockquote class=&quot;markdown-alert-warning&quot;&gt;
+&lt;p&gt;A page that lacks what its section sorts by is left out of the site. With &lt;code&gt;sort_by = &quot;date&quot;&lt;/code&gt;,
+a page without a date is not published, and Zola says so when it builds.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;&lt;code&gt;weight&lt;/code&gt; is the order to use when no date makes sense, as in a manual.&lt;/p&gt;
+&lt;pre class=&quot;giallo&quot; style=&quot;color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);&quot; &gt;&lt;code data-lang=&quot;toml&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: light-dark(#B31D28, #FDAEB7);font-style: italic;&quot;&gt;+++&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;title&lt;/span&gt;&lt;span&gt; =&lt;/span&gt;&lt;span style=&quot;color: light-dark(#032F62, #9ECBFF);&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span style=&quot;color: light-dark(#032F62, #9ECBFF);&quot;&gt;Installation&lt;/span&gt;&lt;span style=&quot;color: light-dark(#032F62, #9ECBFF);&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;weight&lt;/span&gt;&lt;span&gt; =&lt;/span&gt;&lt;span style=&quot;color: light-dark(#005CC5, #79B8FF);&quot;&gt; 10&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: light-dark(#B31D28, #FDAEB7);font-style: italic;&quot;&gt;+++&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&quot;cut-in-pages&quot;&gt;Cut in pages&lt;a class=&quot;zola-anchor&quot; href=&quot;#cut-in-pages&quot; aria-label=&quot;cut-in-pages&quot;&gt;&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;&lt;code&gt;paginate_by&lt;/code&gt; cuts the list of a section in pages of that many. Zola writes the first at the
+address of the section and the others under &lt;code&gt;page/2/&lt;/code&gt;, &lt;code&gt;page/3/&lt;/code&gt;. &lt;code&gt;paginate_reversed = true&lt;/code&gt;
+turns the order around.&lt;/p&gt;
+&lt;h2 id=&quot;a-section-inside-a-section&quot;&gt;A section inside a section&lt;a class=&quot;zola-anchor&quot; href=&quot;#a-section-inside-a-section&quot; aria-label=&quot;a-section-inside-a-section&quot;&gt;&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;Sections nest, and each lists its own pages only. &lt;code&gt;transparent = true&lt;/code&gt; hands the pages of a
+section to its parent, which is how notes filed by year still make one list.&lt;/p&gt;
+&lt;pre class=&quot;giallo&quot; style=&quot;color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;content/posts/&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;├── _index.md             sort_by = &amp;quot;date&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;├── 2025/&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;│   ├── _index.md         transparent = true&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;│   └── a-note.md&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;└── 2026/&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    ├── _index.md         transparent = true&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    └── another-note.md&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&quot;a-section-with-no-page-of-its-own&quot;&gt;A section with no page of its own&lt;a class=&quot;zola-anchor&quot; href=&quot;#a-section-with-no-page-of-its-own&quot; aria-label=&quot;a-section-with-no-page-of-its-own&quot;&gt;&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;Some folders only group pages. &lt;code&gt;render = false&lt;/code&gt; writes no page for the section, and
+&lt;code&gt;redirect_to&lt;/code&gt; sends whoever lands on it somewhere else.&lt;/p&gt;
+&lt;pre class=&quot;giallo&quot; style=&quot;color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);&quot; &gt;&lt;code data-lang=&quot;toml&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: light-dark(#B31D28, #FDAEB7);font-style: italic;&quot;&gt;+++&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;redirect_to&lt;/span&gt;&lt;span&gt; =&lt;/span&gt;&lt;span style=&quot;color: light-dark(#032F62, #9ECBFF);&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span style=&quot;color: light-dark(#032F62, #9ECBFF);&quot;&gt;docs/install&lt;/span&gt;&lt;span style=&quot;color: light-dark(#032F62, #9ECBFF);&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: light-dark(#B31D28, #FDAEB7);font-style: italic;&quot;&gt;+++&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Pages point to each other more often than their folders tell:
+&lt;a href=&quot;https://1eedaegon.github.io/zola-theme-void/posts/zola-links/&quot;&gt;the next note&lt;/a&gt; is about links.&lt;/p&gt;
+</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>Files become pages</title>
+        <published>2026-10-12T00:00:00+00:00</published>
+        <updated>2026-10-12T00:00:00+00:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://1eedaegon.github.io/zola-theme-void/posts/zola-files/"/>
+        <id>https://1eedaegon.github.io/zola-theme-void/posts/zola-files/</id>
+        
+        <content type="html" xml:base="https://1eedaegon.github.io/zola-theme-void/posts/zola-files/">&lt;p&gt;Zola has no database and no list of routes. The &lt;code&gt;content&lt;/code&gt; folder is the site: each Markdown file
+is a page, and its place in the folder is its address.&lt;/p&gt;
+&lt;pre class=&quot;giallo&quot; style=&quot;color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;content/&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;├── about.md                  /about/&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;└── posts/&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    ├── _index.md             /posts/&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    ├── writing.md            /posts/writing/&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    └── markdown/&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;        ├── index.md          /posts/markdown/&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;        └── replicas.svg      /posts/markdown/replicas.svg&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&quot;a-page-with-its-files&quot;&gt;A page with its files&lt;a class=&quot;zola-anchor&quot; href=&quot;#a-page-with-its-files&quot; aria-label=&quot;a-page-with-its-files&quot;&gt;&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;A page can be a folder. Name the Markdown file &lt;code&gt;index.md&lt;/code&gt;, and whatever else is in the folder is
+published beside the page. The text reaches these files by their name alone.&lt;/p&gt;
+&lt;pre class=&quot;giallo&quot; style=&quot;color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);&quot; &gt;&lt;code data-lang=&quot;markdown&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;![&lt;/span&gt;&lt;span style=&quot;color: light-dark(#032F62, #DBEDFF);text-decoration: underline;&quot;&gt;Three replicas exchanging their states&lt;/span&gt;&lt;span&gt;]&lt;/span&gt;&lt;span&gt;(&lt;/span&gt;&lt;span style=&quot;text-decoration: underline;&quot;&gt;replicas.svg&lt;/span&gt;&lt;span&gt;)&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;&lt;a href=&quot;https://1eedaegon.github.io/zola-theme-void/posts/markdown/&quot;&gt;What Markdown looks like&lt;/a&gt; is such a folder, and its figure is the
+file next to it.&lt;/p&gt;
+&lt;h2 id=&quot;the-date-in-the-name&quot;&gt;The date in the name&lt;a class=&quot;zola-anchor&quot; href=&quot;#the-date-in-the-name&quot; aria-label=&quot;the-date-in-the-name&quot;&gt;&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;A file whose name starts with a date takes that date, and loses it in its address. This note is
+&lt;code&gt;2026-10-12-zola-files.md&lt;/code&gt;. It has no &lt;code&gt;date&lt;/code&gt; in its front matter, it is dated 12 October, and
+its address ends in &lt;code&gt;/zola-files/&lt;/code&gt;.&lt;/p&gt;
+&lt;h2 id=&quot;another-address&quot;&gt;Another address&lt;a class=&quot;zola-anchor&quot; href=&quot;#another-address&quot; aria-label=&quot;another-address&quot;&gt;&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;Two keys of the front matter change where a page is published.&lt;/p&gt;
+&lt;dl&gt;
+&lt;dt&gt;&lt;code&gt;slug&lt;/code&gt;&lt;/dt&gt;
+&lt;dd&gt;Replaces the name of the file. The folders above it still count.&lt;/dd&gt;
+&lt;dt&gt;&lt;code&gt;path&lt;/code&gt;&lt;/dt&gt;
+&lt;dd&gt;Replaces the whole address, folders included.&lt;/dd&gt;
+&lt;/dl&gt;
+&lt;pre class=&quot;giallo&quot; style=&quot;color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);&quot; &gt;&lt;code data-lang=&quot;toml&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;slug&lt;/span&gt;&lt;span&gt; =&lt;/span&gt;&lt;span style=&quot;color: light-dark(#032F62, #9ECBFF);&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span style=&quot;color: light-dark(#032F62, #9ECBFF);&quot;&gt;files&lt;/span&gt;&lt;span style=&quot;color: light-dark(#032F62, #9ECBFF);&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span style=&quot;color: light-dark(#6A737D, #6A737D);&quot;&gt;                 #&lt;/span&gt;&lt;span style=&quot;color: light-dark(#6A737D, #6A737D);&quot;&gt; /posts/files/&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;path&lt;/span&gt;&lt;span&gt; =&lt;/span&gt;&lt;span style=&quot;color: light-dark(#032F62, #9ECBFF);&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span style=&quot;color: light-dark(#032F62, #9ECBFF);&quot;&gt;guides/zola/files&lt;/span&gt;&lt;span style=&quot;color: light-dark(#032F62, #9ECBFF);&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span style=&quot;color: light-dark(#6A737D, #6A737D);&quot;&gt;     #&lt;/span&gt;&lt;span style=&quot;color: light-dark(#6A737D, #6A737D);&quot;&gt; /guides/zola/files/&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&quot;aliases&quot;&gt;A page that moved&lt;a class=&quot;zola-anchor&quot; href=&quot;#aliases&quot; aria-label=&quot;aliases&quot;&gt;&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;When a page changes address, the old one should keep working. &lt;code&gt;aliases&lt;/code&gt; lists the addresses a
+page used to have, and Zola writes at each of them a small page that sends the reader on.&lt;/p&gt;
+&lt;pre class=&quot;giallo&quot; style=&quot;color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);&quot; &gt;&lt;code data-lang=&quot;toml&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;aliases&lt;/span&gt;&lt;span&gt; =&lt;/span&gt;&lt;span&gt; [&lt;/span&gt;&lt;span style=&quot;color: light-dark(#032F62, #9ECBFF);&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span style=&quot;color: light-dark(#032F62, #9ECBFF);&quot;&gt;posts/files-become-pages&lt;/span&gt;&lt;span style=&quot;color: light-dark(#032F62, #9ECBFF);&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span&gt;]&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;This note declares that alias, so &lt;code&gt;/posts/files-become-pages/&lt;/code&gt; on this site leads here.&lt;/p&gt;
+&lt;h2 id=&quot;not-yet&quot;&gt;Not yet&lt;a class=&quot;zola-anchor&quot; href=&quot;#not-yet&quot; aria-label=&quot;not-yet&quot;&gt;&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;&lt;code&gt;draft = true&lt;/code&gt; keeps a page out of the site. &lt;code&gt;zola serve --drafts&lt;/code&gt; and &lt;code&gt;zola build --drafts&lt;/code&gt;
+bring the drafts back, to read them before they are published.&lt;/p&gt;
+&lt;p&gt;Folders are more than containers: &lt;a href=&quot;https://1eedaegon.github.io/zola-theme-void/posts/zola-sections/&quot;&gt;the next note&lt;/a&gt; is about sections.&lt;/p&gt;
+</content>
+        
+    </entry>
+</feed>

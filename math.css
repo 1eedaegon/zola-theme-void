@@ -1,0 +1,64 @@
+/* MathML, from math-core or typml, drawn by the browser with the math font of the system.
+   Loaded only by the pages that hold MathML. */
+
+math {
+  color: var(--ink);
+  font-size: 1.06em;
+}
+
+math[display="block"] {
+  margin: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-block: 2px;
+}
+
+/* What follows is adapted from the stylesheet of Typst's HTML export (Apache-2.0), keeping the
+   rules that are scoped by a class: they lay out the aligned and multi-line equations written
+   by Typst, and leave the MathML of other sources alone. */
+
+mtable.right-align mtd,
+mtable mtd.right-align,
+mtable.left-align mtd.right-align,
+mtable.aligned mtd:nth-child(odd) {
+  justify-items: end;
+  text-align: right;
+}
+
+mtable.cases mtd,
+mtable.left-align mtd,
+mtable mtd.left-align,
+mtable.aligned mtd:nth-child(even),
+math:is(:not([display])) > mtable.multiline-equation mtd {
+  justify-items: start;
+  text-align: left;
+}
+
+mtable.cases mtd,
+mtable.aligned mtd,
+mtable mtd.flushed,
+mtable mtd.left-flush {
+  padding-left: 0;
+}
+
+mtable.cases mtd,
+mtable.aligned mtd,
+mtable mtd.flushed,
+mtable mtd.right-flush {
+  padding-right: 0;
+}
+
+mtable.multiline-equation {
+  math-style: inherit;
+}
+
+mtable.multiline-equation mtd {
+  math-depth: inherit;
+  math-style: inherit;
+  math-shift: inherit;
+  padding: 0;
+}
+
+math > mtable.multiline-equation mtr:not(:last-child) mtd {
+  padding-bottom: 0.5em;
+}

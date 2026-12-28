@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <title>void - memory</title>
+    <subtitle>A Zola theme for notes, drawn with dots.</subtitle>
+    <link rel="self" type="application/atom+xml" href="https://1eedaegon.github.io/zola-theme-void/tags/memory/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://1eedaegon.github.io/zola-theme-void"/>
+    <generator uri="https://www.getzola.org/">Zola</generator>
+    <updated>2026-01-12T00:00:00+00:00</updated>
+    <id>https://1eedaegon.github.io/zola-theme-void/tags/memory/atom.xml</id>
+    <entry xml:lang="en">
+        <title>On distributed memory</title>
+        <published>2026-01-12T00:00:00+00:00</published>
+        <updated>2026-01-12T00:00:00+00:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://1eedaegon.github.io/zola-theme-void/posts/memory/"/>
+        <id>https://1eedaegon.github.io/zola-theme-void/posts/memory/</id>
+        
+        <content type="html" xml:base="https://1eedaegon.github.io/zola-theme-void/posts/memory/">&lt;p&gt;A distributed memory system does not necessarily require a single authoritative representation
+of its state.&lt;/p&gt;
+&lt;p&gt;Each replica evolves independently. As discussed in
+&lt;a href=&quot;https://1eedaegon.github.io/zola-theme-void/posts/convergence/&quot;&gt;The nature of convergence&lt;/a&gt;, a commutative merge is one property of a
+state-based CRDT, as the
+&lt;a rel=&quot;external&quot; title=&quot;A comprehensive study of Convergent and Commutative Replicated Data Types&quot; href=&quot;https://inria.hal.science/inria-00555588&quot;&gt;comprehensive study&lt;/a&gt;
+of them and the &lt;a rel=&quot;external&quot; href=&quot;https://inria.hal.science/inria-00609399&quot;&gt;paper that named them&lt;/a&gt; show.&lt;/p&gt;
+&lt;p&gt;&lt;math display=&quot;block&quot;&gt;&lt;mrow&gt;&lt;msub&gt;&lt;mi&gt;s&lt;/mi&gt;&lt;mn&gt;1&lt;/mn&gt;&lt;/msub&gt;&lt;mo&gt;⊔&lt;/mo&gt;&lt;msub&gt;&lt;mi&gt;s&lt;/mi&gt;&lt;mn&gt;2&lt;/mn&gt;&lt;/msub&gt;&lt;mo&gt;=&lt;/mo&gt;&lt;msub&gt;&lt;mi&gt;s&lt;/mi&gt;&lt;mn&gt;2&lt;/mn&gt;&lt;/msub&gt;&lt;mo&gt;⊔&lt;/mo&gt;&lt;msub&gt;&lt;mi&gt;s&lt;/mi&gt;&lt;mn&gt;1&lt;/mn&gt;&lt;/msub&gt;&lt;/mrow&gt;&lt;/math&gt;&lt;/p&gt;
+&lt;p&gt;Associativity and idempotence are also required for a join-semilattice merge: the state
+&lt;math&gt;&lt;msub&gt;&lt;mi&gt;s&lt;/mi&gt;&lt;mn&gt;1&lt;/mn&gt;&lt;/msub&gt;&lt;/math&gt; absorbs anything it has already seen, which the
+&lt;a rel=&quot;external&quot; href=&quot;https://inria.hal.science/inria-00555588&quot;&gt;same study&lt;/a&gt; proves.&lt;sup class=&quot;footnote-reference&quot;&gt;&lt;a href=&quot;#order&quot;&gt;1&lt;/a&gt;&lt;/sup&gt;&lt;/p&gt;
+&lt;div class=&quot;footnote-definition&quot; id=&quot;order&quot;&gt;&lt;sup class=&quot;footnote-definition-label&quot;&gt;1&lt;/sup&gt;
+&lt;p&gt;Which is why the order of delivery does not have to be controlled.&lt;/p&gt;
+&lt;/div&gt;
+</content>
+        
+    </entry>
+</feed>
