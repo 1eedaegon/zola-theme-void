@@ -37,7 +37,7 @@
   <time datetime="{{ page.date }}">{{ page.date | date(format="%Y.%m.%d") }}</time>
   <small>
     {%- if page.updated and page.updated != page.date %}· {{ word.updated }} <time datetime="{{ page.updated }}">{{ page.updated | date(format="%Y.%m.%d") }}</time> {% endif -%}
-    · {{ page.reading_time }} {{ word.minutes }}</small>
+    · {{  page.extra.reading_time | default(value=page.reading_time) }} {{ word.minutes }}</small>
   {%- endif %}
   {%- if page.taxonomies.tags %}
   <div class="tags">
