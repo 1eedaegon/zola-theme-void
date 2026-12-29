@@ -15,7 +15,7 @@
   {%- if page.date %},
   "datePublished": {{ page.date | json_encode | safe }},
   "dateModified": {{ (page.updated or page.date) | json_encode | safe }},
-  "wordCount": {{ page.word_count }}
+  "wordCount": {{ page.extra.word_count | default(value=page.word_count) }}
   {%- endif %}
   {%- if tags %},
   "keywords": {{ tags | json_encode | safe }}

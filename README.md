@@ -62,6 +62,8 @@ related = ["posts/locality.md"]
 | `related` | Notes to list first under *see also* |
 | `toc` | `true` adds a collapsed table of contents |
 | `image` | Link preview image for this note |
+| `reading_time` | Minutes shown under the title, explained under *see also* |
+| `word_count` | Word count in the JSON-LD, explained under *see also* |
 
 ### References
 
@@ -95,6 +97,10 @@ The list is generated. It shows up to five notes:
 2. Notes that link to this one or share its tags, ranked by score. A tag used by fewer notes scores higher.
 
 Notes of the same series are excluded because the series list already shows them.
+
+Two extra fields override Zola’s built-in counts independently, which is useful when markup such as MathML distorts them:
+1. `reading_time` sets the minutes displayed beneath the title.
+2. `word_count` sets the word count emitted in the JSON-LD metadata.
 
 ### Figures
 
